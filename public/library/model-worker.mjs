@@ -31,7 +31,7 @@ async function load(file,device,sha,adapter){
     if(hit){layers=+hit[1];total=+hit[2]}
   }
   const logger={debug:status,log:status,warn:status,error:status}
-  const candidate=new Wllama({default:'/vendor/wllama.wasm'},{logger})
+  const candidate=new Wllama({default:new URL('../vendor/wllama.wasm',import.meta.url).href},{logger})
   postMessage({stage:'loading',device})
   try{
     await candidate.loadModel([file],{n_ctx:3072,n_batch:128,n_ubatch:128,

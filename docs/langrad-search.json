@@ -1,0 +1,241 @@
+{
+  "source": "https://huggingface.co/datasets/google-research-datasets/tydiqa/resolve/da78f23f9119363459acbaf46bf89426ff26c259/secondary_task/validation-00000-of-00001.parquet",
+  "sha256": "38760fbfc8fa4d0765026d56cfbb65a39231ad8cf5afef40f9c962a26bd3f94d",
+  "langrad": "9f414b5baab5b1183fc83d925c64539da39b10b1",
+  "spyrmEvidenceSha256": "afd03c4c7cc096007e405cf0b1b52130cd648286024da7fe60968cfc469cd41e",
+  "split": "evaluation",
+  "order": [
+    "neither",
+    "spyrmOnly",
+    "langradOnly",
+    "both"
+  ],
+  "totals": {
+    "paragraphs": 4488,
+    "passages": 6962,
+    "questions": 3454,
+    "spyrmBlank": 113,
+    "langradBlank": 22,
+    "first": [
+      877,
+      540,
+      155,
+      1882
+    ],
+    "top4": [
+      433,
+      415,
+      133,
+      2473
+    ]
+  },
+  "languages": {
+    "arabic": {
+      "counts": {
+        "paragraphs": 842,
+        "passages": 1229,
+        "questions": 616,
+        "spyrmBlank": 4,
+        "langradBlank": 0,
+        "first": [
+          116,
+          56,
+          18,
+          426
+        ],
+        "top4": [
+          50,
+          51,
+          6,
+          509
+        ]
+      },
+      "requestSha256": "f3b694aa0451c0b388480155912079883a91e1e804a4979664afc4f80c7788b8",
+      "ranksSha256": "aea2f947e450c70ef63cbfeb1ae2072cc7ae21234bc85d5ff2ce6b09bea4fe51"
+    },
+    "bengali": {
+      "counts": {
+        "paragraphs": 105,
+        "passages": 198,
+        "questions": 73,
+        "spyrmBlank": 0,
+        "langradBlank": 0,
+        "first": [
+          20,
+          7,
+          6,
+          40
+        ],
+        "top4": [
+          6,
+          6,
+          3,
+          58
+        ]
+      },
+      "requestSha256": "0ff8f35ee87ba0ff4660f85d968e287ff647da13176c71f2d8aaf36ff11e606a",
+      "ranksSha256": "8d93058128252127ef12c2dbc9a86e7a523b950b288ca65bb7332fbc94762f5e"
+    },
+    "english": {
+      "counts": {
+        "paragraphs": 429,
+        "passages": 801,
+        "questions": 302,
+        "spyrmBlank": 9,
+        "langradBlank": 0,
+        "first": [
+          61,
+          39,
+          18,
+          184
+        ],
+        "top4": [
+          22,
+          18,
+          18,
+          244
+        ]
+      },
+      "requestSha256": "5e88b224284523addda591e06df223412de5ed001ba05dcd303d3f116df04691",
+      "ranksSha256": "031a4cf5ec48169d4720211f4f9279df9002299bcb1c92f05bfd3feb93608785"
+    },
+    "finnish": {
+      "counts": {
+        "paragraphs": 634,
+        "passages": 998,
+        "questions": 552,
+        "spyrmBlank": 12,
+        "langradBlank": 1,
+        "first": [
+          129,
+          97,
+          19,
+          307
+        ],
+        "top4": [
+          45,
+          75,
+          13,
+          419
+        ]
+      },
+      "requestSha256": "843b1cf6a05023fa9dd43f4e39abe8dcacc95205ca134b86029f8ffbedbb66bb",
+      "ranksSha256": "4da9f180d03760a6eae0210c83004882224337aa66a951e9eae2ad0e9ec47291"
+    },
+    "indonesian": {
+      "counts": {
+        "paragraphs": 514,
+        "passages": 881,
+        "questions": 380,
+        "spyrmBlank": 26,
+        "langradBlank": 0,
+        "first": [
+          95,
+          41,
+          16,
+          228
+        ],
+        "top4": [
+          38,
+          16,
+          23,
+          303
+        ]
+      },
+      "requestSha256": "ccd7a4fee56613d15f44e589fdc8f2e8aaa4dc989d1b269d6851c093dd00e27c",
+      "ranksSha256": "c356d81f71c8ffb3dc8d58dd0f578272021a18b724cc7b2afedd7564bf9ab95a"
+    },
+    "korean": {
+      "counts": {
+        "paragraphs": 228,
+        "passages": 265,
+        "questions": 203,
+        "spyrmBlank": 0,
+        "langradBlank": 20,
+        "first": [
+          44,
+          61,
+          14,
+          84
+        ],
+        "top4": [
+          19,
+          67,
+          0,
+          117
+        ]
+      },
+      "requestSha256": "6a36e88721ea3d22930b65b629ae03dc32c7a45331c35527b28b521aa5871334",
+      "ranksSha256": "ab60d69dcf5c19550f8115ebdc06b3f580a71fc1e79e641ab7f9a2ebb30c6dcf"
+    },
+    "russian": {
+      "counts": {
+        "paragraphs": 778,
+        "passages": 1303,
+        "questions": 544,
+        "spyrmBlank": 38,
+        "langradBlank": 1,
+        "first": [
+          160,
+          113,
+          34,
+          237
+        ],
+        "top4": [
+          97,
+          98,
+          45,
+          304
+        ]
+      },
+      "requestSha256": "1392ea5086524feb5790710c4b42c22f847b4002789d1d393dafcbea37e05b41",
+      "ranksSha256": "fbbba50c7ce9fa823f936e221f549f8e8a0966bd23de171beac36f0e07fd34a5"
+    },
+    "swahili": {
+      "counts": {
+        "paragraphs": 357,
+        "passages": 439,
+        "questions": 344,
+        "spyrmBlank": 24,
+        "langradBlank": 0,
+        "first": [
+          124,
+          19,
+          22,
+          179
+        ],
+        "top4": [
+          63,
+          7,
+          20,
+          254
+        ]
+      },
+      "requestSha256": "5223028fe5de5b8571c8b5063a2c6cfd6072e7113588bfc6e3319224b6a65861",
+      "ranksSha256": "9455e066a14e75c184728998f7e7d4878e18e217a5240503e6c73bf8336e0044"
+    },
+    "telugu": {
+      "counts": {
+        "paragraphs": 601,
+        "passages": 848,
+        "questions": 440,
+        "spyrmBlank": 0,
+        "langradBlank": 0,
+        "first": [
+          128,
+          107,
+          8,
+          197
+        ],
+        "top4": [
+          93,
+          77,
+          5,
+          265
+        ]
+      },
+      "requestSha256": "57bc53d9722373525516914dd8a14b6a9607050e870ac8271bb22e7ac93a5050",
+      "ranksSha256": "7cc90280c3c77ef790d58a6b18d4e8540329be01c18177f8da7317af0d7761fc"
+    }
+  }
+}

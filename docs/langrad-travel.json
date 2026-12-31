@@ -1,0 +1,179 @@
+{
+  "langrad": "9f414b5baab5b1183fc83d925c64539da39b10b1",
+  "modelSha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "spyrmGenerateSha256": "cb061417aca3cce17396e14e399852d5d3a85e0c0351d6e2f72c3347bb9df44a",
+  "questions": 24,
+  "spyrmExact": 14,
+  "langradExact": 14,
+  "identicalOutputs": 24,
+  "rows": [
+    {
+      "inputSha256": "b73f011d97e522ff5c05ccb6d0cac8549fa222777972b81cc549be9286a37867",
+      "spyrmSha256": "73934c13be53114f45801157f3b4d778fa723f1824150c66f00c29570fefbfee",
+      "langradSha256": "73934c13be53114f45801157f3b4d778fa723f1824150c66f00c29570fefbfee",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "d867095c744649c4cb5a315d9155430931a246714925a5f85b35add8775311ff",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "2d0513c92fda0cd7d53616fb867a8f77bd223d0cc6d2ce225ec52aae6943ceeb",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "1380196d964a4828611119f4c8760a1fc2276f6e484ee5e369d834bc9b04dc4e",
+      "spyrmSha256": "4f1c2c0cbb64cfc60351ddbd2fd5bf90dfef8bfa3b868cd8e89e853e565bb4a6",
+      "langradSha256": "4f1c2c0cbb64cfc60351ddbd2fd5bf90dfef8bfa3b868cd8e89e853e565bb4a6",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "5341d28a775de540c42d14e6a6bf10e69369a12d4f2a9890111ce68b626391eb",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "4dcf670b81e2f183adb146b9e034da9dbf533f3fd529b3c34ebc9ead897a9440",
+      "spyrmSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "langradSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "120d712649b8d77fe143dfe6f96ef7e4f1d7b00bf703d1e4fa5e38cc8dc1aa2e",
+      "spyrmSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "langradSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "afc44cf65a5fa4323a7d9a4e94d8f9a24b5a855432d3324b6cd8a7a7acf8cc21",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "d1bfb941ad01e04ebf413af075621493710ee5f11126ee327a531598e6fd9eee",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "5bfd529ab9c7df0cf7371d56d6e47c84983eb853bd3848e04926b49050a42e40",
+      "spyrmSha256": "4f1c2c0cbb64cfc60351ddbd2fd5bf90dfef8bfa3b868cd8e89e853e565bb4a6",
+      "langradSha256": "4f1c2c0cbb64cfc60351ddbd2fd5bf90dfef8bfa3b868cd8e89e853e565bb4a6",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "9906c2cd3c518181c68f20fb11e6fcf0b6751e18150c1768393fae4b77415323",
+      "spyrmSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "langradSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "5cf8017c014eb970c3fdb6aa669f211c9397caf14a929facb668324ceb08a6b7",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "0d2303d372cbc081c9bdb776ed23ff2b175ab4e67f9837cd38fee8830433319b",
+      "spyrmSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "langradSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "4561cb79797c0b9e156ff72f001e60ce3ce498b995e7e4f84903cf9893b5b190",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "e989fad6fff01431826fca8fad24221ea0e5653705836b1a426eaacaaac521ca",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "f8784942dcbb034ef815ed0f6d738f6bfd05c7e576e0fb32cd6a85940763c00d",
+      "spyrmSha256": "73934c13be53114f45801157f3b4d778fa723f1824150c66f00c29570fefbfee",
+      "langradSha256": "73934c13be53114f45801157f3b4d778fa723f1824150c66f00c29570fefbfee",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "48c96f41d4ec990ec8657e74dcd1fa02d9329e32fdf70d491c4c934efa42c60b",
+      "spyrmSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "langradSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "c77cbcd5a46cce2e4049acbb05e3e375dbbdd32ed9d01b4e3d69d4478394fc86",
+      "spyrmSha256": "ba9fab80dc51ba6463a5f378ddd4af516b3cb537c2c94681996115f47982ac62",
+      "langradSha256": "ba9fab80dc51ba6463a5f378ddd4af516b3cb537c2c94681996115f47982ac62",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "7934df30ae8e8672476a3c6c7bcfd8ac751de055f6a8b30a1bd039ebda2d052c",
+      "spyrmSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "langradSha256": "a2616da545c6f62eed6fb880a969de85ba8af4d88885398f678646b4790aab38",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "c2d5db103d4c652bce48b96a56e06c287ddb8bf5b97c6a8a3e7398270d6dd491",
+      "spyrmSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "langradSha256": "73a6c2f86b954a2537c26854d815ef966d29f5558e9eef368e55b6acd6b112d7",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "f47e030d04fefc69462a769691ad7e34e1aae33e33e59a944dcd7b662bc23e16",
+      "spyrmSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "langradSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "spyrmExact": false,
+      "langradExact": false
+    },
+    {
+      "inputSha256": "103c9cda34e3cba46f787c76a1092cd3c8bc402bb3fff14b06811df68588821a",
+      "spyrmSha256": "73934c13be53114f45801157f3b4d778fa723f1824150c66f00c29570fefbfee",
+      "langradSha256": "73934c13be53114f45801157f3b4d778fa723f1824150c66f00c29570fefbfee",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "7faabd6108ea631b79d89fac1c52c5bb74d35de3054d81317230bec81c619af0",
+      "spyrmSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "langradSha256": "b36fd74a8e0dc652645d44e57511b5b668158f7ac9aa7ae504885cf03eca4974",
+      "spyrmExact": true,
+      "langradExact": true
+    },
+    {
+      "inputSha256": "b33c1f2bbe963970e4411cf490e5431ab0fe90ef772503b3b2cee7e8f03da333",
+      "spyrmSha256": "4f1c2c0cbb64cfc60351ddbd2fd5bf90dfef8bfa3b868cd8e89e853e565bb4a6",
+      "langradSha256": "4f1c2c0cbb64cfc60351ddbd2fd5bf90dfef8bfa3b868cd8e89e853e565bb4a6",
+      "spyrmExact": true,
+      "langradExact": true
+    }
+  ]
+}

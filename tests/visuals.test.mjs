@@ -3,7 +3,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {runInNewContext} from 'node:vm'
 import {readFileSync} from 'node:fs'
-import {join} from 'node:path'
 import {Vector3,Quaternion} from '../public/vendor/three.js'
 import {tailMotion,swimHeading} from '../public/echo-motion.mjs'
 import {waterSize,projectWake} from '../public/water-light.mjs'
@@ -24,6 +23,7 @@ import zh from '../public/lang/zh.mjs'
 import {glass,lightPixels,studio} from '../public/echo-glass.mjs'
 import {datasetArt,modelArt} from '../public/collection.mjs'
 import {manifest} from '../scripts/package.mjs'
+import {browserEngine} from '../broadcast/assets.mjs'
 
 test('water budgets scale for dense displays independently of the wave simulation',()=>{
   for(const [w,h,dpr] of [[390,405,3],[1440,886,2],[1920,1080,1],[3840,2160,2],[800,4096,2]]){
@@ -824,7 +824,9 @@ test('the local asset graph is self-contained and present in the source release'
     const raw=readFileSync(new URL('../'+entry,import.meta.url),'utf8')
     const refs=[...raw.matchAll(/(?:from\s*|import\(|href=|src=|url\()["']?(\.?\/[^"')\s]+\.(?:js|mjs|svg|png|woff2|css))["')]/g)]
     for(const [,path] of refs){
-      const dest=path.endsWith('/predictor.mjs')?'engine/features.mjs':path.startsWith('/engine/')?path.slice(1):path.startsWith('/')?'public'+path:join(entry,'..',path)
+      // Resolve URLs as served, including relative imports on subpath deployments.
+      const url=new URL(path,'https://site.example/'+entry.slice('public/'.length)).pathname
+      const dest=url==='/predictor.mjs'?'engine/features.mjs':browserEngine.includes(url.slice(1))?url.slice(1):'public'+url
       assert.ok(manifest.includes(dest),entry+' depends on '+dest)
     }
   }

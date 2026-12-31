@@ -13,7 +13,7 @@ import {readCpuCheck,readGpuCheck} from '../public/cpu-check.mjs'
 import {manifest} from './package.mjs'
 import {crew,readStudy,studies as editions} from '../public/study.mjs'
 import {verifyRecordings} from './samples.mjs'
-import {assets,browserEngine,endpoints} from '../broadcast/assets.mjs'
+import {assets,browserEngine,endpoints,studioData} from '../broadcast/assets.mjs'
 import {identity,decorate,pages} from '../broadcast/identity.mjs'
 import {checkWeights,modelKey} from '../broadcast/projection.mjs'
 import {researchFrame} from '../broadcast/research.mjs'
@@ -67,6 +67,8 @@ export function inspectBuild(folder,{launch=false}={}){
   }
   verifyArchive(root,release)
   need(contents(root,'spyrm-offline.html').equals(offline()),'The standalone trainer does not match this build.')
+  for(const [name,file] of Object.entries(studioData))
+    need(contents(root,name).equals(contents(code,file)),'Rebuild visitor file '+name)
   for(const asset of [...assets,...browserEngine,'predictor.mjs']){
     const original=contents(code,asset==='predictor.mjs'?'engine/features.mjs':assets.includes(asset)?'public/'+asset:asset)
     const expected=Object.hasOwn(pages,asset)?Buffer.from(decorate(original.toString(),asset,links)):original

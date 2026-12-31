@@ -6,6 +6,9 @@
 
 | What you need | Where to begin | What to expect |
 | --- | --- | --- |
+| A browser | [Studio](studio.md) · [Market](market.md) | Compare six classifiers, correct a decision, chat locally and share models. |
+| A training host | [Compute](compute.md) | Run a LoRA job locally or on your own SSH worker. |
+| A reproducible comparison | [Langrad and Spyrm](langrad-search.md) | Inspect retrieval by language and reply agreement. |
 | A browser | [Open the trainer](https://spyrmlab.github.io/spyrm/) or [download it](desktop.md#offline-trainer) | Classify delivery and return requests, then export the model. |
 | Node.js 22+ | [Inspect a decision](../examples/README.md#read-the-decision) | Fit two models and see why the higher total loses. |
 | The desktop or source lab | [Find a departure time](../examples/README.md#check-a-source) | Open a citation to page two of a PDF. |

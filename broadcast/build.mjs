@@ -3,7 +3,7 @@ import {copyFileSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {dirname,join,resolve} from 'node:path'
 import {identity,decorate,pages} from './identity.mjs'
-import {assets,browserEngine} from './assets.mjs'
+import {assets,browserEngine,studioData} from './assets.mjs'
 import {offline} from '../scripts/offline.mjs'
 import {source,releaseInfo} from '../scripts/package.mjs'
 const base=resolve(import.meta.dirname,'..')
@@ -19,6 +19,7 @@ export function build(output,repo='',config={}){
     if(Object.hasOwn(pages,name))writeFileSync(to,decorate(readFileSync(from,'utf8'),name,links))
     else copyFileSync(from,to)
   }
+  for(const [name,path] of Object.entries(studioData))copyFileSync(join(base,path),join(output,name))
   mkdirSync(join(output,'engine'))
   for(const file of browserEngine)copyFileSync(join(base,file),join(output,file))
   copyFileSync(join(base,'engine/features.mjs'),join(output,'predictor.mjs'))

@@ -20,7 +20,7 @@ import {Lab} from './lab.mjs'
 import {lockWorkspace} from './workspace.mjs'
 import {Autonomy} from './autonomy.mjs'
 import {projection} from './broadcast/research.mjs'
-import {browserEngine} from './broadcast/assets.mjs'
+import {browserEngine,studioData} from './broadcast/assets.mjs'
 import {sourceAsync,releaseInfo} from './scripts/package.mjs'
 import {offline,digest} from './scripts/offline.mjs'
 
@@ -143,7 +143,11 @@ export function createLab(dir=workspace(),seed=true,server=http.createServer(),{
           return
         }
         if(p==='/lab-pass/status')return send({enabled:false})
-        if(['/model-study.json','/gpu-check.json','/previous-check.json','/cpu-check.json','/pass-sample.json','/reading.json','/languages-retest.json','/notebooks-retest.json','/retest.json','/field-benchmark.json','/transfer-benchmark.json','/lists-benchmark.json','/members-benchmark.json','/passages-benchmark.json','/steps-benchmark.json','/languages-benchmark.json','/notebooks-benchmark.json','/samples.json'].includes(p)){
+        if(Object.hasOwn(studioData,p.slice(1))){
+          res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'})
+          return res.end(readFileSync(join(import.meta.dirname,studioData[p.slice(1)])))
+        }
+        if(['/market.json','/model-study.json','/gpu-check.json','/previous-check.json','/cpu-check.json','/pass-sample.json','/reading.json','/languages-retest.json','/notebooks-retest.json','/retest.json','/field-benchmark.json','/transfer-benchmark.json','/lists-benchmark.json','/members-benchmark.json','/passages-benchmark.json','/steps-benchmark.json','/languages-benchmark.json','/notebooks-benchmark.json','/samples.json'].includes(p)){
           res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'})
           return res.end(readFileSync(join(root,p.slice(1))))
         }

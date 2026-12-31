@@ -1,5 +1,12 @@
 # Changes
 
+## Unreleased · Spyrm Studio
+
+- [Arena and Echo Pro](docs/studio.md) add six classifier workers, validation traces, reversible teaching and private model chat.
+- [Model market](docs/market.md) provides four example classifiers, data-only imports and a separate operator review inbox.
+- [Compute](docs/compute.md) trains local and SSH jobs with verifiable archive receipts.
+- [Two CPU checks](docs/langrad-search.md) compare Spyrm and Langrad on shared inputs.
+
 ## 0.29.0 · Inspect a decision
 
 - The [project guide](README.md) walks through a complete local experiment, a PDF lookup, adapter training and reproducible evaluations. The desktop bundles remain previews while platform signing and interactive installation checks are incomplete.

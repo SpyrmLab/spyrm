@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="https://spyrmlab.github.io/spyrm/studio.html"><strong>Model Arena</strong></a> ·
+  <a href="https://spyrmlab.github.io/spyrm/studio.html#chat">Echo Pro</a> ·
+  <a href="https://spyrmlab.github.io/spyrm/market.html">Model market</a> ·
+  <a href="docs/compute.md">Compute</a> ·
   <a href="examples/README.md">Examples</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="#ask-a-pdf">Echo Library</a> ·
@@ -34,6 +38,17 @@
 <p align="center">
   <strong>English</strong> · <a href="docs/start/es.md">Español</a> · <a href="docs/start/fr.md">Français</a> · <a href="docs/start/de.md">Deutsch</a> · <a href="docs/start/pt-BR.md">Português</a> · <a href="docs/start/ja.md">日本語</a> · <a href="docs/start/ko.md">한국어</a> · <a href="docs/start/zh-CN.md">简体中文</a> · <a href="docs/start/id.md">Bahasa&nbsp;Indonesia</a>
 </p>
+
+## Start in the browser
+
+[Open Spyrm Studio](https://spyrmlab.github.io/spyrm/studio.html). Six workers fit different classifiers to the same messages. Watch them choose checkpoints and compare their decisions. On the starter inbox, Zip routes **My package broke** to delivery. Choose **Teach a correction → Try a correction example → Learn this** to teach returns. Undo the edit to check the difference.
+
+- [Inspect the run](docs/studio.md) one epoch at a time, try your own labels and save the winning model.
+- [Ask the team](https://spyrmlab.github.io/spyrm/studio.html#chat) about its measurements. Pick a local GGUF or download a model when you are ready.
+- [Share a classifier](docs/market.md) with credits and test messages. A listing stays local until you share it.
+- [Train a LoRA adapter](docs/compute.md) on your own machine or a trusted SSH worker. On the starter inbox Qwen went from 21 to 29 correct routes out of 32, while still assigning a team to 8 of 16 unrelated messages. [Repeat the test](scripts/compute-inbox.mjs) before using it.
+
+Studio runs on GitHub Pages and in the latest source checkout. The [0.29.0 downloads](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0) predate Studio. The continuous research lab below needs a running host.
 
 ## Run the six-agent demo
 
@@ -625,6 +640,8 @@ Only expose the isolated visitor server behind HTTPS. Review the exported files,
 [Set up a visitor server](docs/public-site.md) · [Operate the lab](docs/operations.md) · [Review Lab Pass](docs/lab-pass.md)
 
 ## Check the results
+
+**[Spyrm and Langrad on the same inputs](docs/langrad-search.md)** · In 3,454 TyDi QA searches, Spyrm found an answer passage in the first four results 83.6% of the time and Langrad 75.4%. Langrad returned fewer empty lists and led on Indonesian and Swahili at four results. With the same Qwen checkpoint, both engines produced the same 24 travel labels and got 14 right. The study measures retrieval and short classification responses.
 
 These are saved studies of **Spyrm 0.28.0**. The 0.29.0 release keeps the inputs, predictions and scoring instructions available for inspection. Replaying the saved scores uses no model weights. Retraining requires the original models and runtimes.
 

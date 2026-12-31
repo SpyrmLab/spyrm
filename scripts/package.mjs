@@ -11,6 +11,14 @@ import {checkExercise} from './reader-export.mjs'
 
 const root=realpathSync(resolve(import.meta.dirname,'..'))
 export const manifest=[
+  'scripts/compute-inbox.mjs','scripts/studio-site.mjs','engine/arena.mjs','public/studio.html','public/arena.css','public/arena.mjs',
+  'public/arena-chat.mjs','public/arena-compute.mjs','public/arena-pool.mjs','public/arena-worker.mjs',
+  'docs/studio.md','tests/arena.test.mjs',
+  'public/market.html','public/market.css','public/market.mjs','public/market.json','public/market-core.mjs',
+  'market/cli.mjs','market/curated.mjs','market/server.mjs','tests/market.test.mjs','docs/market.md',
+  'compute/cli.mjs','compute/jobs.mjs','compute/example.json','public/compute-job.mjs','docs/compute.md','tests/compute.test.mjs',
+  'docs/langrad-search.md','docs/langrad-search.json','docs/langrad-travel.json',
+  'scripts/langrad-search.mjs','scripts/langrad-search.py','scripts/langrad-travel.py',
   'scripts/desktop-smoke.mjs','docs/media/architecture.svg','docs/media/evaluation.svg',
   'CITATION.cff','scripts/notices.mjs','tests/notices.test.mjs',
   '.gitattributes','examples/README.md','examples/decision.mjs','examples/ferry.pdf','tests/decision-example.test.mjs',

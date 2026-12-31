@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Build-time, public values only. Never derive links from the Host header.
 export const pages=Object.freeze({
+  'studio.html':'/studio.html','market.html':'/market.html',
   'library.html':'/library','live.html':'/','pass.html':'/pass.html','research.html':'/research.html','playground.html':'/playground.html',
   'read.html':'/read.html','teach.html':'/teach.html','source.html':'/source/'
 })

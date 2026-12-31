@@ -2,7 +2,7 @@
 // Only the model worker can start WebAssembly. Only the explicit download
 // worker may contact the pinned public model host. No remote scripts.
 export function libraryHeaders(res,path){
-  const page=['/library','/library/','/library.html'].includes(path)
+  const page=['/library','/library/','/library.html','/studio.html'].includes(path)
   const model=path==='/library/model-worker.mjs'
   const download=path==='/library/download-worker.mjs'
   // WebKit also checks classic .js dependencies of a module worker,
