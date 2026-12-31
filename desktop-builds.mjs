@@ -1,41 +1,41 @@
 // SPDX-License-Identifier: MIT
 // Pinned public binaries. Update only after comparing against release checksums.
-export const version="0.29.0"
+export const version="0.30.0"
 export const builds=[
   {
     "id": "mac-arm64",
-    "name": "spyrm-0.29.0-mac-arm64.zip",
-    "bytes": 75932777,
-    "sha256": "b4c859fb590413185cbda25bdf93aadf5c9ad329f7b7929c893e9e8223630df7"
+    "name": "spyrm-0.30.0-mac-arm64.zip",
+    "bytes": 77428112,
+    "sha256": "9ea9e18c48442ad96e24f7f595ba38f3969b90ccb7fed3a4e2a0bb794f470a12"
   },
   {
     "id": "mac-x64",
-    "name": "spyrm-0.29.0-mac-x64.zip",
-    "bytes": 77375628,
-    "sha256": "e944ef50bc79c839f8b034c10111f0fc073dd5526864d315628ff924f587d1fc"
+    "name": "spyrm-0.30.0-mac-x64.zip",
+    "bytes": 78869714,
+    "sha256": "628476d599ec6cb64e3c2c9a1ec6cfc7720bb47ccbc27408102c0d84a0e9a504"
   },
   {
     "id": "linux-x64",
-    "name": "spyrm-0.29.0-linux-x64.tar.gz",
-    "bytes": 81025731,
-    "sha256": "c62984c2d5a108df33476ba09f5b0c5efab41e20f05e608c555cba324a5ab924"
+    "name": "spyrm-0.30.0-linux-x64.tar.gz",
+    "bytes": 82456479,
+    "sha256": "36edd7978a9bf6660decc1ecc01e7be72caba2b2be5cc145913bc8feaf86a115"
   },
   {
     "id": "linux-arm64",
-    "name": "spyrm-0.29.0-linux-arm64.tar.gz",
-    "bytes": 80616526,
-    "sha256": "aed2201e4e125200d87089e3ce8a43edba28c1c903893df881030969bd26479e"
+    "name": "spyrm-0.30.0-linux-arm64.tar.gz",
+    "bytes": 82058816,
+    "sha256": "841f2db27ecb229c3410f608abfca501de38e25b21b98d0cf3e8167cfd4a81ea"
   },
   {
     "id": "win-x64",
-    "name": "spyrm-0.29.0-win-x64.zip",
-    "bytes": 71450282,
-    "sha256": "c6f42a7495045b7b2945f4b0f8c865da364fce46a5b2b448293429ac4a4ba987"
+    "name": "spyrm-0.30.0-win-x64.zip",
+    "bytes": 72918816,
+    "sha256": "27a06eda3f0709397a0c5e55abd200981e1c228f66f2a2676fc8fd9034ef13ce"
   },
   {
     "id": "win-arm64",
-    "name": "spyrm-0.29.0-win-arm64.zip",
-    "bytes": 67450438,
-    "sha256": "138c5783ee4104c876ab5862edf99eee7f9908449d73ac1a29a9cf193ff81fcd"
+    "name": "spyrm-0.30.0-win-arm64.zip",
+    "bytes": 68918972,
+    "sha256": "8cda016dd3780d089bc22f81cd0385e22b039f7ccf098b3dc82570d40fa4e175"
   }
 ]
