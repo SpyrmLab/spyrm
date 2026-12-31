@@ -183,15 +183,15 @@ Open [the local lab](http://127.0.0.1:4937/) on the computer running the command
 Choose the [latest packages and checksums](https://github.com/SpyrmLab/spyrm/releases/latest). The archives include the Node.js runtime, local lab and source ZIP. Language model downloads are optional. Choose the architecture of the computer that will run Spyrm.
 
 <details>
-<summary>Archived desktop builds · v0.29.0 (before Studio)</summary>
+<summary>Studio desktop previews · v0.30.0</summary>
 
 | System | ARM64 | x64 |
 | --- | --- | --- |
-| macOS | [Apple silicon](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-mac-arm64.zip) | [Intel](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-mac-x64.zip) |
-| Windows | [Windows on Arm](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-win-arm64.zip) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-win-x64.zip) |
-| Linux | [ARM64](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-linux-arm64.tar.gz) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-linux-x64.tar.gz) |
+| macOS | [Apple silicon](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-mac-arm64.zip) | [Intel](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-mac-x64.zip) |
+| Windows | [Windows on Arm](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-win-arm64.zip) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-win-x64.zip) |
+| Linux | [ARM64](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-linux-arm64.tar.gz) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-linux-x64.tar.gz) |
 
-[Checksums](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/SHA256SUMS) · [Verify a download](docs/releases.md#verify-a-file) · [All v0.29.0 files](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0)
+[Checksums](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/SHA256SUMS) · [Verify a download](docs/releases.md#verify-a-file) · [All v0.30.0 files](https://github.com/SpyrmLab/spyrm/releases/tag/v0.30.0)
 
 </details>
 

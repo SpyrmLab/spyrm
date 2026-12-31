@@ -4,7 +4,7 @@
 
 ## Choose a workspace
 
-The hosted page can check a desktop archive, read text with an available local system voice and transfer a draft to the browser chat. The download menu links to the published **0.29.0** preview for six targets. That version predates these source tools. Check the architecture in your operating system. A matching SHA-256 checks file integrity against the listed build. It cannot establish publisher identity. Keep platform protections enabled.
+The hosted page can check a desktop archive, read text with an available local system voice and transfer a draft to the browser chat. The download menu links to the published **0.30.0** preview for six targets. Check the architecture in your operating system. A matching SHA-256 checks file integrity against the listed build. It cannot establish publisher identity. Keep platform protections enabled.
 
 For local file analysis or code proposals, use a current source checkout and Node.js 22 or later. Close any active desktop session first. Run `npm run tools` to open a private loopback session with autonomous training off. Keep the one-use launch link private. Set optional variables before starting the session. These examples use POSIX shell syntax.
 

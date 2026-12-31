@@ -1,16 +1,16 @@
 # Spyrm Desktop · preview
 
-## Download 0.29.0
+## Download 0.30.0
 
 | Platform | Apple silicon or ARM64 | Intel or AMD x64 |
 | --- | --- | --- |
-| macOS | [Apple silicon ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-mac-arm64.zip) | [Intel ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-mac-x64.zip) |
-| Windows | [ARM64 ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-win-arm64.zip) | [x64 ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-win-x64.zip) |
-| Linux | [ARM64 tar.gz](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-linux-arm64.tar.gz) | [x64 tar.gz](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-linux-x64.tar.gz) |
+| macOS | [Apple silicon ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-mac-arm64.zip) | [Intel ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-mac-x64.zip) |
+| Windows | [ARM64 ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-win-arm64.zip) | [x64 ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-win-x64.zip) |
+| Linux | [ARM64 tar.gz](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-linux-arm64.tar.gz) | [x64 tar.gz](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-0.30.0-linux-x64.tar.gz) |
 
-[Offline trainer](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) · [Reviewed source ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-source.zip) · [SHA-256 checksums](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/SHA256SUMS) · [Verification guide](releases.md#verify-a-file)
+[Offline trainer](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-offline.html) · [Reviewed source ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-source.zip) · [SHA-256 checksums](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/SHA256SUMS) · [Verification guide](releases.md#verify-a-file)
 
-The packages include Node.js for the CPU lab. Add local models separately for document answers or adapter training. [Read the preview notes](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0) before installing.
+The packages include Node.js for the CPU lab. Add local models separately for document answers or adapter training. [Read the preview notes](https://github.com/SpyrmLab/spyrm/releases/tag/v0.30.0) before installing.
 
 Choose the archive for your system and processor. Compare its SHA-256 digest with the release before opening it. Keep the entire extracted directory together. Use an account you control. No elevated privileges, wallet or cloud account are needed.
 
@@ -44,4 +44,4 @@ Stop the app before backing up this directory. Keep backups private. To upgrade,
 
 ## Offline trainer
 
-Download [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) and open it in a current browser. Edit the example groups, choose CPU or WebGPU, train, test and save the JSON model or an HTML tool for later use. Neither file needs a server. Example edits live only in the tab. Model exports can contain learned vocabulary. Keep exports private when using sensitive examples.
+Download [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-offline.html) and open it in a current browser. Edit the example groups, choose CPU or WebGPU, train, test and save the JSON model or an HTML tool for later use. Neither file needs a server. Example edits live only in the tab. Model exports can contain learned vocabulary. Keep exports private when using sensitive examples.

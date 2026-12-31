@@ -4,7 +4,7 @@
 
 ## ブラウザーでメッセージを分類する
 
-1. [ブラウザーで学習ツールを開きます](https://spyrmlab.github.io/spyrm/)。オフラインで使う場合は [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) をダウンロードして開きます。画面上部のメニューで「日本語」を選びます。
+1. [ブラウザーで学習ツールを開きます](https://spyrmlab.github.io/spyrm/)。オフラインで使う場合は [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-offline.html) をダウンロードして開きます。画面上部のメニューで「日本語」を選びます。
 2. 英語の例文はそのままにして、**CPU** を選び、「モデルを訓練」を押します。
 3. 「モデルを試す」に `Can you track my package?` と入力します。次に、入力内容を `Please refund my jacket` に置き換えます。予測結果は順に `Delivery`（配送）、`Returns`（返品）となるはずです。
 

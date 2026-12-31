@@ -4,7 +4,7 @@
 
 ## 在浏览器中给消息分类
 
-1. [在浏览器中打开训练工具](https://spyrmlab.github.io/spyrm/)，或下载 [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) 后离线打开。在页面顶部的菜单中选择“简体中文”。
+1. [在浏览器中打开训练工具](https://spyrmlab.github.io/spyrm/)，或下载 [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.30.0/spyrm-offline.html) 后离线打开。在页面顶部的菜单中选择“简体中文”。
 2. 保留默认的英文示例，选择 **CPU**，点击“训练模型”。
 3. 在“试用模型”中输入 `Can you track my package?`，再把内容换成 `Please refund my jacket`。预期结果依次为 `Delivery`（配送）和 `Returns`（退货）。
 
