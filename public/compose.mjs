@@ -19,7 +19,7 @@ const modes=$('mode'),prompt=$('prompt'),limit=$('limit'),panel=$('result')
 const buttons=Array.from(document.querySelectorAll('[data-task]'))
 const tasks=buttons.map(b=>b.dataset.task)
 const presentation=['heading','postscript','blanks','highlights','quoted']
-const names=[...presentation,'termMode','passage','answer-language','style','prompt','min','max','must','avoid','bullets','paragraphs','start','end','place','at','keys','from','numbers','term','uses','letterCase','noComma','limit','repair','json']
+const names=[...presentation,'termMode','passage','answer-language','style','prompt','min','max','must','avoid','bullets','paragraphs','start','end','place','at','keys','from','numbers','term','uses','letterCase','noComma','limit','repair','guided','json']
 // Status is read aloud. Avoid announcing unchanged text on a poll or input.
 const ftext=(id,s)=>{
   const node=$(id),text=String(s??'')
@@ -158,13 +158,25 @@ function controls(){
   const assessment=progress?'checkingSource':s.assessment?.flagged?'flaggedSource':s.assessment?'noSourceWarning':null
   status('source-assessment',reading&&assessment?'0.5B · '+t(assessment):'')
   $('source-assessment').classList.toggle('flag',assessment==='flaggedSource')
+  const prose=task==='writing'
+  const supported=modes.value==='echo'&&(prose||task==='math')
+  const guided=$('guided')
+  const paragraphs=Number($('paragraphs').value)
+  const incompatible=$('repair').checked||(prose?
+    $('json').checked||$('bullets').value||$('heading').value||$('postscript').value||
+    paragraphs===1||paragraphs>6||Number($('at').value)>6:size)
+  $('guided-option').hidden=!supported
+  guided.disabled=!supported||!!incompatible
+  if(guided.disabled)guided.checked=false
+  ftext('guided-label',t(prose?'sectionMode':'formulaMode'))
+  ftext('guided-hint',t(incompatible?'guidedConflict':prose?'sectionGuide':'formulaGuide'))
   $('clear-rules').hidden=!size
   panel.setAttribute('aria-busy',String(!!controller&&!planning&&!waiting))
   continuation()
 }
 function continuation(){
   const s=sheet(),r=s.result,d=r?.[s.show],b=r?.brief
-  const possible=!!b&&!!d?.clipped&&!d.sourceBound&&d.text.length<=32000
+  const possible=!!b&&d?.guidance!=='noFormula'&&!!d?.clipped&&!d.sourceBound&&d.text.length<=32000
   const repeated=!!d&&canRestart(task,b?.rules,d.text)
   const retry=repeated&&s.show!=='coach'
   const canReview=!!(info?.teacher&&b&&d?.text&&!r.coach&&d.text.length<=32000&&
@@ -223,8 +235,9 @@ function render(){
   const s=sheet(),record=s.result,draft=record?.[s.show]
   const current=record?draft?.text:s.partial
   const stats=draft?.stats
-  const declined=task==='reading'&&draft?.text.trim()==='∅'
-  const displayed=declined?t('declined'):current||''
+  const noFormula=draft?.guidance==='noFormula'
+  const declined=noFormula||task==='reading'&&draft?.text.trim()==='∅'
+  const displayed=declined?t(noFormula?'noFormula':'declined'):current||''
   continuation()
   $('empty').hidden=!!current
   caution(current)
@@ -400,7 +413,7 @@ function render(){
     mark.textContent=sourceText.slice(span.start,span.end)
     el.append(sourceText.slice(0,span.start),mark,sourceText.slice(span.end))
   }
-  ftext('note',[task==='reading'?t(draft.support||(declined?'notInSource':quote?draft.sourceBound?'sourceBound':'quoteNote':'quoteMiss')):'',draft.languageMismatch?t('wrongLanguage'):'',draft.restart?t('newDraftNote'):s.show==='coach'&&!pair?t('verifyCoach'):'',draft.excerpt?t('excerpt'):'',draft.structured?t('shaped'):draft.checksOnly?t('checksOnly'):'',draft.method==='closing'?t('changedEnd'):'',draft.period?t('periodEdit'):'',draft.line?t('editedLine')+' '+draft.line+'.':'',s.show==='coach'?'':record.issue?t('skipped'):record.edit?.optional?t('cutHint'):record.edit&&!record.accepted?t('editDeclined'):'',draft.clipped?t('truncated'):'',draft.trimmed?t('shorterContext'):'',task==='math'?t('caution'):s.show!=='coach'&&['letter','notes'].includes(record.style)?t('verifyFacts'):''].filter(Boolean).join(' '))
+  ftext('note',[draft.guidance==='sections'?t('sectionMode')+' · '+draft.sections+'.':draft.guidance==='formula'?t('formulaGuide'):'',task==='reading'?t(draft.support||(declined?'notInSource':quote?draft.sourceBound?'sourceBound':'quoteNote':'quoteMiss')):'',draft.languageMismatch?t('wrongLanguage'):'',draft.restart?t('newDraftNote'):s.show==='coach'&&!pair?t('verifyCoach'):'',draft.excerpt?t('excerpt'):'',draft.structured?t('shaped'):draft.checksOnly?t('checksOnly'):'',draft.method==='closing'?t('changedEnd'):'',draft.period?t('periodEdit'):'',draft.line?t('editedLine')+' '+draft.line+'.':'',s.show==='coach'?'':record.issue?t('skipped'):record.edit?.optional?t('cutHint'):record.edit&&!record.accepted?t('editDeclined'):'',draft.clipped?t('truncated'):'',draft.trimmed?t('shorterContext'):'',task==='math'?t('caution'):s.show!=='coach'&&['letter','notes'].includes(record.style)?t('verifyFacts'):''].filter(Boolean).join(' '))
 }
 async function sync(){
   clearTimeout(timer)
@@ -442,6 +455,7 @@ function onChunk(data,s,body){
   if(data.kind==='error')throw Error(data.error?.startsWith('Each example')?'invalid':'bad')
   if(data.kind==='start')s.activeCycle=data.cycle
   if(data.kind==='partial'){
+    if(data.section)ftext('state',t('generating')+' · '+data.section+'/'+data.total)
     const el=$('draft')
     const follow=el.scrollTop+el.clientHeight>=el.scrollHeight-64
     if(el.hidden){el.hidden=false;$('empty').hidden=true;caution(true)}
@@ -471,6 +485,7 @@ async function submit(e,extend=false,review=false){
   if(controller||$(deferred?'wait-draft':'create').disabled)return
   let path='/api/compose'
   let body={task,passage:task==='reading'?$('passage').value:undefined,style:$('style').value,outputLanguage:$('answer-language').value,mode:modes.value,prompt:prompt.value,limit:Number(limit.value),rules:rules(),
+    guided:!extend&&!review&&!$('guided').disabled&&$('guided').checked,
     repair:task!=='reading'&&!!info?.teacher&&$('repair').checked}
   const problem=draftConflict(body.rules)
   if(problem){
@@ -585,6 +600,7 @@ for(const b of buttons)b.onclick=()=>select(b.dataset.task)
 modes.onchange=()=>{sheet().mode=modes.value;controls()}
 function resetChecks(){
   for(const k of ['min','max','must','avoid','bullets','paragraphs','start','end','place','at','keys','from','numbers','term','uses','letterCase','termMode','blanks','highlights','heading','postscript'])$(k).value=''
+  $('guided').checked=false
   $('quoted').checked=false
   $('formatRules').open=false
   $('noComma').checked=false
@@ -709,7 +725,7 @@ $('apply-rules').onclick=()=>{
   if(controller||$('apply-rules').disabled||!sheet().offers?.length)return
   const changes=selectedChecks(sheet().offers)
   for(const [k,v] of Object.entries(changes)){
-    if(!names.includes(k)||['prompt','passage','limit','repair','answer-language'].includes(k))continue
+    if(!names.includes(k)||['prompt','passage','limit','repair','guided','answer-language'].includes(k))continue
     if($(k).type==='checkbox')$(k).checked=v
     else $(k).value=Array.isArray(v)?v.join(', '):v
   }

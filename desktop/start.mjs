@@ -29,7 +29,7 @@ export function desktopGate(port){
     if(req.headers.host!==host||req.headers['sec-fetch-site']==='cross-site')return deny()
     if(req.method==='GET'&&ticket&&path===ticket){
       ticket=null
-      res.writeHead(303,{'Set-Cookie':cookie+'; HttpOnly; Path=/; SameSite=Strict','Location':'/'})
+      res.writeHead(303,{'Set-Cookie':cookie+'; HttpOnly; Path=/; SameSite=Strict','Location':process.env.SPYRM_LOCAL_TOOLS==='1'&&!process.argv.includes('--app')?'/studio.html#tools':'/'})
       res.end()
       return false
     }
@@ -66,7 +66,7 @@ function openBrowser(url){
 }
 
 function serverClosed(server){server.once('close',()=>process.stdin.unref?.())}
-async function main(){
+export async function main(){
   process.umask(0o077)
   const native=process.argv.includes('--app'),test=process.argv.includes('--check')
   const temporary=test||native&&process.argv.includes('--temporary')

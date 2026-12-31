@@ -85,6 +85,7 @@ test('static build contains relative imports, public inputs and notices only',t=
     assert.ok(files.includes(name),name)
     assert.equal(endpoints.get('/'+name),name)
   }
+  assert.ok(readFileSync(join(dir,'index.html'),'utf8').includes('id="lab" href="./studio.html"'))
   assert.match(readFileSync(join(dir,'studio.html'),'utf8'),/data-host="pages"/)
   for(const name of files){
     assert.doesNotMatch(name,/(\.env|\.gguf|\.spyrm|\/runs|feed\/|server\.mjs|\.zip$)/)

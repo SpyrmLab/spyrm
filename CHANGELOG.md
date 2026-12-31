@@ -1,9 +1,14 @@
 # Changes
 
-## Unreleased · Spyrm Studio
+## Unreleased · Spyrm Studio 0.30.0
+
+- [Places](docs/places-model.md) adds Indonesian, English, Spanish and French routing. The earlier checkpoints and missed decisions remain available.
+- [Guided writing and arithmetic](docs/guided.md) add paragraph and expression checks in the local lab.
+- [Studio tools](docs/tools.md) add a platform picker, local archive verification, media readers, JavaScript proposals and an MCP server.
+- [Matched training](docs/all-projections.md) follows a [three-way CPU study](docs/three-way.md) with wider optional adapters.
 
 - [Arena and Echo Pro](docs/studio.md) add six classifier workers, validation traces, reversible teaching and private model chat.
-- [Model market](docs/market.md) provides four example classifiers, data-only imports and a separate operator review inbox.
+- [Model market](docs/market.md) provides six example classifiers, side-by-side batch checks, data-only imports and a separate operator review inbox.
 - [Compute](docs/compute.md) trains local and SSH jobs with verifiable archive receipts.
 - [Two CPU checks](docs/langrad-search.md) compare Spyrm and Langrad on shared inputs.
 

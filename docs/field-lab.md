@@ -69,7 +69,7 @@ Review sets are used repeatedly. They can influence later decisions. Use the [in
 
 ## Try a draft
 
-Open [Echo Studio](http://127.0.0.1:4937/compose.html). Choose a task, a model and a token limit. The 4B instructor, frozen half-billion parameter model, selected adapter, latest trial, manual adapter and individual agents are labeled separately. Availability depends on installed models and completed experiments. A rejected personal trial can be inspected when the agent has no selected weights.
+Open [Echo Studio](http://127.0.0.1:4937/compose.html). Choose a task, a model and a token limit. The 4B instructor, frozen half-billion parameter model, selected adapter, latest trial, manual adapter and individual agents are labeled separately. Availability depends on installed models and completed experiments. With the 4B instructor, [guided composition and arithmetic](guided.md) can build a draft paragraph by paragraph or evaluate a proposed expression locally. A rejected personal trial can be inspected when the agent has no selected weights.
 
 If another job has the model, **Write when free** holds one new request in this tab for up to 15 minutes. Leave the tab open. Writing starts when the page is visible and the same model is free. Choose **Stop** to cancel. The lab receives no prompt during the wait. If the selected checkpoint changes, review the selection before starting again.
 

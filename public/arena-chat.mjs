@@ -3,12 +3,14 @@ import {brief,recipes} from './engine/arena.mjs'
 import {catalog,savedModels,maxWeights} from './library/catalog.mjs'
 
 export function chat($,contest){
+  let stopVoice=()=>{}
   let id=0,spec,worker,download,busy=false,version=0,cache=new Map(),opened=false
   const history=recipes.map(()=>[])
   const say=text=>{$('chat-status').textContent=text}
   const info=text=>{$('model-status').textContent=text}
   const controls=()=>{
     $('send').disabled=busy||!spec
+    $('speak').hidden=busy||!history[id].length||!('speechSynthesis' in globalThis)
     $('halt').hidden=!busy
     for(const b of [$('forget'),$('get'),$('model'),$('weights'),$('device'),...buttons])b.disabled=busy
   }
@@ -25,6 +27,7 @@ export function chat($,contest){
   }
   function refresh(){
     if(busy)return
+    controls()
     const agent=recipes[id], run=contest()?.lanes[id]
     $('role').textContent=agent.role+(run?' Current test result '+run.report.correct+'/'+run.report.total+'.':'')
     $('ask-label').textContent='Message '+agent.name
@@ -36,7 +39,7 @@ export function chat($,contest){
     const b=document.createElement('button')
     b.type='button'
     b.textContent=name
-    b.onclick=()=>{id=i;say('');refresh()}
+    b.onclick=()=>{stopVoice();id=i;say('');refresh()}
     $('agents').append(b)
     return b
   })
@@ -103,7 +106,13 @@ export function chat($,contest){
     }
     w.postMessage({id:m.id})
   }
+  $('speak').onclick=async()=>{
+    const {readAloud,stopReading}=await import('./arena-tools.mjs')
+    stopVoice=stopReading
+    readAloud(history[id].at(-1)?.content,say)
+  }
   $('forget').onclick=()=>{
+    stopVoice()
     history[id]=[]
     refresh()
     say('Conversation cleared.')
@@ -123,6 +132,7 @@ export function chat($,contest){
   }
   $('composer').onsubmit=e=>{
     e.preventDefault()
+    stopVoice()
     if(!spec||busy)return
     const question=$('question').value.trim()
     if(!question)return
@@ -168,7 +178,7 @@ export function chat($,contest){
       refresh()
       say(data.runtime.backend+' · '+(data.ms/1000).toFixed(2)+' s'+(data.reason==='length'?' · Output limit reached':''))
     }
-    w.postMessage({spec:{...spec,key:spec.id+'-'+version,device},messages,limit:256})
+    w.postMessage({spec:{...spec,key:spec.id+'-'+version,device},messages,limit:Number($('limit').value)})
   }
   return {refresh,open(){
     refresh()

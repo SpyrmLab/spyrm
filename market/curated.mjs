@@ -2,6 +2,9 @@
 // Rebuild the included listings from original data and the credited travel subset.
 import { load, train } from '../engine/index.mjs'
 import { splitRows } from '../engine/examples.mjs'
+import { trainPlaces, rowsFor } from '../scripts/places-train.mjs'
+import { tests as placesTests } from '../datasets/places-test.mjs'
+import { predict } from '../engine/features.mjs'
 import { draft } from '../public/market-core.mjs'
 
 const messages = {
@@ -13,6 +16,11 @@ const messages = {
 export function trainingData(key) {
   if (key !== 'pesan') return load(key)
   return splitRows(Object.entries(messages).flatMap(([label, rows]) => rows.map(text => [text, label])))
+}
+export function benchmarkRows(key) {
+  if (key !== 'places') return trainingData(key).test
+  return Object.values(placesTests).flatMap(rowsFor).map(([text,label]) =>
+    [text, label==='outside'||label==='ambiguous' ? 'oos' : label])
 }
 const collection = [
   ['inbox','Support inbox','Sort order questions into access, billing, delivery and returns.',
@@ -35,5 +43,21 @@ export async function curated() {
     const item = await draft(model, {title, author:'Spyrm', summary, license, credit, examples})
     catalog.push({...item, benchmark:{correct:report.correct, total:report.total, dataset}})
   }
+  const {model} = trainPlaces()
+  const examples = ['Di mana restoran terdekat?', 'How do I get to the train station?',
+    '¿Dónde encuentro un café cerca de mí?', 'Comment aller au port à pied ?']
+  const item = await draft(model, {
+    title:'Places · ID EN ES FR',author:'Spyrm',license:'MIT',examples,
+    summary:'Classify Indonesian, English, Spanish and French requests about places. Check every suggestion, especially French directions. No map lookup or booking.',
+    credit:'Spyrm contributors (2026). Original examples in datasets/places.mjs. The small test in datasets/places-test.mjs includes 48 expected reviews. See docs/places-model.md.'
+  })
+  const rows = benchmarkRows('places')
+  const correct = rows.filter(([text,label])=>predict(text,model).route===label).length
+  catalog.push({...item,benchmark:{correct,total:rows.length,dataset:'places'}})
+  const alternate=train(trainingData('inbox'),{mode:'Words'})
+  const words=await draft(alternate.model,{title:'Inbox · Word model',author:'Spyrm',license:'MIT',
+    examples:collection[0][3],credit:catalog[0].credit,
+    summary:'Same support categories and splits as Support inbox. Compare word features against the default fragment model.'})
+  catalog.push({...words,benchmark:{correct:alternate.report.correct,total:alternate.report.total,dataset:'inbox'}})
   return catalog
 }

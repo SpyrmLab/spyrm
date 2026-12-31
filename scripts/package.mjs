@@ -11,6 +11,14 @@ import {checkExercise} from './reader-export.mjs'
 
 const root=realpathSync(resolve(import.meta.dirname,'..'))
 export const manifest=[
+  'integrations/mcp.mjs','integrations/repair.mjs','integrations/repair-cli.mjs','integrations/editor.mjs','integrations/studio.mjs',
+  'integrations/media.mjs','integrations/Inspect.swift','docs/tools.md','tests/tools.test.mjs','tests/distributed.test.mjs',
+  'compute/pool.mjs','compute/shards.mjs','compute/workers.json','public/arena-tools.mjs','public/desktop-builds.mjs',
+  'public/install-worker.mjs','public/market-compare.mjs',
+  'public/places.json','scripts/places-train.mjs','datasets/places.mjs','datasets/places-test.mjs','tests/places-model.test.mjs','docs/places-model.md',
+  'engine/guided.mjs','scripts/guided-study.mjs','tests/guided.test.mjs','docs/guided.md','docs/guided.json',
+  'scripts/three_way.py','tests/test_three_way.py','docs/three-way.json','docs/three-way.md',
+  'tests/test_all_projections.py','docs/all-projections.md','docs/all-projections.json','scripts/all_projections.py',
   'scripts/compute-inbox.mjs','scripts/studio-site.mjs','engine/arena.mjs','public/studio.html','public/arena.css','public/arena.mjs',
   'public/arena-chat.mjs','public/arena-compute.mjs','public/arena-pool.mjs','public/arena-worker.mjs',
   'docs/studio.md','tests/arena.test.mjs',

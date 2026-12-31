@@ -152,3 +152,13 @@ export function calculations(text){
   }
   return {records,skipped:seen-records.length}
 }
+
+// Use the same exact implementation for both the proposed expression and
+// the independent display check. Never send the proposal to a JS interpreter.
+export function exactValue(expression){
+  if(typeof expression!=='string'||expression.length>120||!/^[\d()+*/. -]+$/.test(expression))return null
+  try{
+    const value=simplified(...fraction(expression))
+    return value.length<=38?value:null
+  }catch{return null}
+}

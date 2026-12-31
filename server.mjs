@@ -1,4 +1,8 @@
 // Local-only service. Never expose this unauthenticated server on a public interface.
+import {inspect,mediaTypes} from './integrations/media.mjs'
+import {propose} from './integrations/repair.mjs'
+import {capabilities} from './local.mjs'
+import {randomUUID} from 'node:crypto'
 import http from 'node:http'
 import {libraryAnswer,libraryStatus} from './library.mjs'
 import {meetingRooms} from './broadcast/rooms.mjs'
@@ -46,7 +50,8 @@ export function createLab(dir=workspace(),seed=true,server=http.createServer(),{
   const automatic=new GenerativeTeam(generation,agents,{allow:!torchFirst&&process.env.SPYRM_AUTONOMY!=='0'})
   const composer=new Composer(automatic)
   const comparisons=new PairBench(automatic)
-  let bundle,trainer
+  let bundle,trainer,toolsBusy=false
+  const toolsEnabled=typeof authorize==='function'&&process.env.SPYRM_LOCAL_TOOLS==='1'
   function pocket(){
     if(!trainer){
       const bytes=offline()
@@ -84,6 +89,7 @@ export function createLab(dir=workspace(),seed=true,server=http.createServer(),{
         if(p==='/spyrm-offline.html')return file('application/octet-stream','offline.html',pocket().bytes)
         if(p==='/downloads.json')return send({items:[pocket().item]})
         if(p==='/api/research')return send({updated:Date.now(),stale:false,frame:projection(automatic.state,generation.runs)})
+        if(p==='/api/studio/tools'&&toolsEnabled)return send({...mediaTypes(),code:capabilities.teacher})
         if(p==='/api/pairs')return send(comparisons.status())
         if(p==='/api/compose')return send({...composer.status(),pairs:comparisons.status().pairs.length,readerCheck:hasReader(generation)})
         if(p==='/api/library')return send({...await libraryStatus(generation),rooms:!!rendezvous,directory:!!rendezvous&&directory})
@@ -147,7 +153,7 @@ export function createLab(dir=workspace(),seed=true,server=http.createServer(),{
           res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'})
           return res.end(readFileSync(join(import.meta.dirname,studioData[p.slice(1)])))
         }
-        if(['/market.json','/model-study.json','/gpu-check.json','/previous-check.json','/cpu-check.json','/pass-sample.json','/reading.json','/languages-retest.json','/notebooks-retest.json','/retest.json','/field-benchmark.json','/transfer-benchmark.json','/lists-benchmark.json','/members-benchmark.json','/passages-benchmark.json','/steps-benchmark.json','/languages-benchmark.json','/notebooks-benchmark.json','/samples.json'].includes(p)){
+        if(['/places.json','/market.json','/model-study.json','/gpu-check.json','/previous-check.json','/cpu-check.json','/pass-sample.json','/reading.json','/languages-retest.json','/notebooks-retest.json','/retest.json','/field-benchmark.json','/transfer-benchmark.json','/lists-benchmark.json','/members-benchmark.json','/passages-benchmark.json','/steps-benchmark.json','/languages-benchmark.json','/notebooks-benchmark.json','/samples.json'].includes(p)){
           res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'})
           return res.end(readFileSync(join(root,p.slice(1))))
         }
@@ -157,6 +163,10 @@ export function createLab(dir=workspace(),seed=true,server=http.createServer(),{
           const path=join(root,url)
           if(statSync(path,{throwIfNoEntry:false})?.isFile()){
             if(url.startsWith('/art/')||url.startsWith('/fonts/'))res.setHeader('Cache-Control','private, max-age=3600')
+            if(toolsEnabled&&url==='/studio.html'){
+              res.writeHead(200,{'Content-Type':type})
+              return res.end(readFileSync(path,'utf8').replace('data-host="lab"','data-host="lab" data-local-tools'))
+            }
             if(authorize&&weights&&url==='/library.html'){
               res.writeHead(200,{'Content-Type':type})
               return res.end(readFileSync(path,'utf8').replace('<html lang="en">','<html lang="en" data-desktop>'))
@@ -166,6 +176,23 @@ export function createLab(dir=workspace(),seed=true,server=http.createServer(),{
         }
       }else if(req.method==='POST'){
         const data=await body(req)
+        if(toolsEnabled&&['/api/studio/inspect','/api/studio/repair'].includes(p)){
+          if(req.headers.origin!=='http://'+host)return send({error:'Open Studio locally.'},403)
+          if(toolsBusy)return send({error:'A local tool is already running.'},409)
+          toolsBusy=true
+          const abort=new AbortController()
+          res.once('close',()=>abort.abort())
+          const signal=AbortSignal.any([abort.signal,AbortSignal.timeout(120000)])
+          try{
+            if(p.endsWith('/repair')){
+              const id=randomUUID(),ctrl=generation.acquire(id,true)
+              try{return send(await propose(data,AbortSignal.any([ctrl.signal,signal])))}
+              finally{generation.release(id)}
+            }
+            if(typeof data.base64!=='string'||data.base64.length>2933336)throw Error('Use a file up to 2.2 MB.')
+            return send(await inspect(Buffer.from(data.base64,'base64'),signal))
+          }finally{toolsBusy=false}
+        }
         switch(p){
           case '/api/library/chat':return await libraryAnswer(generation,data,res)
           case '/api/library/release':return send({released:generation.chat.release(data.lease)})

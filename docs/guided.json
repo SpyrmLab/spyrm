@@ -1,0 +1,745 @@
+{
+  "format": 1,
+  "modelName": "Qwen3.5 4B GGUF",
+  "runtime": "llama.cpp build 12110, Apple Silicon Metal",
+  "seed": 42,
+  "ordinary": {
+    "arm": "single",
+    "model": "27caeb0e4b999d92ce0a9fdbdd1a7ba5112908d9de125645883732274be2ea77",
+    "questions": "c3544ef55e0d9310bdbc4398d526e26aaa9fd5659b32d9d9d0f2b181bb6f8398",
+    "math": [
+      {
+        "language": "en",
+        "tokens": 105,
+        "ms": 4789,
+        "sha": "407e8d8591ffb6a2298dc7b69b268caa2228ccac2d94e030fcbf4f7f2ed8fec8",
+        "clipped": false,
+        "lastLine": "The theatre kept 4997 dollars.",
+        "value": 4997,
+        "expected": 4997,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 84,
+        "ms": 3755,
+        "sha": "30e17e74a43870241483b4c2dfec35a196e4a6b00a64428df2fe7f4ff5857fe7",
+        "clipped": false,
+        "lastLine": "Jadi, pensil yang tersisa adalah 845 pensil.",
+        "value": 845,
+        "expected": 845,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 36,
+        "ms": 1983,
+        "sha": "14597fb4206c1735c12d400f422e954d17e732a35ccd97fad909aa037a28bf4a",
+        "clipped": false,
+        "lastLine": "2394 grams",
+        "value": 2394,
+        "expected": 2394,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 41,
+        "ms": 2161,
+        "sha": "1fd566263a4f1f42aaebba6725fc6df83ca66744e21811d034847a233f0c601c",
+        "clipped": false,
+        "lastLine": "Jawaban: 36 apel per peti.",
+        "value": 36,
+        "expected": 36,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 74,
+        "ms": 3235,
+        "sha": "fed7265cd9e18ec791705c72aa893c0556704bf41c2460a67893f480bf5eabbb",
+        "clipped": false,
+        "lastLine": "235 packs",
+        "value": 235,
+        "expected": 235,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 89,
+        "ms": 3768,
+        "sha": "732ed6ddf050811d229946ece543ab47e478b4258305b46adae49d7d09ea3cab",
+        "clipped": false,
+        "lastLine": "Jawaban: 8.085.000 rupiah",
+        "value": 8085000,
+        "expected": 8085000,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 59,
+        "ms": 3113,
+        "sha": "4290f0f609cfefb44f160ed55ea93532705e8e705401af23b61ba73c31e8a3e8",
+        "clipped": false,
+        "lastLine": "429 seats",
+        "value": 429,
+        "expected": 429,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 103,
+        "ms": 4360,
+        "sha": "418063b54b77735f44973d043220520182848b3c4a13ae9afd2bc5b71ce25ea0",
+        "clipped": false,
+        "lastLine": "Jawaban: 206 km",
+        "value": 206,
+        "expected": 206,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 60,
+        "ms": 2863,
+        "sha": "e07141b5fabe7da39cff8aec8867c102374d29fa97231573ea76ddc2a0af18ad",
+        "clipped": false,
+        "lastLine": "805 novels",
+        "value": 805,
+        "expected": 805,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 48,
+        "ms": 2458,
+        "sha": "bd8bd814d264cff49486c4c153421d841d868c8ab2d6427531de7a59fa87275c",
+        "clipped": false,
+        "lastLine": "1503 meter persegi",
+        "value": 1503,
+        "expected": 1503,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 66,
+        "ms": 3108,
+        "sha": "dc3e3ecf3faded6963d72da03225dc0400b5c85da949b5cf1cbb8e5bdc163498",
+        "clipped": false,
+        "lastLine": "26 seedlings",
+        "value": 26,
+        "expected": 26,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 33,
+        "ms": 1951,
+        "sha": "c64a2b11c7568e4b90b16faa237b3bc05a46d37b65eff64973bdd6a715a5c292",
+        "clipped": false,
+        "lastLine": "Jawaban: 1054 anggota.",
+        "value": 1054,
+        "expected": 909,
+        "correct": false
+      }
+    ],
+    "writing": [
+      {
+        "language": "en",
+        "tokens": 418,
+        "ms": 16239,
+        "sha": "19817cbf507ab66f83118a0844360d8d4c288283fb72176ff06f136588590836",
+        "clipped": false,
+        "words": 362,
+        "paragraphs": 4,
+        "failed": [],
+        "languageGuess": "en",
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 319,
+        "ms": 12199,
+        "sha": "f68802ad57406b99a9ff6a2ca9744c0f0d83596ce81fe3c206a5dc7f674f1a0c",
+        "clipped": false,
+        "words": 224,
+        "paragraphs": 3,
+        "failed": [
+          "min"
+        ],
+        "languageGuess": "id",
+        "correct": false
+      },
+      {
+        "language": "en",
+        "tokens": 537,
+        "ms": 20777,
+        "sha": "377c0ffed3f19bedb51692ccbb5436db2716246069873147df26e1324c2ca3d9",
+        "clipped": false,
+        "words": 484,
+        "paragraphs": 5,
+        "failed": [
+          "max"
+        ],
+        "languageGuess": "en",
+        "correct": false
+      },
+      {
+        "language": "id",
+        "tokens": 477,
+        "ms": 21867,
+        "sha": "eb912700e2ce8f2649c989f4065845d50154fe356769911d0aac5529f80d3591",
+        "clipped": false,
+        "words": 371,
+        "paragraphs": 4,
+        "failed": [],
+        "languageGuess": "id",
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 506,
+        "ms": 24529,
+        "sha": "eae9841dd0e0777d70216cac0b25aca91cf0d6442b2f9d89f1b2bff3d36735ae",
+        "clipped": false,
+        "words": 446,
+        "paragraphs": 4,
+        "failed": [
+          "max",
+          "start"
+        ],
+        "languageGuess": "en",
+        "correct": false
+      },
+      {
+        "language": "id",
+        "tokens": 584,
+        "ms": 25994,
+        "sha": "203030b33047f6a2e795422b26acf6dff5282d5b32532c36abeae835cb2a786b",
+        "clipped": false,
+        "words": 428,
+        "paragraphs": 5,
+        "failed": [],
+        "languageGuess": "id",
+        "correct": true
+      }
+    ]
+  },
+  "guided": {
+    "arm": "guided",
+    "model": "27caeb0e4b999d92ce0a9fdbdd1a7ba5112908d9de125645883732274be2ea77",
+    "questions": "c3544ef55e0d9310bdbc4398d526e26aaa9fd5659b32d9d9d0f2b181bb6f8398",
+    "math": [
+      {
+        "language": "en",
+        "tokens": 20,
+        "ms": 2754,
+        "sha": "abcfc61bca87ae81aa0cdc7e98623337b3218f7b7d0af6a9f92e1cd29ce76ff7",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "237 * 18 + 164 * 9 - 745 = 4997",
+        "value": 4997,
+        "expected": 4997,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 11,
+        "ms": 2338,
+        "sha": "36c6f7ad7039cbcff67af52da340fb3366f04709f47f13c382542883ab99c667",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "43 * 24 - 187 = 845",
+        "value": 845,
+        "expected": 845,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 13,
+        "ms": 2864,
+        "sha": "40493a0605136cb00744477d9c324e44e23f5506c38642fd7dcd3d61f2f80af8",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "9500 - 187 * 38 = 2394",
+        "value": 2394,
+        "expected": 2394,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 15,
+        "ms": 2225,
+        "sha": "7d461858136f6659512d4308e04e5f49f24e6f446144be5fd7896afa0e515a84",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "(1386 - 126) / 35 = 36",
+        "value": 36,
+        "expected": 36,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 18,
+        "ms": 2894,
+        "sha": "4da8ce23e9e9376755c3d964933c655007d7dfd03ca309a973cc13eec653dd38",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "(375 * 16 - 125) / 25 = 235",
+        "value": 235,
+        "expected": 235,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 20,
+        "ms": 2580,
+        "sha": "a4653da9bc31370279ae0b3f95fc521702e244139db41949874c884f9da8546f",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "87 * 73000 + 34 * 51000 = 8085000",
+        "value": 8085000,
+        "expected": 8085000,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 18,
+        "ms": 2435,
+        "sha": "362570912d3368e139401be46909a1bf05b304e95fa671b63f72da511381ca40",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "(46 * 19) - 328 - 117 = 429",
+        "value": 429,
+        "expected": 429,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 17,
+        "ms": 2767,
+        "sha": "9dca343ae0c206b1beb9e9932fcfac18d9c949cc1276bf5130a45bc32a74bfc8",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "(36 * 17) - (29 * 14) = 206",
+        "value": 206,
+        "expected": 206,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 19,
+        "ms": 2147,
+        "sha": "e5ba0b9b55e58f6822ec8fb2f832993549e47d48055cdd40a5b93a211aa98cf1",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "92 * 17 + 105 - 27 * 32 = 805",
+        "value": 805,
+        "expected": 805,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 13,
+        "ms": 2435,
+        "sha": "e853b1d31cc2a7f2e0f91ca231dd2dae5728aafc601e33af05232779be455e3e",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "(47 * 36) - 189 = 1503",
+        "value": 1503,
+        "expected": 1503,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 11,
+        "ms": 2446,
+        "sha": "e56b91ece833d481a70813a14d2dae0edc39af52b61a5863d573fb940863077e",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "348 - 14 * 23 = 26",
+        "value": 26,
+        "expected": 26,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 14,
+        "ms": 1916,
+        "sha": "1a4be7b93d0a6579182393eaaa583631ab600efb544be4b275275f7b77f1779e",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "815 + 23 * 7 - 67 = 909",
+        "value": 909,
+        "expected": 909,
+        "correct": true
+      }
+    ],
+    "writing": [
+      {
+        "language": "en",
+        "tokens": 389,
+        "ms": 30240,
+        "sha": "380f67346c32b85b535e889b409ac007dd7afb388c68960d50a7bf3f8ff5121f",
+        "clipped": false,
+        "method": "sections",
+        "words": 329,
+        "paragraphs": 4,
+        "failed": [],
+        "languageGuess": "en",
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 322,
+        "ms": 27247,
+        "sha": "52a8791bba2d655a9735bf1d3a35e4f39188e591d12f99393c06cdce7c877c92",
+        "clipped": false,
+        "method": "sections",
+        "words": 237,
+        "paragraphs": 3,
+        "failed": [],
+        "languageGuess": "id",
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 469,
+        "ms": 42782,
+        "sha": "805b9ef0baaff235390c0f787b3a9a5750a821652cea7f20ff766d5e63b0e9aa",
+        "clipped": false,
+        "method": "sections",
+        "words": 407,
+        "paragraphs": 5,
+        "failed": [],
+        "languageGuess": "en",
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 407,
+        "ms": 30047,
+        "sha": "2dc12905430a35fb84ac303d61c5e9274ebe2c3f6ce9f6d3368f40603175be31",
+        "clipped": false,
+        "method": "sections",
+        "words": 305,
+        "paragraphs": 4,
+        "failed": [],
+        "languageGuess": "id",
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 375,
+        "ms": 24941,
+        "sha": "bb4e31295e9d7c4ac99378b35f291f83b2138ee6920f9e90f9726c5ef685dded",
+        "clipped": false,
+        "method": "sections",
+        "words": 315,
+        "paragraphs": 4,
+        "failed": [
+          "start"
+        ],
+        "languageGuess": "en",
+        "correct": false
+      },
+      {
+        "language": "id",
+        "tokens": 542,
+        "ms": 33594,
+        "sha": "ccdadd815643e24e970a38e18bfe9bb80b2d89d89792e1ae41e9c4cbeefa7ff8",
+        "clipped": false,
+        "method": "sections",
+        "words": 379,
+        "paragraphs": 5,
+        "failed": [],
+        "languageGuess": "id",
+        "correct": true
+      }
+    ]
+  },
+  "prototype": {
+    "label": "Retired first attempt. Repeated global requirements in each paragraph. Used for development only.",
+    "writing": [
+      {
+        "language": "en",
+        "tokens": 384,
+        "ms": 19233,
+        "sha": "0f39131e89cbadc9b7ec84a292d15054f145dd65c38c86ca6baf7e075d99248e",
+        "clipped": true,
+        "method": "sections",
+        "words": 330,
+        "paragraphs": 1,
+        "failed": [
+          "paragraphs",
+          "end"
+        ],
+        "languageGuess": "en",
+        "correct": false
+      },
+      {
+        "language": "id",
+        "tokens": 384,
+        "ms": 21356,
+        "sha": "22c871f754a2914c32db3df99e58f9fc4a75d11f430206e697c01db96239abe7",
+        "clipped": true,
+        "method": "sections",
+        "words": 271,
+        "paragraphs": 1,
+        "failed": [
+          "paragraphs",
+          "end"
+        ],
+        "languageGuess": "id",
+        "correct": false
+      },
+      {
+        "language": "en",
+        "tokens": 384,
+        "ms": 20319,
+        "sha": "3ebd4f1c7556c0dea625277d9fa744369fc1d81601e5968478a6b8dde6b93818",
+        "clipped": true,
+        "method": "sections",
+        "words": 337,
+        "paragraphs": 1,
+        "failed": [
+          "min",
+          "paragraphs",
+          "place"
+        ],
+        "languageGuess": "en",
+        "correct": false
+      },
+      {
+        "language": "id",
+        "tokens": 792,
+        "ms": 58810,
+        "sha": "05f62a4d1413256ae39f5858f78ec55eb797c93865403eb6ff48d3577b519dac",
+        "clipped": false,
+        "method": "sections",
+        "words": 605,
+        "paragraphs": 4,
+        "failed": [
+          "max",
+          "place"
+        ],
+        "languageGuess": "id",
+        "correct": false
+      },
+      {
+        "language": "en",
+        "tokens": 384,
+        "ms": 25982,
+        "sha": "ce1fcab8a8dc2d05bcbc517315e7ccdd676a986ef4bbce3d5a73e2ceb78bfa45",
+        "clipped": true,
+        "method": "sections",
+        "words": 330,
+        "paragraphs": 1,
+        "failed": [
+          "paragraphs",
+          "start"
+        ],
+        "languageGuess": "en",
+        "correct": false
+      },
+      {
+        "language": "id",
+        "tokens": 535,
+        "ms": 41675,
+        "sha": "d351e3787e47f3be4480e060cac748e2dd5ef2c51c9ef679a238b9380b18050f",
+        "clipped": true,
+        "method": "sections",
+        "words": 376,
+        "paragraphs": 2,
+        "failed": [
+          "paragraphs"
+        ],
+        "languageGuess": "id",
+        "correct": false
+      }
+    ]
+  },
+  "confirmation": {
+    "single": {
+      "arm": "single",
+      "model": "27caeb0e4b999d92ce0a9fdbdd1a7ba5112908d9de125645883732274be2ea77",
+      "questions": "b1ac00a043884a1c70c3df4dabfde4cfaf0b4d34a258e22cd6e8ff6db764b403",
+      "math": [],
+      "writing": [
+        {
+          "language": "id",
+          "tokens": 300,
+          "ms": 18203,
+          "sha": "d0b7132e84d9dda570457ad3eeb1ac004e7dda7502b24998aa978980b3c84e47",
+          "clipped": false,
+          "words": 227,
+          "paragraphs": 4,
+          "failed": [
+            "min"
+          ],
+          "languageGuess": "id",
+          "correct": false
+        },
+        {
+          "language": "en",
+          "tokens": 523,
+          "ms": 32007,
+          "sha": "6cdce9591d522fb3525c3847e7630e656ad0e28c94459b155b64f0b89452e90d",
+          "clipped": false,
+          "words": 482,
+          "paragraphs": 4,
+          "failed": [
+            "max"
+          ],
+          "languageGuess": "en",
+          "correct": false
+        },
+        {
+          "language": "en",
+          "tokens": 564,
+          "ms": 34687,
+          "sha": "0ccf7ba4de3b4c4ee27cb168ea0ff8a01b1de9596f9497f62cf096580006fccd",
+          "clipped": false,
+          "words": 493,
+          "paragraphs": 5,
+          "failed": [
+            "max",
+            "start"
+          ],
+          "languageGuess": "en",
+          "correct": false
+        },
+        {
+          "language": "id",
+          "tokens": 451,
+          "ms": 27426,
+          "sha": "fa2d2577f02ea4d8fbaa0e9191e2ab5d89ae1098a4b28c4235efb42beaa930ce",
+          "clipped": false,
+          "words": 349,
+          "paragraphs": 3,
+          "failed": [
+            "max"
+          ],
+          "languageGuess": "id",
+          "correct": false
+        }
+      ]
+    },
+    "guided": {
+      "arm": "guided",
+      "model": "27caeb0e4b999d92ce0a9fdbdd1a7ba5112908d9de125645883732274be2ea77",
+      "questions": "b1ac00a043884a1c70c3df4dabfde4cfaf0b4d34a258e22cd6e8ff6db764b403",
+      "math": [],
+      "writing": [
+        {
+          "language": "id",
+          "tokens": 384,
+          "ms": 44280,
+          "sha": "6bfcd3c061b84b6bffcc26759ab842d997e03bd04938af297586a7a9123421d8",
+          "clipped": false,
+          "method": "sections",
+          "words": 266,
+          "paragraphs": 4,
+          "failed": [],
+          "languageGuess": "id",
+          "correct": true
+        },
+        {
+          "language": "en",
+          "tokens": 362,
+          "ms": 36959,
+          "sha": "cfa6ff0a442b1fef0798d2c110bb57ab14f48d11336a5710e42710ed7d448de7",
+          "clipped": false,
+          "method": "sections",
+          "words": 315,
+          "paragraphs": 4,
+          "failed": [],
+          "languageGuess": "en",
+          "correct": true
+        },
+        {
+          "language": "en",
+          "tokens": 488,
+          "ms": 33156,
+          "sha": "33f3a6073b2f95b5e1cf115c4ea29816eff80f576c5adca9edc3b6578c10f2c9",
+          "clipped": false,
+          "method": "sections",
+          "words": 415,
+          "paragraphs": 5,
+          "failed": [],
+          "languageGuess": "en",
+          "correct": true
+        },
+        {
+          "language": "id",
+          "tokens": 277,
+          "ms": 21398,
+          "sha": "97b62bd6a0b64cfa6092ace87522806c757636ed17e0fe962a402a2e3e17415d",
+          "clipped": false,
+          "method": "sections",
+          "words": 225,
+          "paragraphs": 3,
+          "failed": [
+            "place"
+          ],
+          "languageGuess": "id",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "controls": {
+    "arm": "guided",
+    "model": "27caeb0e4b999d92ce0a9fdbdd1a7ba5112908d9de125645883732274be2ea77",
+    "questions": "1fb3340eeb683e3a20899d65fd6344b6b0b711fbe65d37805107413cc4198e20",
+    "math": [
+      {
+        "language": "en",
+        "tokens": 4,
+        "ms": 2049,
+        "sha": "a20138db1ab6c0e68990e588dc56bbce1dd91055131705416cd47edb41cc1947",
+        "clipped": false,
+        "method": "formula",
+        "lastLine": "42/7 = 6",
+        "value": 6,
+        "expected": null,
+        "correct": false
+      },
+      {
+        "language": "id",
+        "tokens": 1,
+        "ms": 1198,
+        "sha": "73c8ffe9553f8c24730219e392209eaa97d52ee18633550b3ce8526c9955e6e0",
+        "clipped": false,
+        "method": "noFormula",
+        "lastLine": "∅",
+        "value": null,
+        "expected": null,
+        "correct": true
+      },
+      {
+        "language": "en",
+        "tokens": 1,
+        "ms": 1223,
+        "sha": "73c8ffe9553f8c24730219e392209eaa97d52ee18633550b3ce8526c9955e6e0",
+        "clipped": false,
+        "method": "noFormula",
+        "lastLine": "∅",
+        "value": null,
+        "expected": null,
+        "correct": true
+      },
+      {
+        "language": "id",
+        "tokens": 1,
+        "ms": 2526,
+        "sha": "73c8ffe9553f8c24730219e392209eaa97d52ee18633550b3ce8526c9955e6e0",
+        "clipped": false,
+        "method": "noFormula",
+        "lastLine": "∅",
+        "value": null,
+        "expected": null,
+        "correct": true
+      }
+    ],
+    "writing": []
+  }
+}

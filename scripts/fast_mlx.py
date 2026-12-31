@@ -1,6 +1,6 @@
 """Small, pinned MLX causal decoder for adapter training. SPDX-License-Identifier: MIT
 
-The only trainable tensors are ordinary mlx-lm attention adapters. Frozen
+The only trainable tensors are ordinary mlx-lm LoRA adapters. Frozen
 projections are packed once, and an optional bounded cache stores only the
 activations BEFORE the first adapted layer. No token or gradient is skipped.
 Use SPYRM_MLX_REFERENCE=1 to use mlx-lm end-to-end.
@@ -86,11 +86,15 @@ def decoder(args, targets, *, cache_bytes=96 * 1024**2):
     for _ in range(1 + depth * (7 + 3 * bias)):
         mx.random.uniform(shape=(1,))
 
-    def adapter(out):
+    intermediate = config['intermediate_size']
+
+    def adapter(name):
         mx.random.uniform(shape=(1,))  # discarded linear initializer
-        bound = 1. / math.sqrt(width)
-        return dict(lora_a=mx.random.uniform(-bound, bound, (width, args.rank)),
-                    lora_b=mx.zeros((args.rank, kv if out[0] in 'kv' else width)))
+        inputs = intermediate if name == 'down' else width
+        outputs = intermediate if name in ('gate', 'up') else kv if name in ('k', 'v') else width
+        bound = 1. / math.sqrt(inputs)
+        return dict(lora_a=mx.random.uniform(-bound, bound, (inputs, args.rank)),
+                    lora_b=mx.zeros((args.rank, outputs)))
 
     def project(x, y, layer, name):
         if name in layer:
@@ -104,10 +108,11 @@ def decoder(args, targets, *, cache_bytes=96 * 1024**2):
                             scale=1., offset=0)
 
     def block(residual, w, layer, select=None):
+        attn = layer.get('self_attn', {})
         n, length, _ = residual.shape
         x = mx.fast.rms_norm(residual, w[0], eps)
         qkv = mx.addmm(w[6], x, w[1].T) if bias else x @ w[1].T
-        q, k, v = [project(x, y, layer, code + '_proj').reshape(n, length, -1, dim).transpose(0, 2, 1, 3)
+        q, k, v = [project(x, y, attn, code + '_proj').reshape(n, length, -1, dim).transpose(0, 2, 1, 3)
                    for code, y in zip('qkv', mx.split(qkv, [width, width + kv], axis=-1))]
         y = mx.fast.scaled_dot_product_attention(rotate(q), rotate(k), v, scale=dim ** -.5, mask='causal')
         y = y.transpose(0, 2, 1, 3).reshape(n, length, width)
@@ -115,9 +120,16 @@ def decoder(args, targets, *, cache_bytes=96 * 1024**2):
             # Only after the last operation that mixes positions is it safe
             # to gather the completion rows. Full prompt attention is intact.
             residual, y = residual[select], y[select]
-        h = residual + project(y, y @ w[2].T, layer, 'o_proj')
-        gate, up = mx.split(mx.fast.rms_norm(h, w[3], eps) @ w[4].T, 2, axis=-1)
-        return h + (nn.silu(gate) * up) @ w[5].T
+        h = residual + project(y, y @ w[2].T, attn, 'o_proj')
+        x = mx.fast.rms_norm(h, w[3], eps)
+        gate, up = mx.split(x @ w[4].T, 2, axis=-1)
+        if 'mlp' not in layer:
+            return h + (nn.silu(gate) * up) @ w[5].T
+        mlp = layer['mlp']
+        gate = project(x, gate, mlp, 'gate_proj')
+        up = project(x, up, mlp, 'up_proj')
+        activated = nn.silu(gate) * up
+        return h + project(activated, activated @ w[5].T, mlp, 'down_proj')
 
     cache = {}
     used = 0
@@ -127,7 +139,12 @@ def decoder(args, targets, *, cache_bytes=96 * 1024**2):
             super().__init__()
             layers = [{} for _ in range(start)]
             for _ in range(args.layers):
-                layers.append(dict(self_attn={k + '_proj': adapter(k) for k in reversed(targets)}))
+                # Match mlx-lm's reverse traversal for the initialization RNG.
+                layer = {}
+                for k in reversed(targets):
+                    module = 'self_attn' if k in ('q', 'k', 'v', 'o') else 'mlp'
+                    layer.setdefault(module, {})[k + '_proj'] = adapter(k)
+                layers.append(layer)
             self.model = dict(layers=layers)
 
         def inputs(self, ids, rows):
@@ -155,7 +172,7 @@ def decoder(args, targets, *, cache_bytes=96 * 1024**2):
         def __call__(self, inputs, row, pos):
             h = inputs if start else embed[inputs]
             for i in range(start, depth):
-                h = block(h, blocks[i], self.model['layers'][i]['self_attn'],
+                h = block(h, blocks[i], self.model['layers'][i],
                           (row, pos) if i == depth - 1 else None)
             return mx.fast.rms_norm(h, norm, eps) @ embed.T
 

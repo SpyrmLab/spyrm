@@ -8,7 +8,7 @@ import { once } from 'node:events'
 import { checkListing, fingerprint, parseJSON, listingLimit } from '../public/market-core.mjs'
 import { readCatalog } from './cli.mjs'
 
-const assets = new Set(['market.html','market.css','market.mjs','market-core.mjs','appearance.js','predictor.mjs',
+const assets = new Set(['market.html','market.css','market.mjs','market-core.mjs','market-compare.mjs','appearance.js','predictor.mjs',
   'art/icon.svg','art/spyrm.svg','art/spyrm-ink.svg','fonts/tasa-orbiter-var.woff2','fonts/commit-mono-400.woff2'])
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript',
   '.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml'}

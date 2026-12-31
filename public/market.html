@@ -35,7 +35,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
         <input type="search" id="search" placeholder="Search models or labels" autocomplete="off" maxlength="100" aria-label="Search by title, creator, license or label">
       </label>
-      <div class="shelf-title"><h2>Catalog</h2><span id="count" role="status">Loading…</span></div>
+      <div class="refine">
+<label>License<select id="license-filter"><option value="">All licenses</option></select></label>
+<label>Order<select id="sort-models"><option value="catalog">Curated</option><option value="name">Name</option><option value="small">Fewest weights</option></select></label></div>
+<div class="shelf-title"><h2>Catalog</h2><span id="count" role="status">Loading…</span></div>
       <div id="list"></div>
       <button id="try-file">Try a local file <span aria-hidden="true">↑</span></button>
       <input type="file" accept=".json,application/json" id="test-file" hidden>
@@ -62,7 +65,19 @@
         <div id="scores"></div>
         <p id="threshold"></p>
       </section>
-      <div class="bar actions">
+      <details id="compare-models">
+<summary>Compare on your own messages</summary>
+<p>Choose a second model. Use the same task and labels to compare accuracy. Different tasks may use the same words for different things.</p>
+<label for="rival">Compare with</label>
+<select id="rival"></select>
+<label for="checks">One message per line · 1–50 messages</label>
+<textarea id="checks" maxlength="28000" rows="4" spellcheck="false" autocomplete="off" placeholder="delivery&#9;Where is my parcel?&#10;oos&#9;What time is it?"></textarea>
+<p>Add an expected label and a tab before any message to score it. Use <code>oos</code> for human review. Try fresh examples that neither model saw.</p>
+<div class="bar"><button id="compare-batch" class="primary">Compare</button><button id="export-check" hidden>Save summary ↓</button></div>
+<p id="comparison" role="status"></p>
+<div id="pairs"></div>
+</details>
+<div class="bar actions">
         <button class="primary" id="download">Download model <span aria-hidden="true">↓</span></button>
         <button id="bundle">Save with credits</button>
         <button id="edit-preview" hidden>Prepare listing</button>

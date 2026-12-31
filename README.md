@@ -45,10 +45,26 @@
 
 - [Inspect the run](docs/studio.md) one epoch at a time, try your own labels and save the winning model.
 - [Ask the team](https://spyrmlab.github.io/spyrm/studio.html#chat) about its measurements. Pick a local GGUF or download a model when you are ready.
-- [Share a classifier](docs/market.md) with credits and test messages. A listing stays local until you share it.
+- [Compare two classifiers](docs/market.md) on your own messages. Try “Di mana restoran terdekat?” with [Places](docs/places-model.md). It suggests a label. You still need a person or service to handle the request.
+- [Try Studio tools](https://spyrmlab.github.io/spyrm/studio.html#tools) and [connect an editor](docs/tools.md). Local add-ons can transcribe audio, read a screenshot and propose a JavaScript change.
+- [Check a long draft or a calculation](docs/guided.md) using the local Qwen teacher.
 - [Train a LoRA adapter](docs/compute.md) on your own machine or a trusted SSH worker. On the starter inbox Qwen went from 21 to 29 correct routes out of 32, while still assigning a team to 8 of 16 unrelated messages. [Repeat the test](scripts/compute-inbox.mjs) before using it.
 
 Studio runs on GitHub Pages and in the latest source checkout. The [0.29.0 downloads](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0) predate Studio. The continuous research lab below needs a running host.
+
+### How do the training recipes compare?
+
+We trained SmolLM2 on support tickets, travel requests and announcements. Each task has 24 test prompts repeated over three training seeds. [See individual answers, including mistakes](docs/three-way.md).
+
+| Training recipe | Exact answers out of 216 |
+| --- | ---: |
+| Langrad 0.12.0 · seven projections | 206 |
+| [Spyrm · seven projections](docs/all-projections.md) | 197 |
+| Pythia 1.9.0 · seven projections | 194 |
+| Spyrm · attention only | 179 |
+| Pythia 1.9.0 · attention only | 149 |
+
+Changing how many parts of the model can learn changes the result. The [follow-up study](docs/all-projections.md) includes the matched Pythia run and learning-rate experiment. This test covers short structured replies. See the separate [writing checks](docs/guided.md) and [four-language routing results](docs/places-model.md) for different tasks.
 
 ## Run the six-agent demo
 

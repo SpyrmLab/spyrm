@@ -47,7 +47,9 @@ final class LabWindow: NSObject, NSApplicationDelegate, NSWindowDelegate,
         runner.currentDirectoryURL = res
         let keys = ["HOME","TMPDIR","LANG","USER","LOGNAME","LC_ALL"]
         runner.environment = ProcessInfo.processInfo.environment.filter {keys.contains($0.key)}
-            .merging(["PATH":"/usr/bin:/bin:/usr/sbin:/sbin"]) { _,v in v }
+            .merging(["PATH":"/usr/bin:/bin:/usr/sbin:/sbin",
+                      "SPYRM_VISION":exe.deletingLastPathComponent().appendingPathComponent("SpyrmVision").path,
+                      "SPYRM_LOCAL_TOOLS":"1"]) { _,v in v }
         runner.standardInput = input
         runner.standardOutput = pipe
         runner.terminationHandler = { [weak self] _ in

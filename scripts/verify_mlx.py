@@ -32,8 +32,8 @@ def compare(base, device, targets, smaller=False):
     mx.random.seed(37)
     ref, tokenizer, _, _ = generate.load_base(args, pins)
     ref.freeze()
-    codes=generate.TARGETS[targets]
-    projections=['self_attn.'+name+'_proj' for name in codes]
+    codes=generate.MLX_TARGETS[targets]
+    projections=generate.projection_names(targets)
     linear_to_lora_layers(ref, count, dict(rank=8, scale=2, dropout=0., keys=projections))
     mx.random.seed(37)
     packed=fast_mlx.decoder(args,codes)
@@ -90,7 +90,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--base',type=Path,required=True)
     cli.add_argument('--device',choices=['gpu','cpu'],required=True)
-    cli.add_argument('--targets',choices=generate.TARGETS,default='attn')
+    cli.add_argument('--targets',choices=generate.MLX_TARGETS,default='attn')
     cli.add_argument('--smaller',action='store_true',help='Exercise a shorter adapter with cached states.')
     options=cli.parse_args()
     print(json.dumps(compare(options.base,options.device,options.targets,options.smaller),indent=2))

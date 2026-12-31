@@ -30,7 +30,7 @@ let result,active=0,busy=false,pool,sample='',dataset='',undo=[]
 const workshop=chat($,()=>result)
 const jobs=compute($,()=>result,save)
 function navigate(){
-  const hash=['#chat','#compute'].includes(location.hash)?location.hash:'#arena'
+  const hash=['#chat','#compute','#tools'].includes(location.hash)?location.hash:'#arena'
   for(const section of document.querySelectorAll('.view'))section.hidden='#'+section.id!==hash
   for(const link of document.querySelectorAll('nav a')){
     if(link.hash===hash)link.setAttribute('aria-current','page')
@@ -38,6 +38,7 @@ function navigate(){
   }
   if(hash==='#chat')workshop.open()
   if(hash==='#compute')jobs.open()
+  if(hash==='#tools')import('./arena-tools.mjs').then(m=>m.openTools()).catch(()=>show('tool-status','Could not load tools. Reload Studio.'))
   document.title='Spyrm Studio · '+$(hash.slice(1)).querySelector('h1').textContent.slice(0,-1)
   scrollTo(0,0)
 }

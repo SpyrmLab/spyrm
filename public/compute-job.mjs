@@ -9,6 +9,16 @@ export function exact(obj,keys){
   return obj&&typeof obj==='object'&&!Array.isArray(obj)&&
     Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k))
 }
+export function validateWorkers(inventory){
+  ensure(Array.isArray(inventory)&&inventory.length>=1&&inventory.length<=8,'Choose 1–8 trusted workers.')
+  const hosts=new Set()
+  inventory.forEach(w=>{
+    ensure(exact(w,['host','model','device'])&&typeof w.host==='string'&&/^[A-Za-z][A-Za-z0-9-]{0,62}$/.test(w.host)
+      &&!hosts.has(w.host.toLowerCase())&&['smollm','qwen'].includes(w.model)&&devices.includes(w.device),'Invalid or duplicate worker.')
+    hosts.add(w.host.toLowerCase())
+  })
+  return inventory
+}
 export function normalize(data){
   ensure(exact(data,['schema','model','device','epochs','train','validation'])&&
     data.schema==='spyrm-compute-v1','Expected one spyrm-compute-v1 job.')

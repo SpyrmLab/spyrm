@@ -105,3 +105,26 @@ Keep the launcher, runtime, SSH configuration and source under operator control.
 Each invocation reads one job within 30 seconds, runs the existing offline Studio trainer with a three-hour process limit and returns an archive capped at 32 MiB. The worker removes its temporary folder after normal completion or handled failures. A power loss or forced termination can leave private files. Inspect an idle worker before cleaning up. A disconnected session has no resume or automatic retry. Confirm the old process has stopped before resubmitting.
 
 If the worker rejects a request, check the model and device against the launcher's settings, then repeat the example locally on that worker. See [device checks and recovery](accelerators.md#recover-from-a-failed-run) for driver and memory issues. The private worker protocol has been exercised locally with SmolLM2 on PyTorch CPU and MLX Metal, and Qwen2.5 on MLX Metal. Test your actual SSH connection and accelerator before sending sensitive data.
+
+## Plan a queue on your own machines
+
+In Studio → Compute, open **Use a pool of your own workers**. Select the base and device for each worker and enter `local` or a trusted SSH alias. Save the inventory as `workers.json`. The browser does not connect to these machines. The sample [workers.json](../compute/workers.json) has one local Apple GPU worker for SmolLM2.
+
+```sh
+node compute/pool.mjs workers.json - job.json second.json
+node compute/pool.mjs workers.json RESULTS job.json second.json
+```
+
+The dash prints a preview. Replace it with a new directory to run the jobs. Each remote alias also needs a separate explicit argument such as `--allow=lab-west`. Do not approve an alias until you have checked the destination, pinned its SSH host key and reviewed which examples would leave your computer.
+
+The queue accepts up to 32 jobs and eight distinct workers. It matches a job by model and device and assigns it to the worker with the lowest planned number of training rows times epochs. One worker trains one adapter at a time. Each successful result gets an archive and receipt check. Inspect `summary.json` for failures or skipped jobs. Multiple machines can train different adapters. The queue does not pool GPU memory or rent hardware.
+
+## Train a single classifier across CPU workers
+
+```sh
+node compute/shards.mjs datasets/inbox.json inbox-model.json local local
+```
+
+Two separate processes compute updates from different training rows. The coordinator combines the updates over 24 rounds and chooses a checkpoint and review threshold using validation. The example produced 44 correct decisions on the 48 inbox test rows, including correct reviews. Changing the test labels has no effect on the selected model. This is a small regression check. Local parallelism can be slower than a single worker for small inputs.
+
+The command accepts one to eight workers. To use a trusted remote machine, install the same source and Node version there. Use a dedicated SSH key with a restricted forced command that sets `SPYRM_GRADIENTS=1` and launches `node /absolute/path/to/compute/shards.mjs worker`. Preserve the original SSH command for the worker to check against `spyrm-gradients`. Use the SSH alias in place of a local argument. The remote worker receives numeric features, label indices and weights. These may reveal information about the examples. Only use workers authorized to process the data. The local two-process check does not test an actual network deployment.

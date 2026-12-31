@@ -12,6 +12,8 @@ import unicodedata
 
 os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
 TARGETS = {"qv": ["q", "v"], "attn": ["q", "k", "v", "o"]}
+# The PyTorch loader and published exports still use attention targets only.
+MLX_TARGETS = {**TARGETS, "all": TARGETS["attn"] + ["gate", "down", "up"]}
 FORMAT = "spyrm-generative-1"
 ROW_TOKENS = 1024
 DECODE_TOKENS = 1024
@@ -162,6 +164,11 @@ def load_base(args, checked=None):
     return model, tokenizer, hashes, info
 
 
+def projection_names(target):
+    return [("self_attn." if name in TARGETS["attn"] else "mlp.") + name + "_proj"
+            for name in MLX_TARGETS[target]]
+
+
 def train(a, started):
     import mlx.core as mx
     import mlx.nn as nn
@@ -184,7 +191,7 @@ def train(a, started):
         validation = [encode(r, tokenizer, a.bos) for r in val_rows]
         fast = all(width_for(r) <= 512 for r in training + validation)
     if fast:
-        model = fast_mlx.decoder(a, TARGETS[a.targets], cache_bytes=(96 << 20) if a.epochs > 1 else 0)
+        model = fast_mlx.decoder(a, MLX_TARGETS[a.targets], cache_bytes=(96 << 20) if a.epochs > 1 else 0)
     else:
         from mlx_lm.tuner.utils import linear_to_lora_layers
         model, tokenizer, _, _ = load_base(a, (base, previous))
@@ -192,7 +199,7 @@ def train(a, started):
         validation = [encode(r, tokenizer, a.bos) for r in val_rows]
     if set(tuple(p) for p, _ in training).intersection(tuple(p) for p, _ in validation):
         raise ValueError("Tokenized prompts overlap across splits.")
-    names = ["self_attn." + n + "_proj" for n in TARGETS[a.targets]]
+    names = projection_names(a.targets)
     config = dict(fine_tune_type="lora", num_layers=a.layers,
                   lora_parameters=dict(rank=a.rank, scale=a.scale, dropout=0., keys=names))
     if not fast:
@@ -205,7 +212,7 @@ def train(a, started):
         # Warm-start a different batch from a selected adapter. Validation
         # is measured from those weights. AdamW and the step counter are new.
         if previous["bos"] != a.bos or config != json.loads((a.initial / "adapter_config.json").read_text()):
-            raise ValueError("The initial adapter must use the same rank, layers and attention projections.")
+            raise ValueError("The initial adapter must use the same rank, layers and target projections.")
         expected = dict(tree_flatten(model.trainable_parameters()))
         tensors = mx.load(str(a.initial / "adapters.safetensors"))
         if set(tensors) != set(expected) or any(w.shape != expected[k].shape or w.dtype != expected[k].dtype
@@ -502,7 +509,7 @@ def predict(a, started):
     prediction_requests(a, answer)
 
 
-def parser():
+def parser(*, mlx=True):
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
     fit = commands.add_parser("train")
@@ -526,7 +533,8 @@ def parser():
     fit.add_argument("--weight-decay", type=float, default=0.)
     fit.add_argument("--scale", type=float, default=2.)
     fit.add_argument("--schedule", choices=("cosine", "constant"), default="constant")
-    fit.add_argument("--targets", choices=TARGETS, default="qv")
+    fit.add_argument("--targets", choices=MLX_TARGETS if mlx else TARGETS, default="qv",
+                     help="all also trains the MLP in private MLX experiments." if mlx else None)
     fit.add_argument("--select", choices=("best", "last"), default="best")
     infer.add_argument("--adapter", type=Path)
     infer.add_argument("--stream", action="store_true")

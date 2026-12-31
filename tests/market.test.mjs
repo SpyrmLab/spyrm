@@ -9,7 +9,7 @@ import { teach } from '../engine/teach.mjs'
 import { predict } from '../engine/features.mjs'
 import { checkCatalog, checkListing, draft, fingerprint, matches, parseJSON, portableModel } from '../public/market-core.mjs'
 import { readCatalog, run } from '../market/cli.mjs'
-import { trainingData } from '../market/curated.mjs'
+import { benchmarkRows } from '../market/curated.mjs'
 import { marketServer } from '../market/server.mjs'
 
 function scratch(t) {
@@ -28,11 +28,11 @@ const sample = () => draft(model,meta)
 test('market verifies the curated artifacts and recomputes every published test result',async()=>{
   const rows = await readCatalog()
   const benchmarks = rows.filter(item=>item.benchmark)
-  assert.deepEqual(benchmarks.map(row=>row.benchmark.dataset).sort(),['inbox','pesan','tools','travel'])
+  assert.deepEqual(benchmarks.map(row=>row.benchmark.dataset).sort(),['inbox','inbox','pesan','places','tools','travel'])
   for (const {model,benchmark,examples} of benchmarks) {
-    const data = trainingData(benchmark.dataset)
-    assert.equal(data.test.length,benchmark.total)
-    assert.equal(data.test.filter(([text,target])=>predict(text,model).route===target).length,benchmark.correct)
+    const rows = benchmarkRows(benchmark.dataset)
+    assert.equal(rows.length,benchmark.total)
+    assert.equal(rows.filter(([text,target])=>predict(text,model).route===target).length,benchmark.correct)
     assert.ok(examples.every(text=>predict(text,model).route !== 'oos'))
   }
   assert.ok(rows.some(item=>matches(item,'carry ON travel')))

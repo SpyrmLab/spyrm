@@ -2,7 +2,7 @@
 // Positive list shared by the site builder and HTTP reader.
 export const studioData={'studio-inbox.json':'datasets/inbox.json','compute-example.json':'compute/example.json'}
 export const studioAssets=['studio.html','arena.css','arena.mjs','arena-chat.mjs','arena-compute.mjs','arena-worker.mjs','arena-pool.mjs','compute-job.mjs',
-  'market.html','market.css','market.mjs','market-core.mjs','market.json']
+  'arena-tools.mjs','install-worker.mjs','desktop-builds.mjs','places.json','market.html','market.css','market.mjs','market-core.mjs','market-compare.mjs','market.json']
 export const browserEngine=['engine/arena.mjs','engine/gpu-teach.mjs','engine/teach.mjs','engine/examples.mjs','engine/training.mjs','engine/features.mjs']
 export const assets=[
   ...studioAssets,

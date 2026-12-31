@@ -141,3 +141,22 @@ footer{padding:26px 0 44px}
  button,.file{font-size:14px;padding:10px 12px}
 }
 @media(max-width:360px){.pool{display:none}.lane b:before{display:none}.overline{letter-spacing:0}}
+#tools .actions{margin:16px 0}
+#tools pre,#expected{display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;background:var(--base);border-radius:12px;padding:14px;line-height:1.6}
+#tools #proposal[hidden]{display:none}
+#tools #js-source{font:14px/1.6 var(--mono)}
+#tools summary{margin:16px 0}
+#tools .get-build{display:inline-block;color:var(--base);background:var(--accent);border-radius:12px;font-weight:650;padding:10px 18px}
+#tools #expected{font:13px/1.6 var(--mono)}
+#tools #tool-status{color:var(--aqua)}
+#tools label:not(.file),#tools .note{font-size:15px}
+@media(max-width:380px){nav{font-size:13px}}
+.view{scroll-margin-top:125px}
+@media(min-width:681px){#tools .hero p{max-width:56%}}
+@media(max-width:680px){#tools .pool{display:none}}
+#worker-form{border-block:1px solid var(--edge);padding-block:14px}
+#worker-list{list-style:none;padding:0}
+#worker-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:7px;border-top:1px solid var(--edge)}
+#worker-list span{overflow-wrap:anywhere;min-width:0}
+#worker-list button{flex:none}
+#worker-count,#worker-status{font-size:15px;overflow-wrap:anywhere;color:var(--aqua)}

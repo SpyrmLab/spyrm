@@ -74,7 +74,7 @@ export async function checkListing(raw, catalogEntry = false) {
     const b = raw.benchmark
     need(fields(b, ['correct','total','dataset']) && Number.isSafeInteger(b.total) && b.total > 0 &&
       Number.isSafeInteger(b.correct) && b.correct >= 0 && b.correct <= b.total &&
-      ['tools','inbox','travel','pesan'].includes(b.dataset), 'Invalid test results.')
+      ['tools','inbox','travel','pesan','places'].includes(b.dataset), 'Invalid test results.')
     clean.benchmark = {correct:b.correct, total:b.total, dataset:b.dataset}
   }
   need(fields(raw, Object.keys(clean)) && fields(raw.model, Object.keys(clean.model)),

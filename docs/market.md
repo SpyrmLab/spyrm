@@ -18,11 +18,24 @@ The checksum identifies model data. Confirm creator identity, rights and the tru
 | Included model | Test result | Source |
 | --- | ---: | --- |
 | Support inbox | 42 / 48 | [Orders and accounts](../datasets/inbox.json) |
+| Inbox · Word model | 39 / 48 | [Same orders and accounts, word features](../datasets/inbox.json) |
 | Community desk | 50 / 60 | [Tool requests](../datasets/tools.json) |
 | Travel desk | 1,173 / 1,240 | [Eight-intent CLINC150 subset](../datasets/travel.json) · Larson et al. (2019) · [CC BY 3.0](../datasets/CLINC-LICENSE.txt) |
 | Ruang kelas | 5 / 8 | [Indonesian classroom questions](../market/curated.mjs) |
+| Places · ID EN ES FR | 93 / 128 | [Four authored language sets](places-model.md), including 48 requests for review |
 
-Run `node --test tests/market.test.mjs` to recount the published results with the saved weights. The [catalog builder](../market/curated.mjs) trains on the CPU with the default settings. The visible examples illustrate the results and can overlap the test split.
+Run `node --test tests/market.test.mjs` to recount the published results with the saved weights. The [catalog builder](../market/curated.mjs) trains on the CPU. Places has a [separate multilingual training recipe](../scripts/places-train.mjs). The visible examples illustrate the results and can overlap the test split.
+
+## Compare decisions on the same messages
+
+Filter by license and choose **Support inbox**. Compare it with **Inbox · Word model**. Enter up to 50 lines, one message per line. To score a row, put the expected label and one tab before the message. Use `oos` for messages needing review.
+
+```text
+delivery	What is my tracking number?
+oos	What is the weather today?
+```
+
+Look at wrong routes, missed requests and unnecessary reviews individually. Only scored rows count toward correct decisions. Models with different labels can be compared on unlabeled text. A disagreement alone says nothing about which model is right. The summary download contains counts and model IDs. It omits the typed messages and their labels.
 
 ## Share a model
 

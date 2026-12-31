@@ -28,7 +28,11 @@ export function studioSite(out){
     if(name==='studio.html')bytes=bytes.toString().replace('data-host="lab"','data-host="pages"')
     writeFileSync(target,bytes,{flag:'wx'})
   }
-  writeFileSync(join(out,'index.html'),offline(),{flag:'wx'})
+  // Only the hosted trainer links out. The downloadable HTML stays self-contained.
+  const entry=offline().toString().replace('<a id="lab" href="#main-content"><i data-ic="arrow"></i><span data-text="teach"></span></a>',
+    '<a id="lab" href="./studio.html">Studio ↗</a>')
+    .replace('</style>', 'header nav #lab{display:flex;min-height:40px;color:var(--b);white-space:nowrap}@media(max-width:600px){header nav .local{display:none}}</style>')
+  writeFileSync(join(out,'index.html'),entry,{flag:'wx'})
   writeFileSync(join(out,'.nojekyll'),'',{flag:'wx'})
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))

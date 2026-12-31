@@ -276,7 +276,7 @@ if __name__=="__main__":
         if sys.argv[1:]==["--devices"]:
             emit("devices",devices=list(devices(torch)),version=torch.__version__,transformers=transformers.__version__)
         else:
-            run(parser().parse_args(),torch)
+            run(parser(mlx=False).parse_args(),torch)
     except Exception as exc:
         emit("error",error=str(exc))
         if os.getenv("SPYRM_TORCH_DEBUG")=="1":

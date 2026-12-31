@@ -75,6 +75,7 @@ def verify_package(path, target, cache, source, files, special):
     expected[node], expected[res + 'NODE-LICENSE.txt'] = reference(cache, target)
     if mac:
         launch = bins + 'Spyrm'
+        expected[bins + 'SpyrmVision'] = None
         expected[launch] = expected[base + 'Info.plist'] = expected[base + '_CodeSignature/CodeResources'] = None
         entries_icns = b''
         for size, key in [(32, b'ic11'), (512, b'ic09')]:
@@ -96,14 +97,14 @@ def verify_package(path, target, cache, source, files, special):
         for name, mode, size, open_part in entries(archive):
             need(name in expected, 'Unknown or duplicate archive member')
             match = expected.pop(name)
-            need(stat.S_IMODE(mode) == (0o755 if name in (node, launch) else 0o644), 'Unexpected mode ' + name)
+            need(stat.S_IMODE(mode) == (0o755 if name in (node, launch, bins + 'SpyrmVision') else 0o644), 'Unexpected mode ' + name)
             need(size == match[0] if match else 0 < size <= 4 * 1024 * 1024, 'Unexpected size ' + name)
             with open_part() as part:
                 raw = part.read(size + 1)
             need(len(raw) == size and (not match or identity(raw) == match), 'Changed bytes ' + name)
-            if name == node or (mac and name == launch):
+            if name == node or (mac and name in (launch, bins + 'SpyrmVision')):
                 native(raw, target)
-            if mac and name == launch:
+            if mac and name in (launch, bins + 'SpyrmVision'):
                 need(all(text not in raw for text in (b'/Users/', b'/private/var/', b'/home/')), 'Build path in Mac controller')
             if mac and name.endswith('/Info.plist'):
                 meta = plistlib.loads(raw)

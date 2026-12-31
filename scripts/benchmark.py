@@ -154,6 +154,13 @@ def invoke(args, logfile, timeout=600):
 
 
 def run(args):
+    targets = getattr(args, 'targets', 'attn')
+    fixed = getattr(args, 'fixed_lr', False)
+    if fixed and (args.engine != 'spyrm' or targets != 'all'):
+        raise ValueError('--fixed-lr is a separate seven-projection Spyrm MLX check.')
+    if targets == 'all' and not (args.engine == 'spyrm' or
+                                 (args.engine == 'pythia' and args.pythia_version == '1.9.0')):
+        raise ValueError('--targets all requires Spyrm MLX or Pythia 1.9.0.')
     d = args.work.resolve()
     digest = prepare(d,args.task)
     name = args.engine
@@ -180,19 +187,22 @@ def run(args):
         if version != 'pythia ' + args.pythia_version:
             raise ValueError('Expected Pythia ' + args.pythia_version + '.')
     for seed in args.seeds:
-        out = d/f"{name}-{seed}"
+        prefix = name + '-all' if targets == 'all' else name
+        if fixed:
+            prefix += '-fixed'
+        out = d/f"{prefix}-{seed}"
         log = out.with_suffix('.log')
         record = out.with_suffix('.json')
         if out.exists() or record.exists():
             raise ValueError(f"Output already exists at {out}.")
-        common = ["--batch", 4, "--lr", 0.0006, "--warmup", 4, "--targets", "attn", "--seed", seed]
+        common = ["--batch", 4, "--lr", 0.0006, "--warmup", 0 if fixed else 4, "--targets", targets, "--seed", seed]
         if name == 'pythia':
             train = [args.pythia,"train",base,d/"corpus.jsonl","--out",out,*device,
                      "--lora",8,"--alpha",16,"--seq",48 if args.task=="travel" else 24,"--val",0.2,"--wd",0,"--eval-every",12,"--steps",48]+common
         else:
             train = [sys.executable,script,"train","--device",runtime,"--base",base,"--train",d/"train.jsonl","--validation",d/"validation.jsonl",
                      "--out",out,"--epochs",4,"--rank",8,"--scale",2,"--layers",30,"--weight-decay",0,
-                     "--schedule","cosine","--select","best"]+common
+                     "--schedule","constant" if fixed else "cosine","--select","best"]+common
         raw,elapsed = invoke(train,log)
         if name != 'pythia':
             with log.open('a') as f:
@@ -213,6 +223,10 @@ def run(args):
             predictions=json.loads(text.strip().splitlines()[-1])["predictions"]
         result=dict(engine=name,device=args.device,seed=seed,datasetSha256=digest,baseSha256=model_digest.hexdigest(),
                     trainSeconds=round(elapsed,3),task=args.task,scores=score(predictions,args.task),predictions=predictions)
+        if targets == 'all':
+            result['targets'] = targets
+            if fixed:
+                result['fixedLR'] = True
         if torch:
             result['accelerator']=json.loads(raw.strip().splitlines()[-1])['device']
             if args.device=='gpu' and result['accelerator']=='cpu':
@@ -232,5 +246,9 @@ if __name__ == '__main__':
     ap.add_argument('--base',type=Path,default=Path('runtime/smollm'))
     ap.add_argument('--pythia',default='pythia')
     ap.add_argument('--pythia-version', choices=['1.3.1', '1.6.0', '1.9.0'], default='1.3.1')
+    ap.add_argument('--targets',choices=['attn','all'],default='attn',
+                    help='all adds the three MLP projections in a separate MLX or Pythia 1.9.0 experiment')
+    ap.add_argument('--fixed-lr', action='store_true',
+                    help='additional Spyrm MLX all-target run at a fixed 0.0006 without warmup')
     ap.add_argument('--seeds',type=int,nargs='+',default=SEEDS)
     run(ap.parse_args())

@@ -5,7 +5,7 @@ import {localLabel,sampleTexts} from './play-labels.mjs'
 import {guideText} from './play-guide.mjs'
 import {icons} from './icons.mjs'
 import {predict} from './predictor.mjs'
-import {selectPair,compare,modelUrl,checkedModel} from './play-models.mjs'
+import {selectPair,compare,modelUrl,checkedModel,placesModel,withPlaces} from './play-models.mjs'
 import {translate} from './play-text.mjs'
 
 const $=id=>document.getElementById(id)
@@ -86,7 +86,7 @@ function chooseGroup(){
   updateSamples()
   $('dataset-name').textContent=t(group.name)
   linkSource()
-  ids=selectPair(group.models)
+  ids=selectPair(group.models,fieldKey(group)==='places'?[placesModel.id]:[])
   expanded=false
   loadModels()
 }
@@ -136,12 +136,24 @@ function renderModels(){
     $('models').append(article)
     const links=$('export').content.firstElementChild.cloneNode(true)
     links.querySelector('span span').textContent=t('download')+' '+slot
-    links.querySelectorAll('a').forEach((link,i)=>{
+    if(item===placesModel){
+      const [app,json]=links.querySelectorAll('a')
+      app.remove()
+      json.href='./places.json'
+      json.download='spyrm-places.json'
+      json.setAttribute('aria-label',t('download')+' '+slot+' · JSON')
+      const guide=document.createElement('a')
+      guide.href='https://github.com/SpyrmLab/spyrm/blob/main/docs/places-model.md'
+      guide.rel='noopener noreferrer'
+      guide.target='_blank'
+      guide.textContent='Spyrm · MIT ↗'
+      links.append(guide)
+    }else links.querySelectorAll('a').forEach((link,i)=>{
       link.href=modelUrl(id,i?'weights':'app',isStatic)
       link.download='spyrm-'+id.slice(0,10)+(i?'.json':'.html')
       link.setAttribute('aria-label',t('download')+' '+slot+' · '+link.textContent)
     })
-    if(!isStatic){
+    if(!isStatic&&item!==placesModel){
       const open=document.createElement('a')
       open.href='/library#model='+id
       open.textContent=help('books')+' ↗'
@@ -214,7 +226,7 @@ function renderResult(){
   $('expand').setAttribute('aria-expanded',String(expanded))
 }
 async function request(url,signal){
-  const res=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'})
+  const res=await fetch(url,{signal,mode:'same-origin',redirect:'error',credentials:'same-origin',referrerPolicy:'no-referrer'})
   if(!res.ok)throw Error('Unavailable')
   return res.json()
 }
@@ -236,7 +248,7 @@ async function loadModels(){
   $('verdict').textContent=t('loading')
   $('compare').setAttribute('aria-busy','true')
   try{
-    const pair=await Promise.all(ids.map(id=>reusable.get(id)||request(modelUrl(id,null,isStatic),signal)))
+    const pair=await Promise.all(ids.map(id=>reusable.get(id)||request(id===placesModel.id?'./places.json':modelUrl(id,null,isStatic),signal)))
     if(step!==sequence)return
     keys=ids.slice()
     models=pair.map((m,i)=>checkedModel(m,group.models.find(item=>item.id===ids[i]),group.labels))
@@ -377,8 +389,7 @@ async function refresh(){
       return retryCatalog()
     }
     attempt=0
-    catalog=data.datasets.filter(g=>g.models.length)
-    if(!catalog.length)return show('empty')
+    catalog=withPlaces(data.datasets.filter(g=>g.models.length),fieldKey)
     dataset.replaceChildren(...catalog.map(g=>new Option(t(g.name),g.id)))
     if(catalog.some(g=>g.id===previous))dataset.value=previous
     else if(new URLSearchParams(location.search).get('example')==='places'){

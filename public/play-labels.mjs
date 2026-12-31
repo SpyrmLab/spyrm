@@ -49,5 +49,7 @@ export function sampleTexts(group,lang){
   const key=Object.hasOwn(prompts,group.source?.key)?group.source.key:group.id
   if(lang==='id'&&Object.hasOwn(prompts,key))return prompts[key]
   if(key==='places'&&lang==='en')return ['Where is the nearest restaurant?','How do I get to the train station?']
+  if(key==='places'&&lang==='es')return ['¿Dónde encuentro un café cerca de mí?', '¿Cómo llego al centro en metro?']
+  if(key==='places'&&lang==='fr')return ['Comment aller au port à pied ?', 'Où trouver un café près de moi ?']
   return []
 }

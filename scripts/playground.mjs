@@ -9,7 +9,7 @@ import {projectArchive,projectGallery,projectCheckpoint} from '../broadcast/proj
 import {portable} from '../engine/portable.mjs'
 const root=resolve(import.meta.dirname,'..')
 const assets=[
-  'field-test.mjs','field-pack.mjs','places-check.mjs','play-labels.mjs','play-guide.mjs','playground.css','playground.mjs','play-models.mjs','play-text.mjs','lang/catalog.mjs','play-echo.mjs',
+  'field-test.mjs','field-pack.mjs','places-check.mjs','places.json','play-labels.mjs','play-guide.mjs','playground.css','playground.mjs','play-models.mjs','play-text.mjs','lang/catalog.mjs','play-echo.mjs',
   'current-path.mjs','shoal.mjs','shoal-render.mjs','school-view.mjs','relay.mjs','regional.css','fonts/spyrm-ui-jp.woff2','fonts/spyrm-ui-kr.woff2','fonts/spyrm-ui-sc.woff2','fonts/OFL-Noto-Sans-CJK.txt',
   'icons.mjs','appearance.js','water-light.mjs','echo-shape.mjs','echo-motion.mjs','echo-glass.mjs',
   'art/pond.png','art/pond-day.png','art/icon.svg','art/spyrm-ink.svg','art/spyrm.svg','art/echo-start.webp',

@@ -1,5 +1,7 @@
 # How well does the Places router handle Indonesian and English?
 
+[The new four-language checkpoint](places-model.md) runs alongside the original gallery models. The historical results below refer to two earlier English checkpoints.
+
 **Start with correct routes.** A model that sends everything to a person gets 30 of the 80 decisions right and routes **zero** of the 50 supported requests. In this check, both saved models did exactly that in Indonesian.
 
 **Ringkasan Bahasa Indonesia.** Kedua model yang diuji meminta tinjauan manusia untuk seluruh 80 pesan Indonesia. Dari 50 permintaan yang seharusnya mendapat kategori, tidak satu pun berhasil diarahkan. Untuk bahasa Inggris, hasilnya 23/50 dan 20/50. Keduanya hanya mengenali 1 dari 10 permintaan petunjuk arah dalam bahasa Inggris. Hasil ini hanya berlaku untuk dua model dan contoh di bawah. Jangan gunakan keduanya untuk meneruskan pesan secara otomatis. Jika hasilnya **Perlu ditinjau**, minta orang membaca pesan, menanyakan detail yang kurang, lalu memilih tujuan yang sesuai.
@@ -47,7 +49,7 @@ Both models labeled “Where is the nearest restaurant?” as a place search and
 
 ## Repeat with exported checkpoints
 
-Choose **Places & directions** in Playground. Download the JSON files for A and B and keep them in display order. From the project root with Node 22 or later, run the following commands offline.
+Choose **Places & directions** in Playground. To compare older models, select both manually from the gallery if available. The current A selection starts with a separate multilingual model. Download the JSON files for A and B and keep them in display order. From the project root with Node 22 or later, run the following commands offline.
 
 ```sh
 node scripts/places-check.mjs id model-a.json model-b.json > places-id.json

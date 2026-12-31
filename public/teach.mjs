@@ -74,7 +74,9 @@ function localize(){
   document.title='Spyrm · '+t('teach')
   $('short').textContent=code==='zh'?'简中':code.toUpperCase()
   for(const e of document.querySelectorAll('[data-text]'))e.textContent=t(e.dataset.text)
-  for(const id of ['language','theme','lab'])$(id).setAttribute('aria-label',t(id))
+  for(const id of ['language','theme'])$(id).setAttribute('aria-label',t(id))
+  const back=$('lab')
+  back.setAttribute('aria-label',back.getAttribute('href')==='./studio.html'?'Studio':t('lab'))
   const pause=$('pause-school')
   if(pause&&$('save-tool')){
     pause.title=t('pauseEcho')

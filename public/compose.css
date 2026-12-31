@@ -547,3 +547,9 @@ textarea.edit-measure{
 #rule-fields button{max-width:100%;text-align:left;min-height:44px;font-size:14px;line-height:1.4;font-weight:640;color:var(--ink);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--warn);text-underline-offset:4px}
 #rule-fields button:hover{color:var(--warn)}
 #options :is(input,select)[aria-invalid=true]{border-color:var(--warn);scroll-margin-top:90px}
+
+#guided-option{margin:-8px 0 18px}
+#guided-option .tick{display:flex;align-items:center;font-size:15px;font-weight:620}
+#guided-option .tick:has(:disabled){cursor:default;color:var(--muted)}
+#guided-option .aside{font-size:14px;line-height:1.5;margin:2px 0 0 27px}
+#guided-option input:focus-visible{outline:2px solid var(--b);outline-offset:3px}

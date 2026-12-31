@@ -86,6 +86,10 @@ def mac_app(folder, resources, binaries, arch, cache):
     (folder / 'Contents/Info.plist').write_bytes(plistlib.dumps(settings))
     run('xcrun', 'swiftc', '-swift-version', '5', '-O', '-target', target, '-module-cache-path',
         cache / ('SwiftCache-' + arch), 'desktop/Mac.swift', '-o', binaries / 'Spyrm')
+    helper = binaries / 'SpyrmVision'
+    run('xcrun', 'swiftc', '-swift-version', '5', '-O', '-target', target, '-module-cache-path',
+        cache / ('SwiftCache-' + arch), 'integrations/Inspect.swift', '-o', helper)
+    run('/usr/bin/codesign', '--force', '--sign', '-', '--timestamp=none', helper)
     # Local code integrity only. This is neither Developer ID nor notarization.
     run('/usr/bin/codesign', '--force', '--sign', '-', '--timestamp=none', folder)
     run('/usr/bin/codesign', '--verify', '--deep', '--strict', folder)
