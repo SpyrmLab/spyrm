@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060d18">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare short English answers from Spyrm, Langrad and Pythia. Inspect the expected text and every recorded prediction across three training seeds.">
+<title>Training results · Spyrm Studio</title>
+<link rel="icon" href="./art/icon.svg">
+<script src="./appearance.js"></script>
+<link rel="stylesheet" href="./arena.css">
+<link rel="stylesheet" href="./results.css">
+<script type="module" src="./results.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="./studio.html" aria-label="Spyrm Studio"><img src="./art/spyrm.svg" alt="Spyrm"><img src="./art/spyrm-ink.svg" alt="Spyrm"></a>
+  <a href="./studio.html" id="back">← Studio</a>
+  <select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="id" lang="id">Indonesia</option></select>
+  <button id="theme" aria-label="Switch theme">◐</button>
+</div></header>
+<main class="wrap" id="main-content" tabindex="-1">
+  <div class="intro">
+    <div class="overline" data-copy="overline">Studio / Short English answers</div>
+    <h1><span data-copy="title">Training results</span><span>.</span></h1>
+    <p data-copy="intro">Compare recorded model outputs with the expected answer. Explore the original prompts or try a second set with new examples.</p>
+    <a data-copy="method" href="https://github.com/SpyrmLab/spyrm/blob/main/docs/transfer-results.md">Method and results on GitHub ↗</a>
+  </div>
+  <noscript>Enable JavaScript to explore the answers or open the JSON file below.</noscript>
+  <p id="state" role="status">Loading recorded answers…</p>
+  <div id="results" hidden>
+    <section class="panel" aria-labelledby="scope">
+      <div class="line">
+        <div class="actions" role="group" id="hardware" aria-label="Training hardware">
+          <button value="cpu" aria-pressed="true">CPU</button><button value="gpu" aria-pressed="false">GPU · Metal</button>
+        </div>
+        <div class="actions" role="group" id="split" aria-label="Test set">
+          <button value="original" data-copy="original" aria-pressed="false">Original</button>
+          <button value="transfer" data-copy="transfer" aria-pressed="true">Transfer</button>
+        </div>
+      </div>
+      <h2 id="scope" aria-live="polite"></h2>
+      <p id="design"></p>
+      <div id="summary"></div>
+      <p id="ordering" class="note"></p>
+      <p data-copy="limits" class="note"></p>
+    </section>
+    <section class="panel" aria-labelledby="answers">
+      <h2 id="answers" data-copy="answers">Inspect answers</h2>
+      <p data-copy="explain"></p>
+      <div class="filters">
+        <label><span data-copy="task">Task</span><select id="task">
+          <option value="all" data-copy="allTasks">All tasks</option><option value="tickets" data-copy="tickets">Tickets</option>
+          <option value="travel" data-copy="travel">Travel</option><option value="notice" data-copy="notice">Announcements</option>
+        </select></label>
+        <label><span data-copy="seed">Training seed</span><select id="seed"><option value="all" data-copy="allSeeds">All seeds</option></select></label>
+        <label><span data-copy="filter">Show</span><select id="filter">
+          <option value="different" data-copy="different">Different answers</option>
+          <option value="error" data-copy="error">Any error</option>
+          <option value="all" data-copy="all">All answers</option>
+        </select></label>
+      </div>
+      <div class="line pager">
+        <p id="count" role="status"></p>
+        <div class="actions"><button id="prev" data-copy="prev">Previous</button><button id="next" data-copy="next">Next</button></div>
+      </div>
+      <div id="cases"></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap line">
+  <a href="https://github.com/SpyrmLab/spyrm/blob/main/docs/transfer-030.md" data-copy="sources">Data sources · CLINC150 (CC BY 3.0) ↗</a>
+  <a href="./training-results.json" download data-copy="raw">Download answers · JSON ↓</a>
+</footer>
+</body>
+</html>
