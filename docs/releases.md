@@ -57,7 +57,9 @@ The check compares the archive against the allowlist and current file contents, 
 
 ## Check the host matrix
 
-The manual **Desktop rehearsal** workflow builds and checks all six archives on macOS. Separate jobs on [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) start the desktop session in test mode with Node.js 24.24.0 on both architectures of each OS. These jobs only check the runtime, access control and a short training cycle using a disposable source file. Verify the packaged GUI, browser handoff and platform protections on real machines before a stable release. No jobs upload artifacts or publish changes.
+The manual **Desktop rehearsal** workflow builds and checks all six archives on macOS. The other jobs use the same short-lived Actions artifact on [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) for both architectures of each OS. Each host tests the packaged runtime, including startup and a CPU training cycle. If a runner cannot acquire a machine, the job has no test result. Record any independent native rerun with its exact build digest. The workflow cannot create a public release.
+
+The source lab and standalone browser trainer can ship independently. Desktop packages keep their preview label until the [desktop milestones](roadmap.md#desktop-preview-milestones) are met, including manual GUI, browser handoff and platform protection checks. Keep distinct results for each host.
 
 ## Publish deliberately
 

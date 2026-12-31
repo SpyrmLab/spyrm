@@ -1,6 +1,6 @@
 # Spyrm documentation
 
-[Project](../README.md) · [Examples](../examples/README.md) · [Downloads](https://github.com/SpyrmLab/spyrm/releases/tag/v0.28.0) · [Troubleshooting](../SUPPORT.md)
+[Project](../README.md) · [Examples](../examples/README.md) · [Downloads](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0) · [Troubleshooting](../SUPPORT.md)
 
 ## Choose a first experiment
 

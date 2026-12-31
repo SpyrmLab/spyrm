@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="411" viewBox="0 0 1100 411" role="img" aria-labelledby="title desc">
+  <title id="title">Exact match on CPU, December 2026</title>
+  <desc id="desc">Out of 72 per task, Spyrm 0.28.0 and Pythia 1.9.0 scored 53 and 32 on tickets, 54 and 45 on travel and 72 each on notices.</desc>
+  <defs>
+    <radialGradient id="water" cx=".06" cy=".12" r="1.25">
+      <stop stop-color="#0a3852"/><stop offset=".76" stop-color="#041322"/><stop offset="1" stop-color="#05111e"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r=".9" fill="#b1eeff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="411" rx="21" fill="url(#water)"/>
+  <rect width="1100" height="411" rx="21" fill="url(#dots)"/>
+  <g fill="#edfaff" font-family="Arial, Helvetica, sans-serif">
+    <text x="42" y="53" font-size="24" font-weight="bold">Exact answers</text>
+    <text x="42" y="86" font-size="18" fill="#adc9dc">24 prompts × 3 seeds per task</text>
+    <g font-size="19" font-weight="bold">
+      <rect x="607" y="36" width="15" height="15" rx="4" fill="#b6fd41"/>
+      <text x="634" y="50">Spyrm 0.28.0</text>
+      <rect x="841" y="36" width="15" height="15" rx="4" fill="#74d9ff"/>
+      <text x="868" y="50">Pythia 1.9.0</text>
+    </g>
+    <g stroke="#8ac9ea" stroke-opacity=".19">
+      <path d="M223 107v247M455 107v247M687 107v247M919 107v247"/>
+    </g>
+    <g font-size="17" fill="#a6cce1" text-anchor="middle">
+      <text x="223" y="380">0</text><text x="455" y="380">24</text><text x="687" y="380">48</text><text x="919" y="380">72</text>
+    </g>
+    <g transform="translate(0 114)">
+      <text x="42" y="36" font-size="23" font-weight="bold">Tickets</text>
+      <rect x="223" y="0" width="512.33" height="21" rx="5" fill="#b6fd41"/>
+      <text x="748" y="17" font-size="20" font-weight="bold">53 / 72</text>
+      <rect x="223" y="30" width="309.33" height="21" rx="5" fill="#74d9ff"/>
+      <text x="545" y="47" font-size="20" font-weight="bold">32 / 72</text>
+    </g>
+    <g transform="translate(0 199)">
+      <text x="42" y="36" font-size="23" font-weight="bold">Travel</text>
+      <rect x="223" y="0" width="522" height="21" rx="5" fill="#b6fd41"/>
+      <text x="758" y="17" font-size="20" font-weight="bold">54 / 72</text>
+      <rect x="223" y="30" width="435" height="21" rx="5" fill="#74d9ff"/>
+      <text x="671" y="47" font-size="20" font-weight="bold">45 / 72</text>
+    </g>
+    <g transform="translate(0 284)">
+      <text x="42" y="36" font-size="23" font-weight="bold">Notices</text>
+      <rect x="223" y="0" width="696" height="21" rx="5" fill="#b6fd41"/>
+      <text x="932" y="17" font-size="20" font-weight="bold">72 / 72</text>
+      <rect x="223" y="30" width="696" height="21" rx="5" fill="#74d9ff"/>
+      <text x="932" y="47" font-size="20" font-weight="bold">72 / 72</text>
+    </g>
+  </g>
+</svg>

@@ -333,7 +333,7 @@ function methods(){
   ].map(([t,p])=>'<div class="item"><b>'+t+'</b><p>'+p+'</p></div>').join('')+btn('Local setup','source','code'))
 }
 function sourceView(){
-  show('Open source','<div class="word"><img src="art/'+(document.documentElement.dataset.theme==='dark'?'spyrm':'spyrm-ink')+'.svg" alt="spyrm"></div><p>Version 0.28.0 · MIT. Source code, model recipes, tests, dataset notices and a command-line client. No private runs or downloaded model weights are included.</p>'+
+  show('Open source','<div class="word"><img src="art/'+(document.documentElement.dataset.theme==='dark'?'spyrm':'spyrm-ink')+'.svg" alt="spyrm"></div><p>Version 0.29.0 · MIT. Source code, model recipes, tests, dataset notices and a command-line client. No private runs or downloaded model weights are included.</p>'+
   anchor('/spyrm-offline.html','Offline trainer · HTML','download')+anchor('/api/source','Download source ZIP','download','primary')+'<h3>Run locally</h3><p>Extract the ZIP and open its folder in a terminal with Node.js 22 or newer.</p><pre>npm test\nnpm start</pre>'+
   '<h3>Optional language models</h3><p>For local LoRA training, see docs/mlx.md. For Qwen, set SPYRM_TEACHER to a local Qwen3.5 GGUF and install llama.cpp.</p><pre>python3 scripts/setup-mlx.py --install</pre>'+
   '<p>SmolLM2 on MLX · '+(lab.capabilities.lora?'connected':'not configured')+'<br>Qwen mentor · '+(lab.capabilities.teacher?'connected':'not configured')+'</p><p class="note">Travel desk uses CLINC150 by Larson et al. (2019), CC BY 3.0. The source includes the dataset license and provenance.</p>')

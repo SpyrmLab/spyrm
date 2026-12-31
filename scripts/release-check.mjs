@@ -48,8 +48,13 @@ export function checkSource(){
   for(const path of manifest.filter(p=>p.startsWith('.github/workflows/'))){
     const workflow=read(path)
     requireCheck(workflow.includes('contents: read')&&!/pull_request_target|write-all|:\s*write\b|secrets\.|git push|gh release/i.test(workflow),'Review workflow permissions '+path)
+    const artifactPins=new Set([
+      'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9',
+      'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333'
+    ])
     for(const [,action] of workflow.matchAll(/uses:\s*(\S+)/g)){
-      requireCheck(/^actions\/(checkout|setup-node)@[a-f0-9]{40}$/.test(action),'Unpinned or new action '+path)
+      const transfer=path==='.github/workflows/desktop.yml' && artifactPins.has(action)
+      requireCheck(transfer||/^actions\/(checkout|setup-node)@[a-f0-9]{40}$/.test(action),'Unpinned or new action '+path)
     }
   }
   return version

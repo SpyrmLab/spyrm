@@ -4,7 +4,7 @@
 
 ## Trier des messages dans le navigateur
 
-1. [Ouvrez l’outil d’entraînement dans votre navigateur](https://spyrmlab.github.io/spyrm/) ou téléchargez [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) et ouvrez le fichier hors ligne. Choisissez **Français** dans le menu en haut de la page.
+1. [Ouvrez l’outil d’entraînement dans votre navigateur](https://spyrmlab.github.io/spyrm/) ou téléchargez [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) et ouvrez le fichier hors ligne. Choisissez **Français** dans le menu en haut de la page.
 2. Conservez les exemples en anglais. Sélectionnez **CPU** et cliquez sur **Entraîner le modèle**.
 3. Dans **Tester le modèle**, saisissez d’abord `Can you track my package?`, puis `Please refund my jacket`. Vous devriez obtenir `Delivery` (livraison), puis `Returns` (retours).
 

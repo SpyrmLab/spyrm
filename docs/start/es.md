@@ -4,7 +4,7 @@
 
 ## Clasifica mensajes en el navegador
 
-1. [Abre el entrenador en el navegador](https://spyrmlab.github.io/spyrm/) o descarga [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) y abre el archivo sin conexión. Elige **Español** en el menú superior.
+1. [Abre el entrenador en el navegador](https://spyrmlab.github.io/spyrm/) o descarga [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) y abre el archivo sin conexión. Elige **Español** en el menú superior.
 2. Deja los ejemplos en inglés tal como están. Selecciona **CPU** y pulsa **Entrenar modelo**.
 3. En **Prueba tu modelo**, escribe primero `Can you track my package?` y después `Please refund my jacket`. Deberías ver `Delivery` (envíos) y `Returns` (devoluciones), respectivamente.
 

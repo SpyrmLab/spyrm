@@ -1,6 +1,9 @@
 # Changes
 
-## Unreleased
+## 0.29.0 · Inspect a decision
+
+- The [project guide](README.md) walks through a complete local experiment, a PDF lookup, adapter training and reproducible evaluations. The desktop bundles remain previews while platform signing and interactive installation checks are incomplete.
+- Desktop checks exercise the packaged runtime and a local training cycle on each supported architecture.
 
 - [Train in your browser](https://spyrmlab.github.io/spyrm/) and save an HTML router. The new export includes both MIT copyright lines. Training happens on the device.
 - [Export all source notices](THIRD_PARTY.md#export-the-notices) as text or inspect their license identifiers and hashes as JSON. Use [CITATION.cff](CITATION.cff) for research references.
@@ -12,7 +15,7 @@
 
 ### Distribution
 
-- Choose [a desktop package or the offline trainer](docs/desktop.md#download-0280) and verify the published checksums.
+- Choose [a desktop package or the offline trainer](https://github.com/SpyrmLab/spyrm/releases/tag/v0.28.0) and verify the published checksums.
 - The optional Lab Pass service now pins the transitive WebSocket library to `ws` 8.23.4. Run `npm ci --prefix pass --ignore-scripts` to install the reviewed lockfile. The core lab runs without this service.
 
 ### Evidence in Echo Library

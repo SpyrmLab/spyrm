@@ -4,7 +4,7 @@
 
 ## Kelompokkan pesan di browser
 
-1. [Buka alat pelatihan di browser](https://spyrmlab.github.io/spyrm/) atau unduh [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) dan buka file itu tanpa koneksi internet. Pilih **Bahasa Indonesia** di menu bagian atas.
+1. [Buka alat pelatihan di browser](https://spyrmlab.github.io/spyrm/) atau unduh [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) dan buka file itu tanpa koneksi internet. Pilih **Bahasa Indonesia** di menu bagian atas.
 2. Biarkan contoh bawaan dalam bahasa Inggris. Pilih **CPU**, lalu klik **Latih model**.
 3. Di bagian **Coba modelmu**, ketik `Can you track my package?`, lalu ganti dengan `Please refund my jacket`. Hasil yang diharapkan berturut-turut adalah `Delivery` (pengiriman) dan `Returns` (pengembalian).
 

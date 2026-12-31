@@ -11,6 +11,7 @@ import {checkExercise} from './reader-export.mjs'
 
 const root=realpathSync(resolve(import.meta.dirname,'..'))
 export const manifest=[
+  'scripts/desktop-smoke.mjs','docs/media/architecture.svg','docs/media/evaluation.svg',
   'CITATION.cff','scripts/notices.mjs','tests/notices.test.mjs',
   '.gitattributes','examples/README.md','examples/decision.mjs','examples/ferry.pdf','tests/decision-example.test.mjs',
   'docs/README.md','docs/media/spyrm.png','docs/media/trainer.svg','docs/media/desktop.svg',

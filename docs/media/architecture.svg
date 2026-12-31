@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="456" viewBox="0 0 1100 456" role="img" aria-labelledby="title desc">
+  <title id="title">Where the work runs</title>
+  <desc id="desc">The browser runs document search and GGUF inference. A local Node service manages training workers and optional Python adapter training.</desc>
+  <defs>
+    <radialGradient id="water" cx=".06" cy=".12" r="1.25">
+      <stop stop-color="#0a3852"/><stop offset=".76" stop-color="#041322"/><stop offset="1" stop-color="#05111e"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r=".9" fill="#b1eeff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="456" rx="21" fill="url(#water)"/>
+  <rect width="1100" height="456" rx="21" fill="url(#dots)"/>
+  <g fill="#edfaff" font-family="Arial, Helvetica, sans-serif">
+    <g fill="none" stroke-width="2.5">
+      <path d="M273 207h107m-14-10 14 10-14 10M380 249H273m14-10-14 10 14 10" stroke="#71d8fd"/>
+      <path d="M688 102h108m-14-10 14 10-14 10M796 144H688m14-10-14 10 14 10" stroke="#b4f934"/>
+      <path d="M688 315h108m-14-10 14 10-14 10M796 357H688m14-10-14 10 14 10" stroke="#ceafff"/>
+    </g>
+    <g font-family="monospace" font-weight="bold" font-size="17" letter-spacing="2">
+      <text x="35" y="44" fill="#7cdcfb">LOCAL LAB</text>
+      <text x="35" y="416" fill="#86adbf">127.0.0.1</text>
+    </g>
+    <g transform="translate(31 126)">
+      <rect width="242" height="201" rx="15" stroke="#71d8fd" stroke-opacity=".63" stroke-width="1.6" fill="#061c2c"/>
+      <text x="24" y="56.5" font-size="24" font-weight="bold" fill="#71d8fd">Browser</text>
+      <g font-size="20">
+        <text x="24" y="96.5">Documents</text>
+        <text x="24" y="127.5">Search index</text>
+        <text x="24" y="158.5">GGUF worker</text>
+      </g>
+    </g>
+    <g transform="translate(380 102)">
+      <rect width="308" height="247" rx="15" stroke="#6eead8" stroke-opacity=".63" stroke-width="1.6" fill="#061c2c"/>
+      <text x="24" y="79.5" font-size="24" font-weight="bold" fill="#6eead8">Node.js service</text>
+      <g font-size="20">
+        <text x="24" y="119.5">Runs and corrections</text>
+        <text x="24" y="150.5">Event stream</text>
+        <text x="24" y="181.5">Model selection</text>
+      </g>
+    </g>
+    <g transform="translate(796 33)">
+      <rect width="270" height="180" rx="15" stroke="#b4f934" stroke-opacity=".63" stroke-width="1.6" fill="#061c2c"/>
+      <text x="24" y="46" font-size="24" font-weight="bold" fill="#b4f934">CPU workers</text>
+      <g font-size="20">
+        <text x="24" y="86">Training</text>
+        <text x="24" y="117">Evaluation</text>
+        <text x="24" y="148">Verification</text>
+      </g>
+    </g>
+    <g transform="translate(796 246)">
+      <rect width="270" height="180" rx="15" stroke="#ceafff" stroke-opacity=".63" stroke-width="1.6" fill="#061c2c"/>
+      <text x="24" y="46" font-size="24" font-weight="bold" fill="#ceafff">Optional Python</text>
+      <g font-size="20">
+        <text x="24" y="86">MLX or PyTorch</text>
+        <text x="24" y="117">LoRA adapters</text>
+        <text x="24" y="148">Checkpoints</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
 
 ## 브라우저에서 메시지 분류하기
 
-1. [브라우저에서 학습 도구를 여세요](https://spyrmlab.github.io/spyrm/). 오프라인에서 사용하려면 [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) 파일을 내려받아 여세요. 화면 상단 메뉴에서 **한국어**를 선택하세요.
+1. [브라우저에서 학습 도구를 여세요](https://spyrmlab.github.io/spyrm/). 오프라인에서 사용하려면 [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) 파일을 내려받아 여세요. 화면 상단 메뉴에서 **한국어**를 선택하세요.
 2. 영어 예시는 그대로 두고 **CPU**를 선택한 다음 **모델 학습**을 누르세요.
 3. **모델 테스트**에 `Can you track my package?`를 입력한 다음, 내용을 지우고 `Please refund my jacket`을 입력하세요. 예상 결과는 각각 `Delivery`(배송)와 `Returns`(반품)입니다.
 

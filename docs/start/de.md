@@ -4,7 +4,7 @@
 
 ## Nachrichten im Browser sortieren
 
-1. [Öffne den Trainer im Browser](https://spyrmlab.github.io/spyrm/) oder lade [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) herunter und öffne die Datei offline. Wähle oben **Deutsch**.
+1. [Öffne den Trainer im Browser](https://spyrmlab.github.io/spyrm/) oder lade [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) herunter und öffne die Datei offline. Wähle oben **Deutsch**.
 2. Lass die englischen Beispiele unverändert. Wähle **CPU** und klicke auf **Modell trainieren**.
 3. Gib unter **Modell testen** zuerst `Can you track my package?` und dann `Please refund my jacket` ein. Du solltest zunächst `Delivery` (Lieferung) und dann `Returns` (Rücksendung) sehen.
 
