@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="354" viewBox="0 0 1200 354" role="img" aria-labelledby="title desc">
+  <title id="title">Tool router, seed 42. Keep the reference.</title>
+  <desc id="desc">Echo and Pip prepare a trial. Mist, Zip and Drift train competing models and Kip tests the pair. Zip scores 51 out of 60, up from 50, but only 34 of 40 valid requests go to the right destination. The reference routed 35 correctly.</desc>
+  <defs>
+    <radialGradient id="pool" cx=".25" cy=".4" r=".62">
+      <stop stop-color="#093450"/><stop offset="1" stop-color="#041323"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" fill="#8dccff" opacity=".2"/></pattern>
+    <style>
+      .wave {stroke:#7cefff;stroke-dasharray:12 430;stroke-dashoffset:12;animation:flow 1.45s ease-in-out 2 both}
+      @keyframes flow{0%{stroke-dashoffset:12;opacity:0}20%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:-382;opacity:0}}
+      @media(prefers-reduced-motion:reduce){.wave{display:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="354" rx="20" fill="url(#pool)"/>
+  <rect width="616" height="354" rx="20" fill="url(#dots)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="none" stroke="#41749a" stroke-width="2">
+      <path d="M88 164H225C300 164 295 61 385 61S470 164 550 164M225 164C300 164 295 267 385 267S470 164 550 164"/>
+      <path d="M225 164H550" stroke="#50d9cc"/>
+      <path class="wave" d="M88 164H225C300 164 295 61 385 61S470 164 550 164"/>
+      <path class="wave" d="M88 164H550"/>
+      <path class="wave" d="M88 164H225C300 164 295 267 385 267S470 164 550 164"/>
+    </g>
+    <g transform="translate(88 164)">
+      <circle fill="#b1f738" opacity=".06" r="39"/>
+      <circle fill="#051625" r="32" stroke="#b1f738" stroke-width="1.6"/>
+      <g fill="#b1f738" transform="scale(1.3333333333333333) rotate(14)">
+        <rect x="-10" y="-10" width="6.5" height="19" rx="3.25"/><rect x="3" y="-5" width="6.5" height="14" rx="3.25"/>
+      </g>
+      <text y="61" fill="#ecf7ff" font-size="20" font-weight="600" text-anchor="middle">Echo</text>
+    </g>
+    <g transform="translate(225 164)">
+      <circle fill="#48c5ff" opacity=".06" r="30"/>
+      <circle fill="#051625" r="23" stroke="#48c5ff" stroke-width="1.6"/>
+      <g fill="#48c5ff" transform="scale(0.9583333333333334) rotate(14)">
+        <rect x="-10" y="-10" width="6.5" height="19" rx="3.25"/><rect x="3" y="-5" width="6.5" height="14" rx="3.25"/>
+      </g>
+      <text y="52" fill="#ecf7ff" font-size="20" font-weight="600" text-anchor="middle">Pip</text>
+    </g>
+    <g transform="translate(385 61)">
+      <circle fill="#be9aff" opacity=".06" r="30"/>
+      <circle fill="#051625" r="23" stroke="#be9aff" stroke-width="1.6"/>
+      <g fill="#be9aff" transform="scale(0.9583333333333334) rotate(14)">
+        <rect x="-10" y="-10" width="6.5" height="19" rx="3.25"/><rect x="3" y="-5" width="6.5" height="14" rx="3.25"/>
+      </g>
+      <text y="52" fill="#ecf7ff" font-size="20" font-weight="600" text-anchor="middle">Mist</text>
+    </g>
+    <g transform="translate(385 164)">
+      <circle fill="#53ffd0" opacity=".06" r="30"/>
+      <circle fill="#051625" r="23" stroke="#53ffd0" stroke-width="1.6"/>
+      <g fill="#53ffd0" transform="scale(0.9583333333333334) rotate(14)">
+        <rect x="-10" y="-10" width="6.5" height="19" rx="3.25"/><rect x="3" y="-5" width="6.5" height="14" rx="3.25"/>
+      </g>
+      <text y="52" fill="#ecf7ff" font-size="20" font-weight="600" text-anchor="middle">Zip</text>
+    </g>
+    <g transform="translate(385 267)">
+      <circle fill="#6d9eff" opacity=".06" r="30"/>
+      <circle fill="#051625" r="23" stroke="#6d9eff" stroke-width="1.6"/>
+      <g fill="#6d9eff" transform="scale(0.9583333333333334) rotate(14)">
+        <rect x="-10" y="-10" width="6.5" height="19" rx="3.25"/><rect x="3" y="-5" width="6.5" height="14" rx="3.25"/>
+      </g>
+      <text y="52" fill="#ecf7ff" font-size="20" font-weight="600" text-anchor="middle">Drift</text>
+    </g>
+    <g transform="translate(550 164)">
+      <circle fill="#fb91c0" opacity=".06" r="30"/>
+      <circle fill="#051625" r="23" stroke="#fb91c0" stroke-width="1.6"/>
+      <g fill="#fb91c0" transform="scale(0.9583333333333334) rotate(14)">
+        <rect x="-10" y="-10" width="6.5" height="19" rx="3.25"/><rect x="3" y="-5" width="6.5" height="14" rx="3.25"/>
+      </g>
+      <text y="52" fill="#ecf7ff" font-size="20" font-weight="600" text-anchor="middle">Kip</text>
+    </g>
+    <path d="M618 34V320M661 154H1150M661 212H1150M661 270H1150" stroke="#20405a" stroke-width="1.4"/>
+    <text x="664" y="54" font-family="monospace" letter-spacing="2" font-size="17" fill="#87dfff">TOOL ROUTER  /  SEED 42</text>
+    <text x="664" y="111" font-size="39" letter-spacing="-1.2" font-weight="bold" fill="#f5faff">Keep the reference</text>
+    <g font-size="23" fill="#c7dfef">
+      <text x="664" y="193">Correct decisions</text>
+      <text x="664" y="251">False forwards</text>
+      <text x="664" y="309">Valid requests routed</text>
+    </g>
+    <g text-anchor="end" font-size="24" font-weight="bold" font-family="monospace">
+      <text x="1148" y="193" fill="#b4fc32">50 → 51</text>
+      <text x="1148" y="251" fill="#b4fc32">5 → 3</text>
+      <text x="1148" y="309" fill="#ffb191">35 → 34</text>
+    </g>
+  </g>
+</svg>

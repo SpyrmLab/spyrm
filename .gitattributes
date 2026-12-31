@@ -1,0 +1,2 @@
+# PDF cross-reference offsets depend on exact bytes on every platform.
+*.pdf binary

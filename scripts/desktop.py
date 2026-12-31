@@ -118,6 +118,16 @@ def pack(folder, output):
                     shutil.copyfileobj(inp, out)
 
 
+def start_guide(text):
+    """Resolve guide links from the Windows/Linux archive root."""
+    def target(match):
+        link = match[1]
+        if link.startswith('../'):
+            return '](lab/' + link[3:] + ')'
+        return '](lab/docs/' + link + ')'
+    return re.sub(r'\]\((?![a-z]+:|#|/)([^)\s]+)\)', target, text)
+
+
 def assemble(target, cache, out, source):
     mac = target.startswith('mac-')
     linux = target.startswith('linux-')
@@ -146,7 +156,7 @@ def assemble(target, cache, out, source):
             eol = '\n' if linux else '\r\n'
             (folder / launch).write_bytes((eol.join(lines)+eol).encode())
             (folder / launch).chmod(0o755)
-            start = (resources / 'lab/docs/desktop.md').read_text().replace('](../README.md)', '](lab/README.md)')
+            start = start_guide((resources / 'lab/docs/desktop.md').read_text(encoding='utf-8'))
             (folder / 'START-HERE.md').write_text(start)
         pack(folder, artifact)
     return artifact

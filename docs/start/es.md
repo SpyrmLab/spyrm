@@ -1,22 +1,32 @@
 # Spyrm · Primeros pasos
 
-[Guía completa en inglés](../../README.md) · [Seguridad](../../SECURITY.md)
+[Guía en inglés](../../README.md) · [Seguridad](../../SECURITY.md)
 
-Para clasificar tus propios mensajes, abre **spyrm-offline.html** en un navegador reciente. Edita los grupos de ejemplos, entrena el modelo y prueba una frase que no hayas usado antes. Guarda el resultado en JSON o como una herramienta HTML que funciona sin conexión.
+## Clasifica mensajes en el navegador
 
-Para conservar el historial, abre la [vista previa de escritorio](../desktop.md). La instalación del laboratorio de idiomas y sus modelos es independiente.
+1. [Abre el entrenador en el navegador](https://spyrmlab.github.io/spyrm/) o descarga [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) y abre el archivo sin conexión. Elige **Español** en el menú superior.
+2. Deja los ejemplos en inglés tal como están. Selecciona **CPU** y pulsa **Entrenar modelo**.
+3. En **Prueba tu modelo**, escribe primero `Can you track my package?` y después `Please refund my jacket`. Deberías ver `Delivery` (envíos) y `Returns` (devoluciones), respectivamente.
 
-Para consultar un PDF, abre [Echo Library](../library.md) y revisa el fragmento citado. También puedes [elegir una GPU](../accelerators.md) e invitar a otra persona a probar un modelo.
+Prueba también con `Where is the moon?`. En la prueba con CPU, el modelo eligió `Delivery` aunque la pregunta no encaja en ninguna categoría. Cambia algunos ejemplos por mensajes propios, vuelve a entrenar el modelo y compara los resultados.
 
-## Desde el código fuente
+Con **Descargar HTML** guardas el clasificador en un archivo que funciona sin conexión. También puedes guardar el modelo en JSON. Ambos archivos pueden contener palabras de los ejemplos. Evita compartirlos si usaste datos privados.
 
-Usa Node.js 22 o posterior. Ejecuta los comandos en la carpeta del proyecto con una carpeta de salida nueva.
+## Guarda tus pruebas y comprueba las fuentes
+
+La [versión preliminar de escritorio](../desktop.md) conserva el historial de experimentos. En [Echo Library](../library.md) puedes buscar en un PDF y comprobar el pasaje citado. Para generar respuestas, instala un modelo de lenguaje por separado. Consulta la [guía de configuración de la GPU](../accelerators.md).
+
+## Ejecuta el código fuente
+
+Necesitas Git y Node.js 22 o posterior. Abre una terminal en una carpeta que aún no contenga una subcarpeta llamada `spyrm`.
 
 ```sh
+git clone https://github.com/SpyrmLab/spyrm.git
+cd spyrm
 node cli.mjs train tools --out runs/first
 node cli.mjs predict runs/first "Show me the release notes"
 ```
 
-La ruta esperada es `releases`. Prueba también una consulta que no tenga relación con el tema. El clasificador puede equivocarse. No ejecuta herramientas.
+Busca `"route": "releases"` en el resultado. El modelo sugiere un destino y no ejecuta comandos. Para repetir el entrenamiento, cambia `runs/first` por una ruta nueva en ambos [comandos de la CLI](../cli.md).
 
-Para abrir la interfaz, ejecuta `npm start` y visita [el laboratorio local](http://127.0.0.1:4937/). Cierra el servidor con Ctrl+C. Los modelos exportados pueden contener palabras de tus ejemplos. No compartas datos privados.
+Desde la carpeta `spyrm`, ejecuta `npm start` y abre `http://127.0.0.1:4937/` en el navegador. Para detener el servidor, pulsa `Ctrl+C` en la terminal.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="56" viewBox="0 -3 240 56" role="img" aria-label="Try in browser">
+  <rect x=".5" y=".5" width="239" height="49" rx="11" fill="#b4fc32" stroke="#9ce52a"/>
+  <g fill="none" stroke="#072218" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(15 13)" d="M3 4h18v16H3z M3 9h18 M6 6.5h.1 M9 6.5h.1 M10.5 12l4 2.5-4 2.5z"/>
+    <path d="M209 31l12-12m-11 0h11v11" stroke-width="1.6"/>
+  </g>
+  <text x="121" y="31" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="-.45" font-weight="bold" fill="#072218" text-anchor="middle">Try in browser</text>
+</svg>

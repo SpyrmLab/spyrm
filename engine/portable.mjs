@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { inference } from './features.mjs'
 
-const notice = readFileSync(new URL('./LICENSE', import.meta.url), 'utf8')
+// The project notice includes both the Spyrm and original engine credits.
+const notice = readFileSync(new URL('../LICENSE', import.meta.url), 'utf8')
 
 // Copied into a local, standalone file, with no framework or network dependencies.
 function runSorter(core, model) {

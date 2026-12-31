@@ -11,6 +11,10 @@ import {checkExercise} from './reader-export.mjs'
 
 const root=realpathSync(resolve(import.meta.dirname,'..'))
 export const manifest=[
+  'CITATION.cff','scripts/notices.mjs','tests/notices.test.mjs',
+  '.gitattributes','examples/README.md','examples/decision.mjs','examples/ferry.pdf','tests/decision-example.test.mjs',
+  'docs/README.md','docs/media/spyrm.png','docs/media/trainer.svg','docs/media/desktop.svg',
+  'docs/media/run.svg','docs/media/trial.svg','docs/media/ferry.png',
   'scripts/fast_mlx.py','scripts/verify_mlx.py','scripts/span_reader.py','scripts/span-models.json','scripts/setup-span.py',
   'public/previous-check.json','scripts/training_delta.py','public/gpu-check.json','scripts/gpu_check.py','docs/accelerators.md','docs/library.md','docs/library.png','docs/compare.png',
   'scripts/document_check.mjs','scripts/document_check.py','scripts/calibrate_reader.py','scripts/document_delta.py',

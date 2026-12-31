@@ -17,6 +17,17 @@ The [root MIT license](LICENSE) covers original Spyrm code, original project art
 | CLINC150 | Larson et al. (2019), [paper](https://aclanthology.org/D19-1131/) · [data](https://github.com/clinc/oos-eval/blob/master/data/data_full.json) · [CC BY 3.0](datasets/CLINC-LICENSE.txt) | [Travel desk](docs/training.md) filters the original splits to eight travel intents and retains out-of-scope validation and test cases. Preserve attribution with derived data and travel models. |
 | Language detector | [Aya by Cohere Labs and its community](https://huggingface.co/datasets/CohereLabs/aya_dataset) · [Apache 2.0](datasets/AYA-LICENSE.txt) | The [derived profile](docs/editor-language.md) contains trigrams and weights. The source corpus is a separate download. |
 
+## Export the notices
+
+Run either command in a source checkout with Node.js 22 or later. Both work offline.
+
+```sh
+npm run --silent notices > spyrm-notices.txt
+npm run --silent notices -- --json > spyrm-licenses.json
+```
+
+The text file collects this guide and every bundled license text in the source archive. The JSON index lists the component, SPDX license identifier, source path and SHA-256 of each notice. Keep the original files in place. The index covers those files only. For desktop distributions, keep the Node runtime notice too. Check separately installed dependencies, downloaded weights and any materials you import.
+
 ## Browser runtime inventory
 
 The [integrity manifest](scripts/library-assets.json) records npm archive digests and SHA-256 for the delivered files and their notices. The [release check](scripts/release-check.mjs) verifies each of those files. The shipped wllama inputs are `esm/index.min.js` and `esm/wasm/wllama.wasm`. The PDF.js inputs are `build/pdf.min.mjs` and `build/pdf.worker.min.mjs`.
@@ -28,6 +39,12 @@ To reproduce the two smaller modules in a separate build directory, install the 
 - **Source ZIP** contains the files in [the allowlist](scripts/package.mjs). It includes the notices above and saved evaluation evidence. Runtime directories, private workspaces, full model weights and installed packages are excluded.
 - **Offline trainer** embeds the CPU and WebGPU classifier code, project art, interface fonts and applicable MIT and SIL OFL texts. Open the credit disclosure in the file. It trains on the examples displayed in the tab.
 - **Desktop** adds a platform build of [Node.js 24.24.0](https://nodejs.org/en/blog/release/v24.24.0). Each archive carries the original runtime license and embedded dependency notices as `NODE-LICENSE.txt`, in the top directory or under `Spyrm.app/Contents/Resources`. [Runtime versions and hashes](desktop/runtime.json) identify the original archives. The platform browser, OS frameworks and full language models are separate.
+
+### Browser demo and exported tools
+
+The [hosted trainer](https://spyrmlab.github.io/spyrm/) runs the classifier on your device. Its [published branch](https://github.com/SpyrmLab/spyrm/tree/gh-pages) contains a single HTML document and a Pages configuration marker. Run `npm run offline` from the matching source revision to reproduce the HTML. The downloadable 0.28.0 release remains a separate snapshot.
+
+New HTML routers carry both MIT copyright lines in the HTML source. When redistributing a router from the older 0.28.0 build, include the [project license](LICENSE) alongside it. Inspect the vocabulary and training sources before distributing a model. A vocabulary can contain words from private examples. Include the [CLINC150 credit](#what-travels-with-the-source) for Travel desk data and document any further changes.
 
 ## Optional components
 

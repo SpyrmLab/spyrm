@@ -3,6 +3,7 @@
 import hashlib
 import json
 import plistlib
+import re
 import stat
 import struct
 import sys
@@ -10,7 +11,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 
-from desktop import NODE, VERSION, TARGETS, checksum
+from desktop import NODE, VERSION, TARGETS, checksum, start_guide
 
 
 def need(ok, reason):
@@ -85,7 +86,11 @@ def verify_package(path, target, cache, source, files, special):
         launch = bins + script
         eol = b'\r\n' if win else b'\n'
         expected[launch] = identity(eol.join(special['desktop/' + script].splitlines()) + eol)
-        expected[base + 'START-HERE.md'] = identity(special['docs/desktop.md'].replace(b'](../README.md)', b'](lab/README.md)'))
+        guide = start_guide(special['docs/desktop.md'].decode('utf-8'))
+        for link in re.findall(r'\]\(([^)\s]+)\)', guide):
+            if not link.startswith(('https://', '#')):
+                need(base + link.partition('#')[0] in expected, 'Broken START-HERE link ' + link)
+        expected[base + 'START-HERE.md'] = identity(guide.encode('utf-8'))
     count = len(expected)
     with (tarfile.open(path, 'r|gz') if target.startswith('linux-') else zipfile.ZipFile(path)) as archive:
         for name, mode, size, open_part in entries(archive):

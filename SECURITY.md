@@ -2,7 +2,7 @@
 
 ## Reporting
 
-Report suspected vulnerabilities through **Security → Report a vulnerability** on the official repository when private reporting is available. If that option is missing, ask [@SpyrmLab](https://x.com/SpyrmLab) for a private channel without describing the issue. Never post a proof of concept, launch link, personal data, real messages, recovery phrase or access key publicly. Include only the affected version, environment, impact and a minimal synthetic reproduction in the private report.
+Report suspected vulnerabilities through [GitHub’s private reporting form](https://github.com/SpyrmLab/spyrm/security/advisories/new). If that option is missing, ask [@SpyrmLab](https://x.com/SpyrmLab) for a private channel without describing the issue. Never post a proof of concept, launch link, personal data, real messages, recovery phrase or access key publicly. Include only the affected version, environment, impact and a minimal synthetic reproduction in the private report.
 
 ## Choose the right boundary
 

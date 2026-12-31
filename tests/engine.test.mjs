@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { datasets, load, parse, train, predict, correct, portable } from '../engine/index.mjs'
 
@@ -139,6 +140,10 @@ test('CSV, TSV, JSON, JSONL imports share one repeatable split and reject leakag
 test('offline exports are self-contained, escaped and omit report and correction history', () => {
   const lesson = correct(model, options[0].correctionSample, 'status', tools).model
   const html = portable({ ...lesson, vocab: { ...lesson.vocab, '</script><img src=evil>': 0 } }, 'tools')
+  const license = readFileSync(new URL('../LICENSE', import.meta.url), 'utf8')
+  assert.ok(html.includes(license))
+  assert.match(html, /2026 Spyrm contributors/)
+  assert.match(html, /2026 Local training lab contributors/)
   assert.ok(html.includes("default-src 'none'"))
   assert.ok(!html.includes('<img src=evil>'))
   assert.ok(!html.includes('script src='))

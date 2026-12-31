@@ -1,5 +1,13 @@
 # Changes
 
+## Unreleased
+
+- [Train in your browser](https://spyrmlab.github.io/spyrm/) and save an HTML router. The new export includes both MIT copyright lines. Training happens on the device.
+- [Export all source notices](THIRD_PARTY.md#export-the-notices) as text or inspect their license identifiers and hashes as JSON. Use [CITATION.cff](CITATION.cff) for research references.
+- Run `npm run demo` in a source checkout to train the Tool router and inspect the three decisions that determined the result.
+- [Try a correction or a three-page PDF](examples/README.md) and find the [guide for your setup](docs/README.md). Eight translated quick starts now include a browser exercise.
+- Fix relative links in the Windows and Linux `START-HERE.md` files produced by new builds. Published 0.28.0 archives are unchanged.
+
 ## 0.28.0 · desktop preview
 
 ### Distribution

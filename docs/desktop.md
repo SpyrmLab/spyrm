@@ -22,7 +22,7 @@ On Windows and Linux the lab opens in your default browser. If needed, use the o
 
 ## Your first run
 
-The starter task trains a small text router on the CPU. Choose **Try model**, test a message, then inspect the held-out errors. Use **Echo + 5** to run the six roles on a manual trial. The app includes the interface and CPU engine. Large language models, Python, llama.cpp, MLX, automatic language lessons and the optional holder service are separate. Start with [the source guide](../README.md) for those. The public 24/7 agents do not gain access to local runs.
+The starter task trains a small text router on the CPU. Choose **Try model**, test a message, then inspect the held-out errors. Use **Echo + 5** to run the six roles on a manual trial. The app includes the interface and CPU engine. Large language models, Python, llama.cpp, MLX, automatic language lessons and the optional holder service are separate. Start with [the source guide](../README.md) for those. Runs on this computer stay separate from the visitor feed.
 
 ## Use Echo Library
 
@@ -44,4 +44,4 @@ Stop the app before backing up this directory. Keep backups private. To upgrade,
 
 ## Offline trainer
 
-Open `spyrm-offline.html` in a current browser. Edit the example groups, choose CPU or WebGPU, train, test and save the JSON model or an HTML tool for later use. Neither file needs a server. Example edits live only in the tab. Model exports can contain learned vocabulary. Keep exports private when using sensitive examples.
+Download [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) and open it in a current browser. Edit the example groups, choose CPU or WebGPU, train, test and save the JSON model or an HTML tool for later use. Neither file needs a server. Example edits live only in the tab. Model exports can contain learned vocabulary. Keep exports private when using sensitive examples.

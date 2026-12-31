@@ -1,100 +1,159 @@
-<p align="center"><img src="public/art/lesson.png" width="100%" alt="Echo and five young swimmers follow a light across the Spyrm pool"></p>
+<p align="center">
+  <a href="#run-the-six-agent-demo"><img src="docs/media/spyrm.png" alt="Spyrm • Train small AI models locally" width="100%"></a>
+</p>
 
-# Spyrm
+<p align="center">
+  <strong>Watch six agents train and test a model on your computer.</strong><br>
+  Inspect the mistakes, teach a correction and export a tool that works offline.
+</p>
 
-[![Lab checks](https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml) [MIT license](LICENSE) · [Desktop preview 0.28.0](https://github.com/SpyrmLab/spyrm/releases/tag/v0.28.0)
+<p align="center">
+  <a href="https://spyrmlab.github.io/spyrm/"><img src="docs/media/trainer.svg" width="211" alt="Try the browser trainer"></a>
+  <a href="https://github.com/SpyrmLab/spyrm/releases/tag/v0.28.0"><img src="docs/media/desktop.svg" width="211" alt="Get the desktop app"></a>
+  <a href="#run-the-six-agent-demo"><img src="docs/media/run.svg" width="211" alt="Run the demo"></a>
+</p>
 
-**Train a text model on your computer. See which examples it gets wrong. Take the model with you.**
+<p align="center">
+  <a href="examples/README.md">Examples</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="#ask-a-pdf">Echo Library</a> ·
+  <a href="#check-the-results">Benchmarks</a> ·
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="#license-and-credits">License</a> ·
+  <a href="https://x.com/SpyrmLab">@SpyrmLab</a>
+</p>
 
-[Download the offline trainer](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) and open the file in your browser. Try the example messages, change a label, then train again. Save the result as a standalone HTML tool you can use offline.
+<p align="center">
+  <a href="https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml"><img src="https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml/badge.svg?branch=main" alt="Lab checks"></a>
+  <a href="https://github.com/SpyrmLab/spyrm/releases/tag/v0.28.0"><img src="https://img.shields.io/badge/preview-v0.28.0-b4fc32?labelColor=132b40" alt="Preview v0.28.0"></a>
+  <a href="docs/cli.md"><img src="https://img.shields.io/badge/Node.js-22%2B-71ddff?labelColor=132b40" alt="Node.js 22 or later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-d0c1ff?labelColor=132b40" alt="Code under MIT"></a>
+  <a href="THIRD_PARTY.md#what-travels-with-the-source"><img src="https://img.shields.io/badge/CLINC150-CC_BY_3.0-97ebd1?labelColor=132b40" alt="CLINC150 data under CC BY 3.0"></a>
+</p>
 
-[Mac, Windows & Linux](docs/desktop.md) · [Echo Library](docs/library.md) · [GPU setup](docs/accelerators.md) · [Tour the lab](docs/tour.md) · [Results](docs/results.md) · [Roadmap](docs/roadmap.md) · [Changes](CHANGELOG.md) · [@SpyrmLab](https://x.com/SpyrmLab)
+<p align="center">
+  <strong>English</strong> · <a href="docs/start/es.md">Español</a> · <a href="docs/start/fr.md">Français</a> · <a href="docs/start/de.md">Deutsch</a> · <a href="docs/start/pt-BR.md">Português</a> · <a href="docs/start/ja.md">日本語</a> · <a href="docs/start/ko.md">한국어</a> · <a href="docs/start/zh-CN.md">简体中文</a> · <a href="docs/start/id.md">Bahasa&nbsp;Indonesia</a>
+</p>
 
-**Quick start** &nbsp; English · [Español](docs/start/es.md) · [Français](docs/start/fr.md) · [Deutsch](docs/start/de.md) · [Português](docs/start/pt-BR.md) · [日本語](docs/start/ja.md) · [한국어](docs/start/ko.md) · [简体中文](docs/start/zh-CN.md) · [Indonesia](docs/start/id.md)
+## Run the six-agent demo
 
-## Pick a starting point
+**Why would Echo keep a model that scored 50/60 when a new one scored 51/60?**
 
-| I want to… | Open | What runs locally |
+Use Git and Node.js 22 or later. This demo ships on **main** and runs offline after cloning. It uses your CPU and the included examples, so you can skip `npm install`.
+
+```sh
+git clone https://github.com/SpyrmLab/spyrm.git
+cd spyrm
+npm run demo
+```
+
+[![Echo and Pip prepare the trial. Mist, Zip and Drift compete. Kip checks the winner. The candidate cuts false forwards from five to three but loses one valid request.](docs/media/trial.svg)](examples/README.md#read-the-decision)
+
+The new model catches two unrelated requests. It also stops sending **“Could you explain the file size limit?”** to the docs team. The lab requires the candidate to keep at least as many valid requests on target. The extra point hides a regression.
+
+Each run fits the models from scratch. [See the three changed messages](examples/README.md#read-the-decision) · [Read the code](examples/decision.mjs) · [Inspect the selection rule](pass/trial.mjs)
+
+## Train your own model
+
+**In a browser** · [Train in this tab](https://spyrmlab.github.io/spyrm/) or download the [offline trainer](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) and open it. Select **CPU → Train model**. Try `Can you track my package?` and then `Where is the moon?`. The starter model calls both `Delivery`. Change the examples and train again. You can save the result as a portable HTML tool.
+
+**In the lab** · Open the [desktop preview](docs/desktop.md) or run `npm start` in the cloned folder. Visit `http://127.0.0.1:4937` on that computer. Choose **Tool router → Echo + 5 → Start training**. Inspect the mistakes in the run history. Stop the source server with Ctrl+C.
+
+<details>
+<summary><strong>Get the desktop preview for macOS, Windows or Linux</strong></summary>
+
+The CPU lab includes Node.js. Add language models separately.
+
+| System | ARM64 | x64 |
 | --- | --- | --- |
-| Ask a question about a file | [Echo Library](docs/library.md) | Search across ten files, read a cited passage and optionally generate an answer with a local model. |
-| Choose a language model | [Models and devices](docs/accelerators.md) | Six optional GGUF downloads, your own compatible file, or a private MLX or PyTorch setup. |
-| Let someone try a model | [Sharing](docs/library.md#let-someone-try-a-model-without-sending-its-weights) | Export a portable classifier, share an adapter or invite one guest on an enabled server. |
-| Try my own examples | [Offline trainer](docs/desktop.md#offline-trainer) | One HTML file trains a classifier on CPU or WebGPU in a browser worker. Save the result as JSON or a self-contained HTML tool. |
-| Keep experiments between sessions | [Desktop preview](docs/desktop.md) | The CPU lab with three datasets, history, corrections, comparisons and export. Includes Node.js for Mac, Windows or Linux. |
-| Use scripts or change the code | [Source and CLI](docs/cli.md) | Node.js 22+ runs the core with no npm packages to install. |
-| Study language models | [Language lab](docs/field-lab.md) | Optional local models and separate setup for writing, reasoning and adapter training. |
+| macOS | [Apple silicon](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-0.28.0-mac-arm64.zip) | [Intel](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-0.28.0-mac-x64.zip) |
+| Windows | [Windows on Arm](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-0.28.0-win-arm64.zip) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-0.28.0-win-x64.zip) |
+| Linux | [ARM64](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-0.28.0-linux-arm64.tar.gz) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-0.28.0-linux-x64.tar.gz) |
 
-The offline trainer and CPU lab work without an account, wallet, GPU or external API. If you have a source checkout, build the single file with `npm run offline`. For prepared packages, see [formats, checksums and build instructions](docs/releases.md).
+macOS uses an ad hoc signature without Apple notarization. Windows has no publisher signature. Keep system protections enabled. If installation is blocked, use the browser trainer or the source checkout.
 
-## Try one real prediction
+[Checksums](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/SHA256SUMS) · [Verify a download](docs/releases.md#verify-a-file) · [All release files](https://github.com/SpyrmLab/spyrm/releases/tag/v0.28.0)
 
-From the extracted source directory, run these commands with Node.js 22 or newer. Use a fresh output directory.
+</details>
+
+### Try one real prediction
+
+Train a local support router, teach it one phrase and try a different one. Run this once in a fresh checkout.
 
 ```sh
 node cli.mjs train tools --out runs/first
-node cli.mjs predict runs/first "Show me the release notes"
+node cli.mjs predict runs/first "Any uptime issues?"
+node cli.mjs correct runs/first "What is the current uptime?" status
+node cli.mjs predict runs/first "Any uptime issues?"
+node cli.mjs export runs/first --out runs/router.html
 ```
 
-Look for `"route": "releases"`. Then try a request outside the task and check whether the model holds it for a person. The labels describe possible destinations. Spyrm never invokes the suggested tool.
+The first prediction is `oos` (hold for review). After the correction it becomes `status`. Open `runs/router.html` offline to try your own messages. The label is a suggestion. Spyrm never calls the tool. [Compare with version 0](examples/README.md#teach-a-correction).
 
-For the visual lab, run `npm start` and open [127.0.0.1:4937](http://127.0.0.1:4937/). Select **Tool router → Echo + 5 → Start training**. Inspect the held-out mistakes, correct a message and compare the next prediction. Stop the server with Ctrl+C. Keep this private service on loopback.
+## Ask a PDF
 
-![Fresh CPU run with Echo in the private Spyrm lab](docs/spyrm.png)
+In **Echo Library**, choose **Source search** and add [ferry.pdf](examples/ferry.pdf). Ask *What time does the backup ferry depart on Sundays?* Open the citation to check page 2. This works before installing a language model.
 
-## Ask about a document
+[![Echo Library finds 10:40 on page two of the sample PDF.](docs/media/ferry.png)](docs/library.md)
 
-Open [Library](http://127.0.0.1:4937/library) in the running lab and choose **Try the field guide**. Click the answer's citation to read it in context. Drop in your own PDF, document or spreadsheet and ask about a detail. **Source search** works immediately. For generated text, select **Models** and choose a local file or an optional download. The example below shows SmolLM2 135M answering from a test PDF on this computer.
+- **Check an answer.** [Choose a local model](docs/library.md#run-a-model) and ask again. Use [Test evidence](docs/library.md#test-evidence) to hide the cited passages and check whether the model still answers.
+- **Trace a change.** Choose [Compare two sheets](docs/library.md#compare-spreadsheets). The total rises from 240 to 252. Open **+12** to see Reef gain 18 samples while Cove loses six.
+- **Share a model.** [Export a classifier](docs/cli.md#export-or-restore-a-previous-version) or let [one guest try a model](docs/library.md#let-someone-try-a-model-without-sending-its-weights) on an enabled server. A guest’s questions reach the host. Exports can contain learned vocabulary.
 
-Choose **Compare two sheets** for a [worked example](docs/library.md#compare-spreadsheets). See why a total changed and open the rows behind each number. The browser can do the arithmetic offline.
+## Inside the lab
 
-After a cited reply, use [Test evidence](docs/library.md#test-evidence) to hide the supporting material for one question. The same model tries again using only the remaining excerpts. The original files stay intact.
+**Pip** prepares the examples. **Mist** learns from words, **Zip** from word fragments and **Drift** from both. **Kip** checks their predictions. **Echo** coordinates the run and records which model to keep.
 
-[Compare the six downloads](http://127.0.0.1:4937/library#model-study) on 72 reading questions before installing a model. Pick a language and check the exact answers, replies after removing evidence, and median time. See [how each score is calculated](docs/reader-lesson.md#six-browser-models).
+The [CPU demo](examples/decision.mjs) runs the six roles in one process. The [visual lab](docs/training.md#echo--5-in-the-lab) uses worker threads. Each manual experiment stops after evaluation. For repeated experiments, configure [the autonomous router](docs/agents.md) or [language lessons](docs/field-lab.md) with a local instructor.
 
-![A ferry departure answer with a clickable reference to page two of the PDF](docs/library.png)
+<details>
+<summary><strong>Explore the lab, language training and hardware options</strong></summary>
 
-Files and conversation history stay in the tab. Native inference sends the question and selected passages to the private server on this machine. A guest's question goes to the host of that session. Read the [privacy boundaries](docs/library.md#privacy-boundaries) before sharing.
+[![Spyrm’s local training lab with Echo and five swimmers](docs/spyrm.png)](docs/tour.md)
 
-## What the six agents do
+| Goal | Start here |
+| --- | --- |
+| Train on your data | [File formats](docs/training.md#data-and-splits) · [CLI](docs/cli.md) · [Local API](docs/api.md) |
+| Fine-tune a language model | [GPU support](docs/accelerators.md) · [MLX](docs/mlx.md) · [LoRA](docs/generative.md) · [Compare checkpoints](docs/pairs.md) |
+| Test multilingual writing | [Nine-language course](docs/writing-course.md) · [Blind reading](docs/reading-room.md) |
+| Operate a private lab | [Backups](docs/operations.md#back-up-and-restore-a-stopped-workspace) · [Visitor access](docs/public-site.md) · [Privacy](SECURITY.md) |
 
-**Pip** checks the examples. **Mist**, **Zip** and **Drift** train competing classifiers. **Kip** evaluates their decisions. **Echo** selects a checkpoint and records why it passed or failed. One manual experiment ends when the workers finish. A later attempt can keep the previous winner.
+</details>
 
-The [autonomous lab](docs/agents.md) uses a shared local instructor and separate worker histories. The [language schedule](docs/field-lab.md) has its own controls. Both need additional setup. The [visitor site](docs/public-site.md) shows recorded events and live measurements through a read-only feed. A disconnected publisher is shown as offline. Private imports stay in the private lab.
+## Check the results
 
-## How well does it work?
-
-The default CPU search scored **50/60** on the bundled Tool router test with seed 42. It routed 35 of 40 relevant requests correctly and held 15 of 20 unrelated requests. That leaves **five unrelated messages accepted**. Use a fresh evaluation set before relying on a model. [Reproduce the experiment](docs/training.md).
-
-[Document search](docs/retrieval.md) found an annotated answer from the right paragraph in the first excerpt for **2,482 of 3,454 questions** in nine languages. One of the first four excerpts matched for **2,935**. That measures search alone.
-
-In a [separate document test](docs/document-check.md) across English, Indonesian and Korean, the optional Echo reader returned **33 exact answers with evidence out of 72**. With the evidence removed it still answered **4 of 72**. The previous Qwen path scored 31 and answered 29 controls. The new Qwen path scored 32 and answered 33 controls. Check source material before relying on any model. The [older browser study](docs/reader-lesson.md) uses a different sample.
-
-### Short answers on CPU
-
-Both engines started from the same SmolLM2-135M-Instruct weights. Each task has 24 English test prompts run with three training seeds. Scores count exact matches.
+On one Mac, both engines trained the same SmolLM2-135M-Instruct base on three short English tasks. Each task used 24 held-out prompts and three seeds. The counts below are exact matches across attempts.
 
 | Task | Spyrm 0.28.0 | Pythia 1.9.0 |
 | --- | ---: | ---: |
 | Ticket desk and name | 53/72 | 32/72 |
 | Travel intent | 54/72 | 45/72 |
 | Departure notice | 72/72 | 72/72 |
+| **Total** | **179/216** | **149/216** |
 
-[Inspect the method and mistakes](docs/short-answers.md) · [All 432 predictions](public/cpu-check.json) · Rescore with `python3 -B scripts/cpu_check.py`.
+These are 72 unique prompts. Travel results are uncertain on this sample. The comparison covers short answers only. [Read the method and errors](docs/short-answers.md) or rescore [all 432 predictions](public/cpu-check.json) with `python3 -B scripts/cpu_check.py`.
 
-[MLX training time](docs/training-speed.md) fell by 27–42% on CPU and 56–70% on Metal across these tasks compared with 0.27.0. We ran both releases on the same Mac. A separate Pythia Metal run stopped before its first update. See the [hardware limits](docs/accelerators.md#measured-metal-results).
-
-These short tasks cannot measure general reasoning or long-form quality. The [eight Qwen studies](docs/results.md) use Pythia 1.3.1, with [separate 1.5.0 checks](docs/retest.md). The winner varies by task. Run `npm run --silent results` to rebuild the original tables offline or [judge the writing blind](docs/reading-room.md).
-
-## Guides
-
-| Workflow | References |
+| Separate evaluations | Result |
 | --- | --- |
-| Train and export | [File formats](docs/training.md) · [Corrections and runs](docs/tour.md) · [Local API](docs/api.md) · [Backups](docs/operations.md#back-up-and-restore-a-stopped-workspace) |
-| Work with language models | [MLX and Qwen](docs/mlx.md) · [Adapters](docs/generative.md) · [Checkpoint pairs](docs/pairs.md) · [Nine languages](docs/writing-course.md) |
-| Inspect the evidence | [Method](docs/field-benchmark.md) · [Field tests](docs/field-tests.md) · [Dataset discovery](docs/discovery.md) · [Lab Pass trial](docs/lab-pass.md) |
-| Run a visitor site | [Hosting and isolation](docs/public-site.md) · [Downloads and verification](docs/releases.md) · [3D controls and reduced motion](docs/observatory.md) |
-| Help improve the lab | [Support](SUPPORT.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
+| [Search across nine languages](docs/retrieval.md) | The first four excerpts contained the annotated answer from the right paragraph for 2,935 of 3,454 questions. |
+| [Document answers](docs/document-check.md) | The optional reader returned 33 exact answers with evidence out of 72. After removing the evidence, it still answered four times. |
+| [Adapter training time](docs/training-speed.md) | Compared with 0.27.0 on the same Mac, elapsed time fell 27–42% on CPU and 56–70% on Metal across three tasks. |
 
-## License
+[Earlier Qwen experiments](docs/results.md) · [Retests](docs/retest.md) · [Six browser models](docs/reader-lesson.md#six-browser-models)
 
-Spyrm's original code, project art and original example sets use the [MIT License](LICENSE). The [credits and distribution notes](THIRD_PARTY.md) cover the CPU engine, Three.js, fonts, datasets and desktop runtime. Model weights and larger training corpora are separate downloads. Keep exports private when they contain training vocabulary or example text.
+## Contribute
+
+[Run the checks](CONTRIBUTING.md) · [Report a bug](https://github.com/SpyrmLab/spyrm/issues/new/choose) · [Get help](SUPPORT.md) · [Report a vulnerability privately](SECURITY.md#reporting) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+## License and credits
+
+| What you use | What to keep |
+| --- | --- |
+| Spyrm code, docs, original artwork and examples | Include the [MIT license and both copyright lines](LICENSE). |
+| Travel desk data | Credit Larson et al. (2019), link to [CLINC150](https://github.com/clinc/oos-eval) and [CC BY 3.0](datasets/CLINC-LICENSE.txt), and describe changes. |
+| Fonts, the Aya language profile and browser libraries | Keep the [component notices](THIRD_PARTY.md#what-travels-with-the-source) with your copy. |
+| External datasets, models and adapters | Check the [terms for the specific sources](THIRD_PARTY.md#optional-components) before sharing. |
+
+[Export the notices](THIRD_PARTY.md#export-the-notices) · [Cite Spyrm](CITATION.cff) · [Check a release](docs/releases.md)
+
+<p align="center"><a href="docs/README.md">All guides</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/SpyrmLab/spyrm/releases">Releases</a> · <a href="#run-the-six-agent-demo">Back to the demo ↑</a></p>

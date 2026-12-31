@@ -13,7 +13,7 @@ const root=realpathSync(resolve(import.meta.dirname,'..'))
 const included=new Set(manifest)
 const read=path=>readFileSync(join(root,path),'utf8')
 const requireCheck=(valid,message)=>{if(!valid)throw Error(message)}
-const required=['LICENSE','engine/LICENSE','THIRD_PARTY.md','SECURITY.md','CODE_OF_CONDUCT.md',
+const required=['CITATION.cff','LICENSE','engine/LICENSE','THIRD_PARTY.md','SECURITY.md','CODE_OF_CONDUCT.md',
  'SUPPORT.md','README.md','CONTRIBUTING.md','CHANGELOG.md','datasets/CLINC-LICENSE.txt',
  'datasets/AYA-LICENSE.txt','public/vendor/THREE-LICENSE.txt',
  ...['WLLAMA','LLAMA','NOBLE','SAXES','XMLCHARS','PDFJS'].map(name=>'public/vendor/'+name+'-LICENSE.txt'),

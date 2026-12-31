@@ -29,7 +29,7 @@ function bundled(source,name){
     let file=text(path)
     if(path==='engine/portable.mjs'){
       file=replace(file,"import { readFileSync } from 'node:fs'",'')
-      file=replace(file,"readFileSync(new URL('./LICENSE', import.meta.url), 'utf8')",JSON.stringify(text('engine/LICENSE')))
+      file=replace(file,"readFileSync(new URL('../LICENSE', import.meta.url), 'utf8')",JSON.stringify(text('LICENSE')))
     }
     return prefix+"'"+uri('text/javascript',bundled(file,path))+"'"
   })

@@ -11,6 +11,8 @@
     "preview": "node scripts/preview.mjs",
     "test": "node --test tests/*.test.mjs",
     "lab": "node cli.mjs",
+    "demo": "node examples/decision.mjs",
+    "notices": "node scripts/notices.mjs",
     "compare": "node scripts/compare.mjs",
     "results": "node scripts/results.mjs",
     "doctor": "node scripts/doctor.mjs",

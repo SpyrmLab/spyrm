@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+message: "When reporting a Spyrm experiment, cite this software and record the exact tag or commit, dataset, split and seed."
+title: "Spyrm"
+authors:
+  - name: "Spyrm"
+repository-code: "https://github.com/SpyrmLab/spyrm"
+url: "https://spyrmlab.github.io/spyrm/"
+license: MIT
+abstract: >-
+  A local lab for training small text classifiers, testing decisions against
+  a reference model and exporting standalone tools. The MIT license covers
+  original project work. Bundled components and data have separate notices
+  in THIRD_PARTY.md.
+keywords:
+  - text classification
+  - model evaluation
+  - local inference
+  - machine learning
