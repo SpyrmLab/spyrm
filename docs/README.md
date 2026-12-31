@@ -36,6 +36,7 @@ The CPU trial runs once. The two automatic schedules need a local instructor. Th
 
 | Question | Evidence |
 | --- | --- |
+| Which recipe handled unfamiliar prompts? | [Compare all replies](https://spyrmlab.github.io/spyrm/results.html) · [Repeat the training study](transfer-results.md) |
 | Did training help? | [Short-answer scores](short-answers.md) · [Training time](training-speed.md) · [Older CPU runs](benchmark.md) |
 | Did the reader find the answer? | [Retrieval](retrieval.md) · [Evidence removal](document-check.md) · [Browser models](reader-lesson.md#six-browser-models) |
 | Does fluency hold across languages? | [Writing study](language-study.md) · [Blind review](reading-room.md) |

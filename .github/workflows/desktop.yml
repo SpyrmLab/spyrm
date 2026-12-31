@@ -8,15 +8,34 @@ on:
         default: macos-15-intel
         options:
           - macos-15-intel
+          - macos-26-intel
+          - macos-15
           - macos-26
+      apple_silicon:
+        description: Standard Apple silicon host for the native arm64 check
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-26
+      intel:
+        description: Standard Intel host for the native x64 check
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-26-intel
 
 permissions:
   contents: read
 
 jobs:
   preview:
-    # Either standard Mac host can cross-build both architectures.
-    runs-on: ${{ inputs.builder == 'macos-26' && 'macos-26' || 'macos-15-intel' }}
+    # Map only to fixed standard runner labels, including for API dispatches.
+    runs-on: >-
+      ${{ inputs.builder == 'macos-26-intel' && 'macos-26-intel' ||
+          inputs.builder == 'macos-15' && 'macos-15' ||
+          inputs.builder == 'macos-26' && 'macos-26' || 'macos-15-intel' }}
     timeout-minutes: 30
     outputs:
       index_sha256: ${{ steps.index.outputs.sha256 }}
@@ -61,11 +80,16 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 2
+      # Keep a slot for Windows and Linux if both Mac hosts queue.
+      max-parallel: 3
       matrix:
         include:
-          - { host: macos-26, arch: arm64, target: mac-arm64 }
-          - { host: macos-15-intel, arch: x64, target: mac-x64 }
+          - host: ${{ inputs.apple_silicon == 'macos-26' && 'macos-26' || 'macos-15' }}
+            arch: arm64
+            target: mac-arm64
+          - host: ${{ inputs.intel == 'macos-26-intel' && 'macos-26-intel' || 'macos-15-intel' }}
+            arch: x64
+            target: mac-x64
           - { host: ubuntu-24.04, arch: x64, target: linux-x64 }
           - { host: ubuntu-24.04-arm, arch: arm64, target: linux-arm64 }
           - { host: windows-2025, arch: x64, target: win-x64 }

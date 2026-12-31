@@ -1,7 +1,10 @@
 # Changes
 
-## Unreleased · Spyrm Studio 0.30.0
+## 0.30.0 · Spyrm Studio
 
+- [Structured training](docs/generative.md#structured-answers) adds local SmolLM2 and Qwen presets, a balanced example order and optional label constraints.
+- [Training results](docs/transfer-results.md) compare individual replies on the original prompts and 72 new ones. The viewer supports English and Indonesian.
+- [Desktop checks](docs/releases.md#check-the-host-matrix) can use alternate standard macOS runners without dropping a host check.
 - [Places](docs/places-model.md) adds Indonesian, English, Spanish and French routing. The earlier checkpoints and missed decisions remain available.
 - [Guided writing and arithmetic](docs/guided.md) add paragraph and expression checks in the local lab.
 - [Studio tools](docs/tools.md) add a platform picker, local archive verification, media readers, JavaScript proposals and an MCP server.

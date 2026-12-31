@@ -1,0 +1,296 @@
+{
+  "tickets": [
+    {
+      "prompt": "Name: Alice\nTicket: Can my package arrive before Friday\nDesk | Name:",
+      "completion": " delivery | Alice"
+    },
+    {
+      "prompt": "Name: Tom\nTicket: You took the same payment twice\nDesk | Name:",
+      "completion": " billing | Tom"
+    },
+    {
+      "prompt": "Name: David\nTicket: Can you replace a cracked screen protector\nDesk | Name:",
+      "completion": " returns | David"
+    },
+    {
+      "prompt": "Name: Tom\nTicket: My new password is not working\nDesk | Name:",
+      "completion": " access | Tom"
+    },
+    {
+      "prompt": "Name: David\nTicket: Is the discount missing from my bill\nDesk | Name:",
+      "completion": " billing | David"
+    },
+    {
+      "prompt": "Name: David\nTicket: How do I get back into my profile\nDesk | Name:",
+      "completion": " access | David"
+    },
+    {
+      "prompt": "Name: Alice\nTicket: The sign in link takes me back to the start\nDesk | Name:",
+      "completion": " access | Alice"
+    },
+    {
+      "prompt": "Name: Mary\nTicket: Please email me an itemized invoice\nDesk | Name:",
+      "completion": " billing | Mary"
+    },
+    {
+      "prompt": "Name: Alice\nTicket: Does this price include sales tax\nDesk | Name:",
+      "completion": " billing | Alice"
+    },
+    {
+      "prompt": "Name: Linda\nTicket: Can I get proof that I paid\nDesk | Name:",
+      "completion": " billing | Linda"
+    },
+    {
+      "prompt": "Name: Linda\nTicket: I got locked out after three attempts\nDesk | Name:",
+      "completion": " access | Linda"
+    },
+    {
+      "prompt": "Name: Mary\nTicket: I can't remember which email I use to log in\nDesk | Name:",
+      "completion": " access | Mary"
+    },
+    {
+      "prompt": "Name: Mary\nTicket: The tracking page says delivered but nothing is here\nDesk | Name:",
+      "completion": " delivery | Mary"
+    },
+    {
+      "prompt": "Name: Linda\nTicket: I sent it back but my refund is missing\nDesk | Name:",
+      "completion": " returns | Linda"
+    },
+    {
+      "prompt": "Name: Alice\nTicket: Do I need the receipt to return a gift\nDesk | Name:",
+      "completion": " returns | Alice"
+    },
+    {
+      "prompt": "Name: Linda\nTicket: Has the courier picked up the parcel\nDesk | Name:",
+      "completion": " delivery | Linda"
+    },
+    {
+      "prompt": "Name: Nick\nTicket: The jeans are too short can I swap them\nDesk | Name:",
+      "completion": " returns | Nick"
+    },
+    {
+      "prompt": "Name: Tom\nTicket: Can I exchange an online order in store\nDesk | Name:",
+      "completion": " returns | Tom"
+    },
+    {
+      "prompt": "Name: Tom\nTicket: Could the driver leave it with a neighbor\nDesk | Name:",
+      "completion": " delivery | Tom"
+    },
+    {
+      "prompt": "Name: David\nTicket: Only one of my two boxes came\nDesk | Name:",
+      "completion": " delivery | David"
+    },
+    {
+      "prompt": "Name: Nick\nTicket: Why is there a fee on my statement\nDesk | Name:",
+      "completion": " billing | Nick"
+    },
+    {
+      "prompt": "Name: Nick\nTicket: My old phone still gets the login codes\nDesk | Name:",
+      "completion": " access | Nick"
+    },
+    {
+      "prompt": "Name: Mary\nTicket: How many days do I have to send this back\nDesk | Name:",
+      "completion": " returns | Mary"
+    },
+    {
+      "prompt": "Name: Nick\nTicket: I put the wrong address on my order\nDesk | Name:",
+      "completion": " delivery | Nick"
+    }
+  ],
+  "travel": [
+    {
+      "prompt": "Request: what is the phone number of the car rental place\nIntent:",
+      "completion": " car_rental"
+    },
+    {
+      "prompt": "Request: i need to book a flight on jet blue to boston from new york\nIntent:",
+      "completion": " book_flight"
+    },
+    {
+      "prompt": "Request: i think my luggage is lost\nIntent:",
+      "completion": " lost_luggage"
+    },
+    {
+      "prompt": "Request: where is the closest pharmacy\nIntent:",
+      "completion": " directions"
+    },
+    {
+      "prompt": "Request: can you book me a flight to memphis from st louis on delta airlines\nIntent:",
+      "completion": " book_flight"
+    },
+    {
+      "prompt": "Request: how long does it take to get to el paso on a bus\nIntent:",
+      "completion": " distance"
+    },
+    {
+      "prompt": "Request: where is the nearest arco gas station to macdonalds\nIntent:",
+      "completion": " directions"
+    },
+    {
+      "prompt": "Request: book a delta flight to arizona from pittsburgh\nIntent:",
+      "completion": " book_flight"
+    },
+    {
+      "prompt": "Request: find for me a hotel with great reviews in ho chi minh\nIntent:",
+      "completion": " book_hotel"
+    },
+    {
+      "prompt": "Request: i need a hotel in phoenix near chase field from january 4th to the 8th\nIntent:",
+      "completion": " book_hotel"
+    },
+    {
+      "prompt": "Request: how far am i from orlando\nIntent:",
+      "completion": " distance"
+    },
+    {
+      "prompt": "Request: so, does it take long to get to dodger stadium in anaheim\nIntent:",
+      "completion": " distance"
+    },
+    {
+      "prompt": "Request: how many places in dallas can i rent a car\nIntent:",
+      "completion": " car_rental"
+    },
+    {
+      "prompt": "Request: give me the status on my united airlines flight\nIntent:",
+      "completion": " flight_status"
+    },
+    {
+      "prompt": "Request: when is my flight scheduled to board\nIntent:",
+      "completion": " flight_status"
+    },
+    {
+      "prompt": "Request: how many bags can i carry-on\nIntent:",
+      "completion": " carry_on"
+    },
+    {
+      "prompt": "Request: how far out is flight dl123\nIntent:",
+      "completion": " flight_status"
+    },
+    {
+      "prompt": "Request: my luggage has disappeared\nIntent:",
+      "completion": " lost_luggage"
+    },
+    {
+      "prompt": "Request: i need to rent a car for may 3rd to may 5th in indianapolis and i'd like a mercedes\nIntent:",
+      "completion": " car_rental"
+    },
+    {
+      "prompt": "Request: i need to know the the carry-on restrictions for american airlines\nIntent:",
+      "completion": " carry_on"
+    },
+    {
+      "prompt": "Request: find me a place to stay in jacksonville near the stadium from january 1st through 3rd\nIntent:",
+      "completion": " book_hotel"
+    },
+    {
+      "prompt": "Request: how do i get downtown by foot\nIntent:",
+      "completion": " directions"
+    },
+    {
+      "prompt": "Request: is my luggage lost\nIntent:",
+      "completion": " lost_luggage"
+    },
+    {
+      "prompt": "Request: what is the carry-on policy for flights on southwest\nIntent:",
+      "completion": " carry_on"
+    }
+  ],
+  "notice": [
+    {
+      "prompt": "Departure: eight pm\nCity: Toronto\nAnnouncement:",
+      "completion": " The train to Toronto leaves at eight pm."
+    },
+    {
+      "prompt": "Departure: ten pm\nCity: Madrid\nAnnouncement:",
+      "completion": " The train to Madrid leaves at ten pm."
+    },
+    {
+      "prompt": "Departure: three pm\nCity: Seoul\nAnnouncement:",
+      "completion": " The train to Seoul leaves at three pm."
+    },
+    {
+      "prompt": "Departure: one pm\nCity: Dallas\nAnnouncement:",
+      "completion": " The train to Dallas leaves at one pm."
+    },
+    {
+      "prompt": "Departure: eight pm\nCity: Paris\nAnnouncement:",
+      "completion": " The train to Paris leaves at eight pm."
+    },
+    {
+      "prompt": "Departure: five pm\nCity: Sydney\nAnnouncement:",
+      "completion": " The train to Sydney leaves at five pm."
+    },
+    {
+      "prompt": "Departure: two pm\nCity: Seattle\nAnnouncement:",
+      "completion": " The train to Seattle leaves at two pm."
+    },
+    {
+      "prompt": "Departure: nine pm\nCity: London\nAnnouncement:",
+      "completion": " The train to London leaves at nine pm."
+    },
+    {
+      "prompt": "Departure: eleven pm\nCity: Rome\nAnnouncement:",
+      "completion": " The train to Rome leaves at eleven pm."
+    },
+    {
+      "prompt": "Departure: nine pm\nCity: Boston\nAnnouncement:",
+      "completion": " The train to Boston leaves at nine pm."
+    },
+    {
+      "prompt": "Departure: four pm\nCity: Austin\nAnnouncement:",
+      "completion": " The train to Austin leaves at four pm."
+    },
+    {
+      "prompt": "Departure: six pm\nCity: Dublin\nAnnouncement:",
+      "completion": " The train to Dublin leaves at six pm."
+    },
+    {
+      "prompt": "Departure: ten pm\nCity: Denver\nAnnouncement:",
+      "completion": " The train to Denver leaves at ten pm."
+    },
+    {
+      "prompt": "Departure: two pm\nCity: Athens\nAnnouncement:",
+      "completion": " The train to Athens leaves at two pm."
+    },
+    {
+      "prompt": "Departure: seven pm\nCity: Milan\nAnnouncement:",
+      "completion": " The train to Milan leaves at seven pm."
+    },
+    {
+      "prompt": "Departure: ten pm\nCity: Miami\nAnnouncement:",
+      "completion": " The train to Miami leaves at ten pm."
+    },
+    {
+      "prompt": "Departure: one pm\nCity: Vienna\nAnnouncement:",
+      "completion": " The train to Vienna leaves at one pm."
+    },
+    {
+      "prompt": "Departure: five pm\nCity: Dubai\nAnnouncement:",
+      "completion": " The train to Dubai leaves at five pm."
+    },
+    {
+      "prompt": "Departure: eleven pm\nCity: Tokyo\nAnnouncement:",
+      "completion": " The train to Tokyo leaves at eleven pm."
+    },
+    {
+      "prompt": "Departure: eleven pm\nCity: Cairo\nAnnouncement:",
+      "completion": " The train to Cairo leaves at eleven pm."
+    },
+    {
+      "prompt": "Departure: eight pm\nCity: Berlin\nAnnouncement:",
+      "completion": " The train to Berlin leaves at eight pm."
+    },
+    {
+      "prompt": "Departure: three pm\nCity: Chicago\nAnnouncement:",
+      "completion": " The train to Chicago leaves at three pm."
+    },
+    {
+      "prompt": "Departure: four pm\nCity: Beijing\nAnnouncement:",
+      "completion": " The train to Beijing leaves at four pm."
+    },
+    {
+      "prompt": "Departure: nine pm\nCity: Lisbon\nAnnouncement:",
+      "completion": " The train to Lisbon leaves at nine pm."
+    }
+  ]
+}

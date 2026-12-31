@@ -57,7 +57,11 @@ The check compares the archive against the allowlist and current file contents, 
 
 ## Check the host matrix
 
-The manual **Desktop rehearsal** workflow builds and checks all six archives on macOS. Select the standard Intel or Apple silicon builder when starting it. This choice affects only the build job. The six host checks stay the same. The other jobs use the same short-lived Actions artifact on [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) for both architectures of each OS. Each host tests the packaged runtime, including startup and a CPU training cycle. If a runner cannot acquire a machine, the job has no test result. Record any independent native rerun with its exact build digest. The workflow cannot create a public release.
+The manual **Desktop rehearsal** workflow builds and verifies all six archives on one Mac. Each native job checks the same short-lived Actions artifact, starts the packaged runtime and completes a CPU training cycle. The workflow cannot create a public release.
+
+The default builder is `macos-15-intel`. The `apple_silicon` and `intel` inputs independently select the two native Mac checks. They default to macOS 15. All three choices use [standard GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). Every run still requires both architectures on macOS, Linux and Windows.
+
+If GitHub cannot allocate a machine, that job has no test result. Start a new run on the same revision and select an alternate image for the affected job, such as `macos-26` for Apple silicon or `macos-26-intel` for Intel. Record the actual OS and build digest for each result. A pass on macOS 15 leaves macOS 26 untested. Keep any independent native rerun separate and record its exact build digest.
 
 The source lab and standalone browser trainer can ship independently. Desktop packages keep their preview label until the [desktop milestones](roadmap.md#desktop-preview-milestones) are met, including manual GUI, browser handoff and platform protection checks. Keep distinct results for each host.
 

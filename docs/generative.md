@@ -6,7 +6,7 @@ Train SmolLM2-135M-Instruct to write completions from your examples. The model l
 
 The source lab supports [PyTorch and MLX](accelerators.md) for manual text adapter training. Use the device picker to select an installed backend. Select SmolLM2 135M for raw continuations or Qwen2.5 0.5B for instruction pairs. The latter can train on your own examples without setting up the separate language curriculum. Keep an untouched evaluation set. The selected model, backend and checkpoint guide later prediction and export.
 
-To try an adapter in a browser, export the ZIP, open the matching GGUF from [Echo Library](library.md) and attach the ZIP. Quantization can change the result. Keep the original before comparing the two outputs. The automatic curriculum below still depends on the configured MLX lab.
+To try an attention adapter in a browser, export the ZIP, open the matching GGUF from [Echo Library](library.md) and attach the ZIP. Quantization can change the result. Keep the original before comparing the two outputs. The automatic curriculum below still depends on the configured MLX lab.
 
 ## In the private lab
 
@@ -17,6 +17,22 @@ Try a fresh prompt. Under **Base vs. adapter**, click **Compare answers** to run
 For your own task, replace both editor tabs and the test cases in JSONL format. Use 8–128 training pairs, 2–32 validation pairs and 1–24 test pairs. Include a leading space where needed. The server checks for repeated normalized prompts across splits. It stores local prompt fingerprints to repeat that check after a restart. Only the prompts go to inference. The browser keeps the comparison in memory. Keep a separate private copy of your examples. The lab removes its temporary input files when the job ends. Restarting the browser resets the editors to the boat example.
 
 A single prediction can request up to 1,024 new tokens. Evaluation divides a 3,072-token budget among the cases. A long answer can stop at the budget. The lab never silently truncates a training example. The trainer limits each microbatch to 1,024 padded input tokens. It combines gradients in proportion to supervised token counts and clips once per optimizer update. It recomputes activations for longer sequences to conserve memory.
+
+## Structured answers
+
+To train on short labels, name-and-desk pairs or fixed-format text, select MLX, choose the plain prompt format and try **Structured** with four epochs. Choose SmolLM2 135M for a smaller model or Qwen 0.5B when the Qwen files are installed. Each preset trains seven projections per layer. This uses more memory than the standard attention preset. The lab keeps these adapters in the private MLX workspace for local generation and comparison. Use the standard preset for Library and ZIP export. Existing runs and the automatic curriculum keep their own recipes.
+
+The new order spreads examples across each epoch according to the first token where the expected answers vary. Each example still appears exactly once. This can help a rare pattern appear throughout training, but it can also reduce the score. Check the [recorded results on both prompt sets](transfer-results.md) before choosing a recipe. The preset selects the checkpoint with the lowest validation loss. That loss measures how well it predicted each next token on the validation rows. Measure whole-answer accuracy on fresh prompts.
+
+The MLX CLI equivalent for SmolLM2 adds `--targets all --order balanced --layers 30 --rank 8 --scale 2 --epochs 4 --batch 4 --lr 0.0006 --warmup 4 --schedule cosine --select best`. For Qwen use its own base directory, 24 layers and 0.0002. Both use raw prompts. Resume with the same order. An older checkpoint uses `--order shuffle`.
+
+### Restrict answers to a known list
+
+Use this option only when each input is known to belong to exactly one class. The model **must pick a label even for an irrelevant message**. Leave it off for open-ended questions. Use a separate review step for unclear cases and inspect a sample of results before routing real requests.
+
+The UI offers the option for a Structured run with 2–32 distinct short training answers, each appearing at least twice. It defaults off. Labels come only from the training examples. The server keeps eligible labels in memory until it restarts and writes a temporary local list during a restricted request. Predictions and both sides of the comparison use the same list. No label list travels with an adapter. Free generation remains available after restart.
+
+With the MLX CLI, add `--labels labels.json` to a non-streaming greedy prediction. A file could contain `[" access"," billing"," delivery"," returns"]`. Match the spaces in your training data and allow enough tokens for the longest choice. Labels must be distinct plain text, up to 80 characters each. At each step the decoder considers only tokens that continue one of the possible answers. It can stop at a complete answer even if it also begins a longer one. The [separate label test](transfer-results.md#restricting-labels) measures invalid labels, wrong decisions and forced choices on unrelated messages.
 
 ## Automatic training
 

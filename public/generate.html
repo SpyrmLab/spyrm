@@ -97,7 +97,7 @@
     </div>
    </div>
    <label class="select" id="personal-row" hidden>
-    <span data-text="backbone"></span>
+    <span id="personal-title" data-text="backbone"></span>
     <strong id="personal-label">SmolLM2 · 135M</strong><i data-ic="down"></i>
     <select id="personal-model"></select>
    </label>
@@ -105,6 +105,12 @@
     <i data-ic="cpu"></i><strong id="device-name"></strong><i data-ic="down"></i>
     <select id="train-device" aria-label="CPU / GPU"></select>
    </label>
+   <label class="select" id="preset-row" hidden>
+    <span id="preset-title" data-text="preset"></span>
+    <strong id="preset-label"></strong><i data-ic="down"></i>
+    <select id="preset" aria-labelledby="preset-title" aria-describedby="preset-note" disabled></select>
+   </label>
+   <p class="note" id="preset-note" hidden></p>
    <p class="note"><span id="personal-name">SmolLM2-135M-Instruct</span> · <span data-text="privacy"></span></p>
    <p id="issue" role="alert" hidden></p>
    <div class="actions">
@@ -137,6 +143,7 @@
       <div id="curve-values" class="note"></div>
      </div>
      <p class="note" id="split"></p>
+     <p class="note" id="run-preset" hidden></p>
      <p class="note" data-text="hintLoss"></p>
      <p id="fault" role="alert" hidden></p>
      <button id="stop" hidden><i data-ic="stop"></i><span data-text="stop"></span></button>
@@ -147,6 +154,10 @@
     <div class="test-head">
      <h2 class="task" id="try-heading"><span>03</span><label for="prompt" data-text="try"></label></h2>
      <button id="auto-sample" hidden><i data-ic="wave"></i><span data-text="sample"></span></button>
+    </div>
+    <div id="labels-panel" hidden>
+     <label><input type="checkbox" id="closed-labels" autocomplete="off" aria-describedby="labels-hint"><span data-text="labelMode"></span></label>
+     <p class="note" id="labels-hint"></p>
     </div>
     <div class="input">
      <textarea id="prompt" maxlength="4096" rows="2" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
@@ -167,6 +178,7 @@
     </div>
    </div>
    <p class="note" data-text="compareHint"></p>
+   <p class="note" id="compare-labels" hidden></p>
    <p id="test-budget" class="note"></p>
    <details><summary><span data-text="cases"></span> · JSONL</summary>
     <textarea id="cases" dir="auto" autocomplete="off" spellcheck="false" rows="5"></textarea>

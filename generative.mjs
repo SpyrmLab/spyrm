@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Local workspace only. Neither inference nor training accepts a path or a command.
-import {defaultDevice,torchPython,torchScript,requireDevice} from './accelerators.mjs'
+import {defaultDevice,engineKeys,torchPython,torchScript,requireDevice} from './accelerators.mjs'
 import {spawn} from 'node:child_process'
 import {ChatWorker} from './chat-worker.mjs'
 import {adapterZip,members as fields} from './adapter-zip.mjs'
@@ -18,8 +18,26 @@ const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max
 const qwenTask=r=>r?.personalTask||(r?.auto?.track==='member'?r.auto.focus:r?.auto?.track==='field'?r.auto.task:null)
 const script=join(import.meta.dirname,'scripts/generate.py')
 const jsonl=rows=>rows.map(row=>JSON.stringify(row)).join('\n')+'\n'
+const mlxDevices=Object.freeze(engineKeys.filter(key=>key.startsWith('mlx-')))
+const structured=Object.freeze({targets:'all',layers:30,rank:8,batch:4,lr:.0006,seed:42,
+  warmup:4,schedule:'cosine',order:'balanced',select:'best'})
+const presets=Object.freeze({structured,'structured-qwen':Object.freeze({...structured,layers:24,lr:.0002})})
+export const mlxOnly=r=>Object.hasOwn(presets,r?.preset)||r?.recipe?.targets==='all'
 
 const fingerprint=(id,text)=>createHash('sha256').update(id+' '+text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim()).digest('hex')
+// Only repeated, distinct class names from the training split qualify.
+// Retain the original spelling and whitespace for the model's tokenizer.
+function trainingLabels(train){
+  const counts=new Map()
+  for(const {completion:text} of train){
+    if([...text].length>80||/[\p{C}\p{Zl}\p{Zp}]|<\||\|>|<\/?s>/iu.test(text))return
+    counts.set(text,(counts.get(text)||0)+1)
+  }
+  if(!integer(counts.size,2,32)||[...counts.values()].some(n=>n<2))return
+  const labels=[...counts.keys()]
+  const keys=labels.map(text=>text.normalize('NFKC').trim().toUpperCase().toLowerCase())
+  if(new Set(keys).size===labels.length)return labels
+}
 export function checkExamples({train,validation,epochs}){
   ensure(integer(epochs,1,8),'Choose 1–8 epochs.')
   const seen=new Set()
@@ -73,8 +91,10 @@ function modelJob(args,ctrl,report,model=base,device=defaultDevice){
   })
 }
 export class Generation{
-  constructor(lab,{run=modelJob,available=hasBase,field=null}={}){
+  #labels=new Map()
+  constructor(lab,{run=modelJob,available=hasBase,field=null,structuredQwen=hasQwen?qwen:null}={}){
     this.field=field
+    this.structuredQwen=structuredQwen
     this.lab=lab
     this.chat=new ChatWorker()
     this.lab.releaseChat=()=>this.chat.stop()
@@ -113,7 +133,7 @@ export class Generation{
     this.runs.sort((a,b)=>b.created-a.created)
   }
   clean(id){
-    for(const name of ['train.jsonl','validation.jsonl','prompts.jsonl','review.jsonl'])rmSync(join(this.root,id,name),{force:true})
+    for(const name of ['train.jsonl','validation.jsonl','prompts.jsonl','review.jsonl','labels.json'])rmSync(join(this.root,id,name),{force:true})
   }
   save(r){
     const path=join(this.root,r.id,'status.json')
@@ -121,7 +141,13 @@ export class Generation{
     renameSync(path+'.tmp',path)
   }
   get busy(){return !!(this.active||this.lab.busy||this.lab.talking||this.lab.verifying)}
-  status(){return {available:this.available,busy:this.busy,personalTasks:[...(hasQwen?['instruct']:[]),...fieldTasks.filter(t=>this.field?.pack.lessons?.[t])],runs:this.runs.map(({seen,seenKey,...run})=>run)}}
+  status(){return {available:this.available,busy:this.busy,structuredDevices:this.available?mlxDevices:[],
+    structuredQwen:!!(this.available&&mlxDevices.length&&this.structuredQwen),
+    personalTasks:[...(hasQwen?['instruct']:[]),...fieldTasks.filter(t=>this.field?.pack.lessons?.[t])],
+    runs:this.runs.map(({seen,seenKey,...run})=>{
+      const labels=this.#labels.get(run.id)
+      return labels?{...run,labelCount:labels.length}:run
+    })}}
   acquire(id,teacherOnly=false,library=false){
     ensure(this.available||teacherOnly,'Set up the local MLX or PyTorch model first.')
     ensure(!this.busy,'The local worker is busy.')
@@ -136,6 +162,11 @@ export class Generation{
     this.clean(id)
   }
   model(r){
+    // The structured Qwen task uses raw prompts, without the chat template.
+    if(r.preset==='structured-qwen'){
+      ensure(this.structuredQwen,'Install the original Qwen2.5 model to use this adapter.')
+      return this.structuredQwen
+    }
     if(!qwenTask(r))return base
     if(r.personalTask==='instruct'&&hasQwen)return qwen
     ensure(this.field,'Install the Qwen2.5 model and field lessons first.')
@@ -151,8 +182,15 @@ export class Generation{
   // Options are supplied only by the local scheduler, never the HTTP body.
   start(data,auto=null){
     checkExamples(data)
-    const {epochs,personalTask}=data,id=randomUUID(),folder=join(this.root,id)
+    const {epochs,personalTask,preset}=data,id=randomUUID(),folder=join(this.root,id)
     const device=requireDevice(auto?defaultDevice:data.device??defaultDevice)
+    if(preset!==undefined){
+      ensure(typeof preset==='string'&&Object.hasOwn(presets,preset)&&!auto&&personalTask===undefined&&mlxDevices.includes(device)&&
+        (preset!=='structured-qwen'||this.structuredQwen)&&
+        (data.device===undefined||data.device===device)&&
+        Object.keys(data).every(key=>['preset','device','epochs','train','validation'].includes(key)),
+        'Structured requires a supported local model, manual MLX training and the built-in settings.')
+    }
     let {train,validation}=data
     if(personalTask!==undefined){
       ensure(!auto&&(personalTask==='instruct'?hasQwen:fieldTasks.includes(personalTask)&&this.field?.pack.lessons?.[personalTask]),
@@ -184,7 +222,8 @@ export class Generation{
     const r={id,status:'training',epoch:0,epochs,loss:null,validationLoss:null,created:Date.now(),
       trainCount:train.length,validationCount:validation.length,seenKey,
       seen:[...new Set([...(initial?.seen||[]),...[...train,...validation].map(p=>fingerprint(seenKey,p.prompt))])]}
-    if(device!=='mlx-default')r.device=device
+    if(device!=='mlx-default'||preset)r.device=device
+    if(preset){r.preset=preset;r.recipe=presets[preset]}
     if(auto)r.auto={...auto}
     if(personalTask){
       r.personalTask=personalTask
@@ -199,7 +238,10 @@ export class Generation{
     }catch(e){this.release(id);throw e}
     // This work continues after the HTTP response. A final disk error must not
     // escape as an unhandled rejection and take the local lab down with it.
-    this.finished=this.train(r,folder,ctrl).catch(()=>{
+    const labels=preset&&trainingLabels(train)
+    this.finished=this.train(r,folder,ctrl).then(()=>{
+      if(labels&&r.status==='ready')this.#labels.set(id,labels)
+    }).catch(()=>{
       r.status='failed'
       r.error='Could not finalize the job. Check disk space and local files.'
     })
@@ -208,11 +250,15 @@ export class Generation{
   async train(r,folder,ctrl){
     try{
       const recipe=r.auto||r.recipe
+      const manual=r.preset?r.recipe:null
       const out=await this.run(['train','--train',join(folder,'train.jsonl'),'--validation',join(folder,'validation.jsonl'),
-        '--out',join(folder,'adapter'),'--epochs',String(r.epochs),'--batch',String(recipe?.batch??4),'--layers',qwenTask(r)?'24':'30','--targets','attn',
+        '--out',join(folder,'adapter'),'--epochs',String(r.epochs),'--batch',String(recipe?.batch??4),
+        '--layers',String(manual?.layers??(qwenTask(r)?24:30)),'--targets',manual?.targets??'attn',
+        ...(manual?['--order',manual.order]:[]),
         ...(r.auto?.initial?['--initial',this.ready(r.auto.initial)]:[]),
         ...(recipe?['--rank',String(recipe.rank),'--lr',String(recipe.lr),'--seed',String(recipe.seed)]:[]),
-        '--schedule','cosine','--warmup',String(r.auto?5:Math.min(4,Math.ceil(r.trainCount/(recipe?.batch??4)))),'--select','best'],ctrl,p=>{
+        '--schedule',manual?.schedule??'cosine','--warmup',String(manual?.warmup??(r.auto?5:Math.min(4,Math.ceil(r.trainCount/(recipe?.batch??4))))),
+        '--select',manual?.select??'best'],ctrl,p=>{
         if(p.kind==='step'){
           r.step=p.step
           r.totalSteps=p.totalSteps
@@ -247,18 +293,37 @@ export class Generation{
     ensure(lstatSync(folder).isDirectory()&&lstatSync(dir).isDirectory()&&fields.every(name=>lstatSync(join(dir,name)).isFile()),'Incomplete adapter.')
     return dir
   }
-  ready(id){
+  ready(id,localPrediction=false){
     const r=this.runs.find(r=>r.id===id&&r.status==='ready')
     ensure(r,'Choose a finished generative model.')
+    // A saved MLX job must stay private even after reopening on a PyTorch host.
+    if(mlxOnly(r))ensure(localPrediction&&mlxDevices.includes(r.device)&&!qwenTask(r)&&!r.auto,
+      'Structured adapters are available only for local MLX predictions and comparisons.')
     return this.files(r)
   }
   fresh(id,prompt){
     const r=this.runs.find(row=>row.id===id)
     return !!r?.seen&&!r.seen.includes(fingerprint(r.seenKey??id,prompt))
   }
-  async evaluate({id,examples,maxTokens=128},reference=null,onProgress,topics=[]){
-    const dir=this.ready(id)
+  #choices(r,closed){
+    const labels=this.#labels.get(r.id)
+    ensure(closed===false||closed===true&&labels&&mlxOnly(r),'Choose a Structured run with repeated training labels in this session.')
+    return closed?labels:null
+  }
+  #labelArgs(id,labels,first=true){
+    if(!labels)return []
+    const file=join(this.root,id,'labels.json'),text=JSON.stringify(labels)
+    try{
+      if(first)writeFileSync(file,text,{flag:'wx',mode:0o600})
+      const info=lstatSync(file)
+      ensure(info.isFile()&&info.size===Buffer.byteLength(text)&&readFileSync(file,'utf8')===text)
+    }catch{throw Error('The temporary training labels are unavailable.')}
+    return ['--labels',file]
+  }
+  async evaluate({id,examples,maxTokens=128,closedLabels=false},reference=null,onProgress,topics=[]){
+    const dir=this.ready(id,true)
     const r=this.runs.find(row=>row.id===id)
+    const labels=this.#choices(r,closedLabels)
     const audit=['field','member'].includes(r.auto?.track)&&typeof onProgress==='function'
     ensure(Array.isArray(r.seen)&&Array.isArray(examples)&&integer(examples.length,1,audit?26:24),'Use 1–24 test cases on a new run.')
     // Only a scheduler-owned review can request the extended budget.
@@ -289,9 +354,11 @@ export class Generation{
     try{
       writes(path,jsonl(examples.map(({prompt})=>({prompt}))))
       const score=async (options,side)=>{
-        const {predictions,tokens}=await this.run(['predict',...sampler,...options,'--prompts',path,'--max-tokens',String(maxTokens)],ctrl,p=>onProgress?.(side,p),model,r.device)
+        const labelArgs=this.#labelArgs(id,labels,side==='before')
+        const {predictions,tokens}=await this.run(['predict',...sampler,...options,...labelArgs,'--prompts',path,'--max-tokens',String(maxTokens)],ctrl,p=>onProgress?.(side,p),model,r.device)
         ctrl.signal.throwIfAborted()
         ensure(Array.isArray(predictions)&&predictions.length===examples.length&&predictions.every(v=>typeof v==='string'),'Incomplete predictions.')
+        if(labels)ensure(predictions.every(text=>labels.includes(text)),'Expected a training label.')
         const exact=predictions.filter((text,i)=>text.trim()===examples[i].completion.trim()).length
         const lengths=Array.isArray(tokens)&&tokens.length===examples.length&&tokens.every(n=>integer(n,0,maxTokens))?tokens:null
         return {exact,predictions,...(audit&&lengths?{lengths}:{})}
@@ -320,18 +387,20 @@ export class Generation{
       return {id,total:examples.length,before,after}
     }finally{this.release(id)}
   }
-  async predict({id,prompt,maxTokens=128}){
-    const dir=this.ready(id)
+  async predict({id,prompt,maxTokens=128,closedLabels=false}){
+    const dir=this.ready(id,true)
     ensure(typeof prompt==='string'&&prompt.trim()&&prompt.length<=4096&&integer(maxTokens,1,1024),'Use a prompt up to 4096 characters and 1–1024 tokens.')
     const r=this.runs.find(row=>row.id===id),model=this.model(r)
+    const labels=this.#choices(r,closedLabels)
     prompt=this.prompt(r,prompt)
     const ctrl=this.acquire(id)
     const file=join(this.root,id,'prompts.jsonl')
     try{
       writes(file,jsonl([{prompt}]))
-      const result=await this.run(['predict',...proseOptions(qwenTask(r)),'--adapter',dir,'--prompts',file,'--max-tokens',String(maxTokens)],ctrl,undefined,model,r.device)
+      const result=await this.run(['predict',...proseOptions(qwenTask(r)),...this.#labelArgs(id,labels),'--adapter',dir,'--prompts',file,'--max-tokens',String(maxTokens)],ctrl,undefined,model,r.device)
       ctrl.signal.throwIfAborted()
       ensure(typeof result?.predictions?.[0]==='string','Invalid prediction result.')
+      if(labels)ensure(labels.includes(result.predictions[0]),'Expected a training label.')
       return {text:result.predictions[0]}
     }finally{this.release(id)}
   }
@@ -340,7 +409,7 @@ export class Generation{
     this.active.ctrl.abort()
     return {ok:true}
   }
-  close(){this.active?.ctrl.abort();this.chat.stop()}
+  close(){this.active?.ctrl.abort();this.#labels.clear();this.chat.stop()}
   async export(id){
     return adapterZip(this.ready(id))
   }

@@ -110,6 +110,34 @@ def batch(rows, *, compact=False):
     return inputs, batch_ids, positions, targets
 
 
+def training_order(rows, seed, order="shuffle"):
+    """Shuffle evenly across the first varying answer token, without replacement."""
+    rng = random.Random(seed)
+    if order == "shuffle":
+        result = rows.copy()
+        rng.shuffle(result)
+        return result
+    if order != "balanced":
+        raise ValueError("Unknown training order.")
+    # Encoded answers include EOS. Identical answers have no branching token.
+    index = next((i for i, col in enumerate(zip(*(a for _, a in rows)))
+                  if len(set(col)) > 1), None)
+    if index is None:
+        return training_order(rows, seed)
+    groups = {}
+    for row in rows:
+        groups.setdefault(row[1][index], []).append(row)
+    # Evenly space each group over the whole epoch. Randomize ties and
+    # within-group order. No duplicate rows, discarded tails or class weights.
+    ranked = []
+    for group in groups.values():
+        rng.shuffle(group)
+        for i, row in enumerate(group):
+            ranked.append(((i + rng.random()) / len(group), row))
+    ranked.sort(key=lambda item: item[0])
+    return [row for _, row in ranked]
+
+
 def rate(peak, step, total, warmup, schedule):
     if step < warmup:
         return peak * (step + 1) / warmup
@@ -225,6 +253,7 @@ def train(a, started):
     elif previous:
         if (previous["bos"] != a.bos or previous["seed"] != a.seed or
                 config != json.loads((a.resume / "adapter_config.json").read_text()) or
+                previous.get("order", "shuffle") != a.order or
                 split != json.loads((a.resume / "state" / "data.json").read_text())):
             raise ValueError("Resume requires the same model options, seed and splits.")
         model.load_weights(str(a.resume / "adapters.safetensors"), strict=False)
@@ -312,8 +341,7 @@ def train(a, started):
     best, selected, step = math.inf, None, 0
     for epoch in range(1, a.epochs + 1):
         model.train()
-        ordered = training.copy()
-        random.Random(a.seed + offset + epoch).shuffle(ordered)
+        ordered = training_order(training, a.seed + offset + epoch, a.order)
         total = 0.
         reported = time.monotonic()
         for rows in batches(ordered):
@@ -331,6 +359,7 @@ def train(a, started):
             mx.save_safetensors(str(a.out / "adapters.safetensors"), dict(tree_flatten(model.trainable_parameters())))
             mx.save_safetensors(str(private / "optimizer.safetensors"), dict(tree_flatten(optimizer.state)))
             write_json(a.out / "generative.json", dict(format=FORMAT, base=base, seed=a.seed, bos=a.bos,
+                       **({"order": a.order} if a.order != "shuffle" else {}),
                        weights=digest(a.out / "adapters.safetensors"), config=digest(a.out / "adapter_config.json"),
                        **({"parent": previous["weights"]} if a.initial else {}), **selected))
         emit("progress", epoch=epoch, total=a.epochs, loss=total/train_tokens, validationLoss=value,
@@ -438,6 +467,58 @@ def prediction_requests(a, answer, source=None):
         del line, data
 
 
+class ClosedLabels:
+    """Prefix tree over a small set of exact tokenized completions."""
+    def __init__(self, path, tokenizer, limit):
+        if not path.is_file() or path.stat().st_size > 32768:
+            raise ValueError("Expected a small JSON array of labels.")
+        labels = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(labels, list) or not 2 <= len(labels) <= 32:
+            raise ValueError("Provide 2 to 32 possible labels.")
+        self.eos = tokenizer.eos_token_id
+        forbidden = set(tokenizer.all_special_ids) | {self.eos}
+        self.branches = {}
+        self.labels = set()
+        seen = set()
+        for label in labels:
+            if (not isinstance(label, str) or len(label) > 80 or not label.strip()
+                    or any(unicodedata.category(c).startswith("C") or c in "\u2028\u2029" for c in label)
+                    or any(marker in label.lower() for marker in ("<|", "|>", "<s>", "</s>"))):
+                raise ValueError("Use short plain-text labels.")
+            key = unicodedata.normalize("NFKC", label).strip().casefold()
+            if key in seen:
+                raise ValueError("Keep labels distinct.")
+            seen.add(key)
+            ids = tuple(tokenizer.encode(label, add_special_tokens=False))
+            if not ids or len(ids) > limit or forbidden.intersection(ids):
+                raise ValueError("Use labels without special tokens that fit the generation limit.")
+            if tokenizer.decode(list(ids), skip_special_tokens=False, clean_up_tokenization_spaces=False) != label:
+                raise ValueError("A label does not round-trip through this tokenizer.")
+            self.labels.add(label)
+            for i, token in enumerate((*ids, self.eos)):
+                self.branches.setdefault(ids[:i], set()).add(token)
+
+    def next_tokens(self, suffix):
+        # mlx-lm may compute one speculative step beyond EOS before yielding it.
+        if suffix and suffix[-1] == self.eos:
+            return [self.eos]
+        if suffix not in self.branches:
+            raise ValueError("Invalid label prefix.")
+        return sorted(self.branches[suffix])
+
+    def processor(self, offset):
+        import mlx.core as mx
+
+        def constrain(tokens, logits):
+            allowed = self.next_tokens(tuple(tokens[offset:].tolist()))
+            indices = mx.array(allowed)
+            masked = mx.full_like(logits, -math.inf)
+            masked[:, indices] = logits[:, indices]
+            return masked
+
+        return constrain
+
+
 def predict(a, started):
     import mlx.core as mx
     from mlx_lm.generate import generate_step
@@ -445,10 +526,13 @@ def predict(a, started):
     if not 1 <= a.max_tokens <= DECODE_TOKENS:
         raise ValueError(f"Use a generation limit of 1–{DECODE_TOKENS} tokens.")
     prose_rows = set(getattr(a, "prose_row", []))
+    if a.labels and (a.prose or prose_rows or a.prefill or a.pipe or a.stream):
+        raise ValueError("Use label constraints with plain, non-streaming greedy prediction.")
     model, tokenizer, _, info = load_base(a)
     if a.adapter:
         load_adapters(model, str(a.adapter))
     model.eval()
+    labels = ClosedLabels(a.labels, tokenizer, a.max_tokens) if a.labels else None
 
     def answer(rows):
         clock = time.monotonic() if a.pipe else started
@@ -482,6 +566,8 @@ def predict(a, started):
             output = []
             prose = a.prose or index in prose_rows
             processors = [prose_processor(prev[-2048:], bool(prev) or a.max_tokens > 192)] if prose else None
+            if labels:
+                processors = [labels.processor(len(ids))]
             sampler = None
             if prose:
                 from mlx_lm.sample_utils import make_sampler
@@ -503,7 +589,10 @@ def predict(a, started):
                     emit("decode", row=index + 1, total=len(rows), tokens=len(output), limit=a.max_tokens)
                     reported = time.monotonic()
             counts.append(len(output))
-            results.append(tokenizer.decode(output, skip_special_tokens=False, clean_up_tokenization_spaces=False))
+            text = tokenizer.decode(output, skip_special_tokens=False, clean_up_tokenization_spaces=False)
+            if labels and text not in labels.labels:
+                raise ValueError("Decoder did not return a complete label.")
+            results.append(text)
         emit("done", predictions=results, tokens=counts, trimmed=trimmed, memory=mx.get_peak_memory(), seconds=time.monotonic()-clock)
 
     prediction_requests(a, answer)
@@ -535,8 +624,13 @@ def parser(*, mlx=True):
     fit.add_argument("--schedule", choices=("cosine", "constant"), default="constant")
     fit.add_argument("--targets", choices=MLX_TARGETS if mlx else TARGETS, default="qv",
                      help="all also trains the MLP in private MLX experiments." if mlx else None)
+    if mlx:
+        fit.add_argument("--order", choices=("shuffle", "balanced"), default="shuffle",
+                         help="Spread different answer prefixes across each epoch without resampling.")
     fit.add_argument("--select", choices=("best", "last"), default="best")
     infer.add_argument("--adapter", type=Path)
+    if mlx:
+        infer.add_argument("--labels", type=Path, help="Force one of 2–32 exact JSON string choices. Omit for open-ended input.")
     infer.add_argument("--stream", action="store_true")
     infer.add_argument("--prefill", type=Path, help="Append generated assistant text to a single prompt.")
     infer.add_argument("--prose-row", type=int, action="append", default=[],

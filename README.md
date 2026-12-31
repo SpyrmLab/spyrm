@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://spyrmlab.github.io/spyrm/"><img src="docs/media/trainer.svg" width="211" alt="Try the browser trainer"></a>
-  <a href="https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0"><img src="docs/media/desktop.svg" width="211" alt="Get the desktop app"></a>
+  <a href="https://github.com/SpyrmLab/spyrm/releases/latest"><img src="docs/media/desktop.svg" width="211" alt="Get the desktop app"></a>
   <a href="#run-the-six-agent-demo"><img src="docs/media/run.svg" width="211" alt="Run the demo"></a>
 </p>
 
@@ -21,6 +21,7 @@
   <a href="examples/README.md">Examples</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="#ask-a-pdf">Echo Library</a> ·
+  <a href="https://spyrmlab.github.io/spyrm/results.html">Compare answers</a> ·
   <a href="#check-the-results">Benchmarks</a> ·
   <a href="docs/roadmap.md">Roadmap</a> ·
   <a href="#license-and-credits">License</a> ·
@@ -29,7 +30,7 @@
 
 <p align="center">
   <a href="https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml"><img src="https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml/badge.svg?branch=main" alt="Lab checks"></a>
-  <a href="https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0"><img src="https://img.shields.io/badge/release-v0.29.0-b4fc32?labelColor=132b40" alt="Release v0.29.0"></a>
+  <a href="https://github.com/SpyrmLab/spyrm/releases/latest"><img src="https://img.shields.io/github/v/release/SpyrmLab/spyrm?color=b4fc32&amp;labelColor=132b40" alt="Latest stable release"></a>
   <a href="docs/cli.md"><img src="https://img.shields.io/badge/Node.js-22%2B-71ddff?labelColor=132b40" alt="Node.js 22 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-d0c1ff?labelColor=132b40" alt="Code under MIT"></a>
   <a href="THIRD_PARTY.md#what-travels-with-the-source"><img src="https://img.shields.io/badge/CLINC150-CC_BY_3.0-97ebd1?labelColor=132b40" alt="CLINC150 data under CC BY 3.0"></a>
@@ -50,11 +51,23 @@
 - [Check a long draft or a calculation](docs/guided.md) using the local Qwen teacher.
 - [Train a LoRA adapter](docs/compute.md) on your own machine or a trusted SSH worker. On the starter inbox Qwen went from 21 to 29 correct routes out of 32, while still assigning a team to 8 of 16 unrelated messages. [Repeat the test](scripts/compute-inbox.mjs) before using it.
 
-Studio runs on GitHub Pages and in the latest source checkout. The [0.29.0 downloads](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0) predate Studio. The continuous research lab below needs a running host.
+Studio runs on GitHub Pages and in this source checkout. [Structured training](docs/generative.md#structured-answers) requires a local MLX installation. The continuous research lab below needs a running host.
 
 ### How do the training recipes compare?
 
-We trained SmolLM2 on support tickets, travel requests and announcements. Each task has 24 test prompts repeated over three training seeds. [See individual answers, including mistakes](docs/three-way.md).
+[Inspect 144 English prompts and every reply](https://spyrmlab.github.io/spyrm/results.html). We trained on support tickets, travel requests and announcements. Each of two test sets has 24 prompts per task, repeated over three training seeds.
+
+| Training hardware and model | Spyrm Structured | Langrad 0.12.0 | Pythia 1.9.0 |
+| --- | ---: | ---: | ---: |
+| CPU · SmolLM2 135M | 400/432 | 409/432 | 378/432 |
+| Metal · Qwen2.5 0.5B | 416/432 | 413/432 | Not run |
+
+Spyrm and Langrad tied at 207/216 on the new Qwen prompts. The overall three-answer margin is within sampling uncertainty. On CPU, Spyrm's balanced order gained two on the original set and lost two on the second. [See the method, limitations and the separate label test](docs/transfer-results.md).
+
+<details>
+<summary>Earlier recipes on the 72 original prompts</summary>
+
+[Inspect earlier mistakes](docs/three-way.md).
 
 | Training recipe | Exact answers out of 216 |
 | --- | ---: |
@@ -65,6 +78,8 @@ We trained SmolLM2 on support tickets, travel requests and announcements. Each t
 | Pythia 1.9.0 · attention only | 149 |
 
 Changing how many parts of the model can learn changes the result. The [follow-up study](docs/all-projections.md) includes the matched Pythia run and learning-rate experiment. This test covers short structured replies. See the separate [writing checks](docs/guided.md) and [four-language routing results](docs/places-model.md) for different tasks.
+
+</details>
 
 ## Run the six-agent demo
 
@@ -121,7 +136,7 @@ Try inspecting the [selection score](engine/training.mjs) before you look at the
 
 ## Train in the browser
 
-[Open the trainer](https://spyrmlab.github.io/spyrm/) or save [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html) and open the file directly. The page contains the examples, fonts, trainer and export code. After it loads, you can disconnect.
+[Open the trainer](https://spyrmlab.github.io/spyrm/) or save [spyrm-offline.html](https://github.com/SpyrmLab/spyrm/releases/latest/download/spyrm-offline.html) and open the file directly. The page contains the examples, fonts, trainer and export code. After it loads, you can disconnect.
 
 1. Keep the two sample groups and choose **CPU**.
 2. Click **Train model**. The starter split uses 16 examples for training, four for validation and four for testing.
@@ -136,7 +151,7 @@ Try inspecting the [selection score](engine/training.mjs) before you look at the
 
 The third prediction is a mistake. Add some unrelated examples and try again with **different** questions. A useful test includes messages that belong at neither desk.
 
-The hosted trainer includes Indonesian starter examples and optional off-topic checks. The v0.29.0 download predates these changes. On CPU, the original English starter scored 4/4 and the Indonesian starter 3/4 on their own tiny tests. Neither four-message test includes unrelated requests. These are different examples. Avoid ranking languages or predicting production performance from these numbers.
+The hosted trainer includes Indonesian starter examples and optional off-topic checks. On CPU, the original English starter scored 4/4 and the Indonesian starter 3/4 on their own tiny tests. Neither four-message test includes unrelated requests. These are different examples. Avoid ranking languages or predicting production performance from these numbers.
 
 The trainer fits a model in the tab. Reloading or editing clears it. HTML and JSON exports may reveal vocabulary, names or fragments of examples. Inspect exports before sharing. See the [browser traffic check and its limits](docs/tour.md#check-browser-traffic).
 
@@ -159,11 +174,14 @@ Open [the local lab](http://127.0.0.1:4937/) on the computer running the command
 - Use Node.js 22 or 24 and a local folder you control. Keep the terminal open.
 - The core classifier uses Node built-ins. Optional Python environments, a local instructor and the isolated service under `pass/` have their own dependencies.
 - Stop the service with **Ctrl+C**. Reopen it in the same folder to recover saved runs.
-- For a pinned copy of this guide and the experiments, extract the [reviewed source ZIP](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-source.zip) into a fresh directory.
+- For a stable snapshot, extract the [reviewed source ZIP](https://github.com/SpyrmLab/spyrm/releases/latest/download/spyrm-source.zip) into a fresh directory. The development branch can be ahead of the latest release.
 
 ### Desktop preview
 
-The archives include the Node.js runtime, local lab and source ZIP. Language model downloads are optional. Choose the architecture of the computer that will run Spyrm.
+Choose the [latest packages and checksums](https://github.com/SpyrmLab/spyrm/releases/latest). The archives include the Node.js runtime, local lab and source ZIP. Language model downloads are optional. Choose the architecture of the computer that will run Spyrm.
+
+<details>
+<summary>Archived desktop builds · v0.29.0 (before Studio)</summary>
 
 | System | ARM64 | x64 |
 | --- | --- | --- |
@@ -171,9 +189,11 @@ The archives include the Node.js runtime, local lab and source ZIP. Language mod
 | Windows | [Windows on Arm](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-win-arm64.zip) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-win-x64.zip) |
 | Linux | [ARM64](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-linux-arm64.tar.gz) | [Intel or AMD](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-0.29.0-linux-x64.tar.gz) |
 
-macOS uses an ad hoc signature without Apple notarization. Windows has no publisher signature. Keep system protections enabled. If installation is blocked, use the browser trainer or the source checkout.
+[Checksums](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/SHA256SUMS) · [Verify a download](docs/releases.md#verify-a-file) · [All v0.29.0 files](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0)
 
-[Checksums](https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/SHA256SUMS) · [Verify a download](docs/releases.md#verify-a-file) · [All release files](https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0)
+</details>
+
+macOS uses an ad hoc signature without Apple notarization. Windows has no publisher signature. Keep system protections enabled. If installation is blocked, use the browser trainer or the source checkout.
 
 Extract the complete archive. Open Spyrm.app on macOS, run `Spyrm.cmd` on Windows or start `./Spyrm` on a Linux desktop with glibc. Windows and Linux open your default browser. Keep the one-time link private.
 

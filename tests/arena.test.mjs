@@ -11,6 +11,7 @@ import {portableResult} from '../engine/teach.mjs'
 import {portableModel} from '../public/market-core.mjs'
 import {normalize} from '../public/compute-job.mjs'
 import {pairsFor} from '../public/arena-compute.mjs'
+import {comparisons} from '../public/results.mjs'
 import {studioSite} from '../scripts/studio-site.mjs'
 import {endpoints} from '../broadcast/assets.mjs'
 import {manifest} from '../scripts/package.mjs'
@@ -81,7 +82,7 @@ test('static build contains relative imports, public inputs and notices only',t=
   studioSite(dir)
   assert.throws(()=>studioSite(dir),/EEXIST/)
   const files=readdirSync(dir,{recursive:true}).map(f=>f.replaceAll('\\','/'))
-  for(const name of ['studio.html','compute-example.json','studio-inbox.json','market.html','market.json','engine/arena.mjs','library/model-worker.mjs']){
+  for(const name of ['studio.html','results.html','results.css','results.mjs','training-results.json','compute-example.json','studio-inbox.json','market.html','market.json','engine/arena.mjs','library/model-worker.mjs']){
     assert.ok(files.includes(name),name)
     assert.equal(endpoints.get('/'+name),name)
   }
@@ -96,5 +97,30 @@ test('static build contains relative imports, public inputs and notices only',t=
       assert.ok(existsSync(join(dir,dirname(name),spec)),name+' imports '+spec)
     }
   }
-  for(const name of ['public/studio.html','public/market.json','public/arena-chat.mjs','scripts/studio-site.mjs'])assert.ok(manifest.includes(name))
+  for(const name of ['public/studio.html','public/results.html','public/results.mjs','public/results.css','public/training-results.json','public/market.json','public/arena-chat.mjs','scripts/studio-site.mjs'])assert.ok(manifest.includes(name))
+})
+test('the viewer preserves prompt, training seed and output alignment and rejects incomplete studies',()=>{
+  const data=JSON.parse(read('public/training-results.json'))
+  const rows=comparisons(data)
+  assert.equal(rows.length,432)
+  for(const split of ['original','transfer']){
+    for(const task of ['tickets','travel','notice']){
+      const part=rows.filter(r=>r.split===split&&r.task===task)
+      assert.equal(part.length,72)
+      assert.equal(new Set(part.map(r=>r.prompt)).size,24)
+    }
+  }
+  for(const [i,row] of rows.entries()){
+    const item=data.cases[Math.floor(i/3)]
+    assert.equal(row.seed,data.seeds[i%3])
+    assert.equal(row.prompt,item.prompt)
+    assert.equal(row.expected,item.expected.trim())
+    for(const key of Object.keys(row.outputs))assert.equal(row.outputs[key],item.predictions[key][i%3].trim())
+  }
+  assert.throws(()=>comparisons({...data,cases:data.cases.slice(1)}))
+  const duplicate=structuredClone(data)
+  duplicate.cases[1].prompt=duplicate.cases[0].prompt
+  assert.throws(()=>comparisons(duplicate))
+  data.cases[0].predictions.langrad.pop()
+  assert.throws(()=>comparisons(data))
 })

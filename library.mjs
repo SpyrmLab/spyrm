@@ -2,6 +2,7 @@
 import {visibleReply} from './public/library/reply.mjs'
 import {randomUUID} from 'node:crypto'
 import {members} from './adapter-zip.mjs'
+import {mlxOnly} from './generative.mjs'
 import {lstatSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {base,capabilities,coach,qwen,hasQwen} from './local.mjs'
@@ -45,7 +46,9 @@ export function libraryModels(gen){
   if(hasQwen)items.push({id:'qwen',name:'Qwen2.5 0.5B'})
   if(hasQwen&&hasLibraryReader(reader))items.push({id:'reader',name:'Spyrm Reader · Qwen2.5 0.5B',reader:true})
   // Explicitly selected manual checkpoints only. Never expose an arbitrary folder.
-  for(const r of gen.runs.filter(r=>!r.auto&&r.status==='ready').slice(0,24)){
+  // Library models can be downloaded or switched to a PyTorch backend.
+  // Seven-projection adapters stay in the private MLX training workspace.
+  for(const r of gen.runs.filter(r=>!r.auto&&r.status==='ready'&&!mlxOnly(r)).slice(0,24)){
     if(r.personalTask==='instruct'?!hasQwen:r.personalTask?!gen.field:!gen.available)continue
     items.push({id:r.id,name:(r.personalTask?'Qwen2.5 · '+r.personalTask:'SmolLM2')+' · '+r.id.slice(0,8),
       tuned:true,preferred:r.device||defaultDevice})

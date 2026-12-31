@@ -8,6 +8,16 @@ const $=id=>document.getElementById(id)
 const lang=$('language'),theme=$('theme'),dark=matchMedia('(prefers-color-scheme: dark)')
 const {writing,brief,math,dialogue,lists,own,backbone}=draftWords
 const words={reading:draftWords.reading,member:draftWords.member,writing,brief,math,dialogue,lists,own,backbone,...lessonWords,
+ preset:'Training preset|Ajuste de entrenamiento|Préréglage|Trainingsprofil|Perfil de treino|学習プリセット|학습 프리셋|训练预设|Preset latihan',
+ promptFormat:'Prompt format|Formato de entrada|Format des consignes|Eingabeformat|Formato de entrada|入力形式|입력 형식|提示格式|Format prompt',
+ plainPrompts:'No chat template|Sin plantilla de chat|Sans modèle de chat|Ohne Chatvorlage|Sem modelo de chat|チャット形式なし|채팅 템플릿 없음|无聊天模板|Tanpa templat chat',
+ labelMode:'Limit to training labels|Limitar a etiquetas de entrenamiento|Limiter aux étiquettes d’entraînement|Auf Trainingslabels begrenzen|Limitar aos rótulos de treino|学習ラベルに限定|학습 라벨로 제한|仅限训练标签|Batasi ke label latihan',
+ labelWarning:'Forces one of {n} training labels here and for both models in the comparison, even for unrelated inputs. Review the result yourself. Available until the lab restarts.|Obliga a elegir una de {n} etiquetas aquí y en ambos modelos al comparar, incluso en mensajes ajenos. Revisa el resultado. Disponible hasta reiniciar el laboratorio.|Impose une des {n} étiquettes ici et aux deux modèles comparés, même hors sujet. Vérifiez le résultat. Disponible jusqu’au redémarrage du labo.|Erzwingt hier und für beide Modelle im Vergleich eines von {n} Labels, auch bei fremden Themen. Prüfe das Ergebnis selbst. Verfügbar bis zum Neustart des Labors.|Força um dos {n} rótulos aqui e nos dois modelos comparados, mesmo fora do assunto. Confira o resultado. Disponível até reiniciar o laboratório.|ここでも比較する両モデルでも、無関係な入力にも必ず{n}個のラベルから1つを選びます。結果は人が確認してください。ラボの再起動まで利用できます。|여기와 비교할 두 모델 모두 관련 없는 입력에도 라벨 {n}개 중 하나를 선택합니다. 결과를 직접 검토하세요. 실험실을 다시 시작할 때까지 사용할 수 있습니다.|当前预测与对比中的两个模型都必须从 {n} 个标签中选一个，即使输入无关。请人工复核结果。重启实验室前可用。|Di sini dan saat dibandingkan, kedua model wajib memilih satu dari {n} label meski pesan di luar topik. Periksa sendiri hasilnya. Tersedia hingga lab dimulai ulang.',
+ standard:'Standard|Estándar|Standard|Standard|Padrão|標準|기본|标准|Standar',
+ structured:'Structured|Estructurado|Structuré|Strukturiert|Estruturado|構造化|구조화|结构化|Terstruktur',
+ structuredHint:'For labels and short, fixed formats. Try 4 epochs. Uses more memory.|Para etiquetas y formatos fijos breves. Prueba 4 épocas. Requiere más memoria.|Pour les étiquettes et formats courts fixes. Essayez 4 époques. Consomme plus de mémoire.|Für Labels und kurze feste Formate. Probiere 4 Epochen. Benötigt mehr Speicher.|Para rótulos e formatos curtos fixos. Tente 4 épocas. Requer mais memória.|ラベルや短い定型文向けです。まずは4エポックをお試しください。メモリ消費が増えます。|라벨과 짧은 고정 형식에 적합합니다. 4에포크로 시작하세요. 메모리를 더 사용합니다.|适合标签和简短的固定格式。建议从 4 轮开始。需要更多内存。|Untuk label dan jawaban singkat berformat tetap. Coba 4 putaran. Perlu lebih banyak memori.',
+ structuredPrivate:'Local MLX only. Export and Library are unavailable.|Solo para MLX local. Sin exportación ni biblioteca.|MLX local uniquement. Export et bibliothèque indisponibles.|Nur lokales MLX. Export und Bibliothek sind nicht verfügbar.|Só para MLX local. Exportação e biblioteca indisponíveis.|ローカル MLX 専用です。エクスポートやライブラリには対応していません。|로컬 MLX 전용입니다. 내보내기와 라이브러리는 지원하지 않습니다.|仅限本地 MLX。无法导出或在模型库中使用。|Khusus MLX lokal. Ekspor dan akses lewat Library belum tersedia.',
+ structuredUnavailable:'Restore the original model and MLX device to use this adapter.|Restaura el modelo y el dispositivo MLX originales para usar el adaptador.|Restaurez le modèle et l’appareil MLX d’origine pour utiliser cet adaptateur.|Stelle Modell und MLX-Gerät für diesen Adapter wieder her.|Restaure o modelo e o dispositivo MLX originais para usar este adaptador.|このアダプターには元のモデルと MLX デバイスが必要です。|이 어댑터를 사용하려면 원래 모델과 MLX 장치를 복원하세요.|请恢复原有的模型和 MLX 设备以使用此适配器。|Pulihkan model dan perangkat MLX semula untuk memakai adaptor ini.',
  recovery:'Training history is unavailable. Restore a backup and restart the lab.|No se puede leer el historial de entrenamiento. Restaura una copia de seguridad y reinicia el laboratorio.|Historique d’entraînement illisible. Restaurez une sauvegarde et relancez le labo.|Trainingsverlauf nicht lesbar. Sicherung wiederherstellen und Labor neu starten.|Histórico de treino indisponível. Restaure um backup e reinicie o laboratório.|学習履歴を読み込めません。バックアップを復元してラボを再起動してください。|학습 기록을 읽을 수 없습니다. 백업을 복원한 후 실험실을 다시 시작하세요.|无法读取训练历史记录。请恢复备份并重启实验室。|Riwayat latihan tidak terbaca. Pulihkan cadangan lalu mulai ulang lab.',
  autoPause:'Pause agents|Pausar agentes|Suspendre les agents|Agenten pausieren|Pausar agentes|エージェントを一時停止|에이전트 일시 정지|暂停智能体|Jeda agen',
  autoEnable:'Enable agents|Activar agentes|Activer les agents|Agenten aktivieren|Ativar agentes|エージェントを有効化|에이전트 활성화|启用智能体|Aktifkan agen',
@@ -158,6 +168,7 @@ function payload(){
   const seen=new Set(),data={epochs:Number(epochs.value)}
   if($('train-device').value)data.device=$('train-device').value
   if($('personal-model').value)data.personalTask=$('personal-model').value
+  if($('preset').value)data.preset=$('preset').value
   for(const [id,[min,max]] of Object.entries(limits)){
     try{
       const rows=list(id)
@@ -245,21 +256,40 @@ const exact=entry=>[entry.before,entry.after,entry.total].every(Number.isFinite)
   entry.before+' → '+entry.after+' / '+entry.total:''
 const runTask=r=>r?.personalTask||r?.auto?.focus||r?.auto?.task
 const autoExample=()=>latest?.auto?.examples?.[runTask(current())]
-function backbonePicker(){
-  const chooser=$('personal-model')
-  const tasks=latest?.personalTasks||[]
-  $('personal-row').hidden=!tasks.length
-  const items=[['','SmolLM2 · 135M'],...tasks.map(key=>[key,'Qwen2.5 · '+taskName(key)])]
+function options(chooser,items){
   if(chooser.options.length!==items.length||items.some(([key,label],i)=>chooser.options[i]?.value!==key||chooser.options[i]?.text!==label)){
     const previous=chooser.value
     chooser.replaceChildren(...items.map(([key,label])=>new Option(label,key)))
-    chooser.value=tasks.includes(previous)?previous:''
+    chooser.value=items.some(([key])=>key===previous)?previous:''
   }
-  chooser.setAttribute('aria-label',t('backbone'))
-  show('personal-label',chooser.selectedOptions[0].text)
-  show('personal-name',chooser.value?'Qwen2.5-0.5B-Instruct':'SmolLM2-135M-Instruct')
 }
-$('personal-model').onchange=()=>{backbonePicker();problem('')}
+const supportsStructured=device=>!!latest?.structuredDevices?.includes(device)
+const isStructured=r=>r?.preset==='structured'||r?.preset==='structured-qwen'||r?.recipe?.targets==='all'
+const compatible=r=>!isStructured(r)||supportsStructured(r.device)&&(r.preset!=='structured-qwen'||latest.structuredQwen)
+const presetName=preset=>join(t(preset?'structured':'standard'),preset==='structured-qwen'?'Qwen 0.5B':'SmolLM2 135M')
+function backbonePicker(){
+  const chooser=$('personal-model'),pick=$('preset')
+  const tasks=latest?.personalTasks||[]
+  const mlx=supportsStructured($('train-device').value||'mlx-default')
+  const both=mlx&&latest.structuredQwen
+  $('personal-row').hidden=!tasks.length
+  const title=t(both?'promptFormat':'backbone')
+  show('personal-title',title)
+  chooser.setAttribute('aria-label',title)
+  options(chooser,[['',both?t('plainPrompts'):'SmolLM2 · 135M'],...tasks.map(key=>[key,'Qwen2.5 · '+taskName(key)])])
+  show('personal-label',chooser.selectedOptions[0].text)
+  const available=!chooser.value&&mlx
+  const choices=both?['','structured','structured-qwen']:['','structured']
+  options(pick,choices.map(key=>[key,both?presetName(key):t(key||'standard')]))
+  $('preset-row').hidden=!available
+  if(!available)pick.value=''
+  pick.disabled=!available||!!pending||!online
+  show('preset-label',pick.selectedOptions[0]?.text)
+  show('personal-name',chooser.value||pick.value==='structured-qwen'?'Qwen2.5-0.5B-Instruct':'SmolLM2-135M-Instruct')
+  $('preset-note').hidden=!pick.value
+  show('preset-note',pick.value?t('structuredHint')+' '+t('structuredPrivate'):'')
+}
+$('preset').onchange=$('personal-model').onchange=()=>{backbonePicker();problem('')}
 function add(parent,tag,value,cls){
   const node=document.createElement(tag)
   if(cls)node.className=cls
@@ -454,13 +484,15 @@ function controls(){
   $('test-tokens').disabled=!!pending
   $('auto-sample').hidden=!autoExample()
   $('auto-sample').disabled=!!pending
-  $('evaluate').disabled=!enabled()||current()?.status!=='ready'
+  const canUse=enabled()&&current()?.status==='ready'&&compatible(current())
+  $('closed-labels').disabled=!canUse||$('labels-panel').hidden
+  $('evaluate').disabled=!canUse
   $('cases').readOnly=pending==='evaluate'
   $('personal-model').disabled=!!pending||!online
   $('train-device').disabled=!!pending||!online
   $('train').disabled=!enabled()
   $('stop').disabled=!!pending||!online
-  $('predict').disabled=!enabled()||current()?.status!=='ready'||!prompt.value.trim()
+  $('predict').disabled=!canUse||!prompt.value.trim()
   run.disabled=!!pending
   prompt.readOnly=pending==='predict'
   $('refresh').disabled=!!pending
@@ -486,16 +518,24 @@ function render(){
   const selected=current()||active()||records[0]
   if(selected?.id!==chosen){chosen=selected?.id;clearOutput();clearReport()}
   const ready=selected?.status==='ready'
+  const toggle=$('closed-labels')
+  const count=ready&&isStructured(selected)&&compatible(selected)&&selected.labelCount
+  $('labels-panel').hidden=!count
+  if(!count||toggle.dataset.run!==chosen)toggle.checked=false
+  toggle.dataset.run=chosen||''
+  show('labels-hint',count?t('labelWarning').replace('{n}',count):'')
+  $('compare-labels').hidden=!toggle.checked
+  show('compare-labels',toggle.checked?join(t('labelMode'),count):'')
   const notice=online===null?'loading':!online?'offline':!latest.available?'missing':
     busy()&&selected!==active()?'waiting':!selected?'none':''
   show('notice',notice?t(notice):'')
-  show('base-name',selected?.personalTask||['field','member'].includes(selected?.auto?.track)?'Qwen2.5-0.5B-Instruct':'SmolLM2-135M-Instruct')
+  show('base-name',selected?.preset==='structured-qwen'||selected?.personalTask||['field','member'].includes(selected?.auto?.track)?'Qwen2.5-0.5B-Instruct':'SmolLM2-135M-Instruct')
   $('metrics').hidden=!selected
   if(selected){
     const labels=records.map(r=>{
       const d=new Date(r.created)
       const prefix=r.auto?join(taskName(r.auto.task),series(r.auto.cycle))+' · ':
-        r.personalTask?join(t('own'),taskName(r.personalTask))+' · ':''
+        r.personalTask?join(t('own'),taskName(r.personalTask))+' · ':isStructured(r)?presetName(r.preset)+' · ':''
       return prefix+(Number.isFinite(d.getTime())?formatter.format(d)+' · ':'')+String(r.id).slice(0,6)+' · '+t(r.status)
     })
     if(run.options.length!==records.length||records.some((r,i)=>run.options[i].value!==r.id||run.options[i].text!==labels[i]))
@@ -505,7 +545,7 @@ function render(){
     show('status',t(selected.status))
     show('epoch',t('epochs')+' '+(selected.epoch??0)+' / '+selected.epochs+(ready&&selected.bestEpoch?' · ✓ #'+selected.bestEpoch:''))
     const steps=progressText(selected)
-    const details=join(steps,selected.device?Array.from($('train-device').options).find(o=>o.value===selected.device)?.text||selected.device:'')
+    const details=join(steps,selected.device==='mlx-default'?'MLX':selected.device?Array.from($('train-device').options).find(o=>o.value===selected.device)?.text||selected.device:'')
     if(steps&&Number.isFinite(selected.totalSteps)&&selected.totalSteps>0){
       $('progress').max=selected.totalSteps
       $('progress').value=selected.step??0
@@ -520,9 +560,11 @@ function render(){
     show('split',join(selected.auto?.parentCycle&&t('fromCycle')+' '+selected.auto.parentCycle,t('training')+' '+(selected.trainCount??'—')+(selected.auto?.bank?' / '+selected.auto.bank:''),t('validation')+' '+(selected.validationCount??'—'),details))
     $('fault').hidden=!selected.error
     show('fault',selected.error)
+    $('run-preset').hidden=!isStructured(selected)
+    show('run-preset',isStructured(selected)?join(t('structured'),t(compatible(selected)?'structuredPrivate':'structuredUnavailable')):'')
     $('stop').hidden=!!selected.auto||selected.status!=='training'
-    $('export').hidden=!ready
-    if(ready)$('export').href='/api/generative/export?id='+encodeURIComponent(chosen)
+    $('export').hidden=!ready||isStructured(selected)
+    if(!$('export').hidden)$('export').href='/api/generative/export?id='+encodeURIComponent(chosen)
     else $('export').removeAttribute('href')
   }
   show('reply-state',pending==='predict'?t('running'):ready?'':t('choose'))
@@ -560,6 +602,7 @@ async function refresh(){
 }
 async function submit(job,body){
   if(pending)return
+  if((job==='predict'||job==='evaluate')&&$('closed-labels').checked)body.closedLabels=true
   clearTimeout(timer)
   refreshId++
   pending=job
@@ -630,6 +673,7 @@ $('evaluate').onclick=()=>{
   catch(error){clearReport();show('result',error.message)}
 }
 $('cases').oninput=()=>{clearReport();testBudget()}
+$('closed-labels').onchange=()=>{clearOutput();clearReport();render()}
 run.onchange=()=>chooseRun(run.value)
 $('train').onclick=()=>{
   try{submit('train',payload())}
@@ -671,7 +715,7 @@ async function trainingDevices(){
   const pick=$('train-device')
   for(const item of devices)pick.add(new Option(item.name,item.id))
   if(devices.some(d=>d.id===preferred))pick.value=preferred
-  pick.onchange=()=>show('device-name',pick.selectedOptions[0].text)
+  pick.onchange=()=>{show('device-name',pick.selectedOptions[0].text);backbonePicker()}
   pick.onchange()
   $('device-row').hidden=false
 }

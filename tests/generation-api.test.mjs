@@ -6,11 +6,13 @@ import {execFileSync} from 'node:child_process'
 import {once} from 'node:events'
 import {createLab} from '../server.mjs'
 import {randomUUID} from 'node:crypto'
-import {mkdtempSync,rmSync,writeFileSync,readFileSync,readdirSync,mkdirSync,symlinkSync} from 'node:fs'
+import {mkdtempSync,rmSync,writeFileSync,readFileSync,readdirSync,mkdirSync,symlinkSync,lstatSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {GenerativeTeam} from '../auto-generation.mjs'
 import {Generation,checkExamples} from '../generative.mjs'
+import {engineKeys} from '../accelerators.mjs'
+import {libraryModels} from '../library.mjs'
 
 function workspace(t){
   const dir=mkdtempSync(join(tmpdir(),'spyrm-generation-'))
@@ -39,12 +41,208 @@ test('generative input rejects duplicate prompts, malformed pairs and out-of-ran
   ])assert.throws(()=>checkExamples({...data,...invalid}))
 })
 
+test('Structured rejects incompatible combinations before acquiring the worker',t=>{
+  const lab=workspace(t)
+  const gen=new Generation(lab,{available:true,structuredQwen:null})
+  const input={...data,preset:'structured'}
+  assert.equal(gen.status().structuredQwen,false)
+  for(const change of [{preset:'all'},{preset:'structured-qwen'},{preset:null},{preset:[]},{preset:{}},{personalTask:'instruct'},
+    {personalTask:'writing'},{device:'torch-cpu'},{device:null},{model:'qwen'},{order:'shuffle'},
+    {recipe:{lr:1}},{targets:'qv'},{auto:true},{resume:'old'},{initial:'prior'}]){
+    assert.throws(()=>gen.start({...input,...change}),/Structured|device/)
+  }
+  assert.throws(()=>gen.start(input,{track:'field'}),/Structured/)
+  if(!engineKeys.includes('mlx-default'))assert.throws(()=>gen.start(input),/Structured/)
+  assert.deepEqual(new Generation(lab,{available:false}).status().structuredDevices,[])
+  assert.equal(gen.busy,false)
+  assert.deepEqual(readdirSync(gen.root),[])
+})
+
+test('Structured Qwen uses the installed 0.5B model and raw prompts across training, restart and both evaluations',
+  {skip:!engineKeys.includes('mlx-cpu')},async t=>{
+  const lab=workspace(t)
+  const sample={prompt:'New raw prompt',completion:' Fresh'}
+  const config={available:true,structuredQwen:'installed-qwen',run:async(args,ctrl,progress,model,device)=>{
+    assert.equal(model,'installed-qwen')
+    assert.equal(device,'mlx-cpu')
+    if(args[0]==='train'){
+      for(const [key,value] of Object.entries({layers:24,targets:'all',lr:.0002,order:'balanced',
+        seed:42,warmup:4,batch:4,rank:8,schedule:'cosine',select:'best',epochs:3}))
+        assert.equal(option(args,'--'+key),String(value))
+      for(const key of ['train','validation']){
+        const raw=readFileSync(option(args,'--'+key),'utf8').trim().split('\n')
+        assert.deepEqual(raw.map(s=>JSON.parse(s)),data[key])
+      }
+      return adapter(args)
+    }
+    assert.equal(args[0],'predict')
+    assert.ok(!args.includes('--prose'))
+    assert.deepEqual(read(option(args,'--prompts')),{prompt:sample.prompt})
+    return {predictions:[args.includes('--adapter')?sample.completion:' Previous']}
+  }}
+  const gen=new Generation(lab,config)
+  assert.equal(gen.status().structuredQwen,true)
+  const input={...data,preset:'structured-qwen',device:'mlx-cpu'}
+  assert.throws(()=>gen.start({...input,personalTask:'instruct'}),/Structured/)
+  assert.throws(()=>gen.start(input,{track:'field'}),/Structured/)
+  assert.throws(()=>gen.start({...input,device:'torch-cpu'}),/Structured|device/)
+  const {id}=gen.start(input)
+  await gen.finished
+  const reopened=new Generation(lab,config)
+  const [record]=reopened.status().runs
+  assert.equal(record.status,'ready')
+  assert.equal(record.preset,input.preset)
+  assert.equal(record.recipe.lr,.0002)
+  assert.ok(!record.personalTask&&!record.auto)
+  assert.ok(!libraryModels(reopened).some(m=>m.id===id))
+  await assert.rejects(reopened.export(id),/only for local MLX/)
+  assert.equal((await reopened.predict({id,prompt:sample.prompt})).text,sample.completion)
+  const report=await reopened.evaluate({id,examples:[sample]})
+  assert.deepEqual([report.before.exact,report.after.exact],[0,1])
+  const missing=new Generation(lab,{...config,structuredQwen:null})
+  await assert.rejects(missing.predict({id,prompt:sample.prompt}),/Qwen/)
+  await assert.rejects(missing.evaluate({id,examples:[sample]}),/Qwen/)
+  assert.equal(missing.busy,false)
+})
+
+test('Structured saves the full recipe and stays in the MLX lab after a restart',
+  {skip:!engineKeys.includes('mlx-cpu')},async t=>{
+  const lab=workspace(t)
+  const run=async(args,ctrl,progress,model,device)=>{
+    assert.ok(device.startsWith('mlx-'))
+    if(args[0]==='train'){
+      for(const [key,value] of Object.entries({targets:'all',layers:30,rank:8,batch:4,lr:.0006,
+        warmup:4,schedule:'cosine',seed:42,order:'balanced',select:'best',epochs:3})){
+        assert.equal(option(args,'--'+key),String(value))
+      }
+      progress({kind:'start',totalSteps:6})
+      progress({kind:'step',step:1,totalSteps:6})
+      return adapter(args)
+    }
+    assert.equal(args[0],'predict')
+    return {predictions:[args.includes('--adapter')?' Fresh':' Previous']}
+  }
+  const gen=new Generation(lab,{available:true,run})
+  assert.deepEqual(gen.status().structuredDevices,engineKeys.filter(key=>key.startsWith('mlx-')))
+  for(const device of [undefined,'mlx-cpu']){
+    const {id}=gen.start({...data,preset:'structured',device})
+    const path=join(gen.root,id,'status.json')
+    const initial=read(path)
+    assert.equal(initial.status,'training')
+    assert.equal(initial.preset,'structured')
+    assert.equal(initial.device,device??'mlx-default')
+    assert.equal(initial.recipe.targets,'all')
+    assert.equal(initial.recipe.order,'balanced')
+    assert.equal(gen.status().runs[0].step,1)
+    await gen.finished
+    const next=new Generation(lab,{available:true,run})
+    const saved=next.status().runs.find(r=>r.id===id)
+    assert.equal(saved.status,'ready')
+    assert.deepEqual(saved.recipe,initial.recipe)
+    assert.equal(saved.epochs,3)
+    assert.ok(!saved.auto&&!saved.seen&&!saved.personalTask)
+    assert.ok(!libraryModels(next).some(m=>m.id===id))
+    await assert.rejects(next.export(id),/only for local MLX/)
+    assert.throws(()=>next.ready(id),/only for local MLX/)
+    assert.deepEqual(await next.predict({id,prompt:'New'}),{text:' Fresh'})
+    const report=await next.evaluate({id,examples:[{prompt:'New',completion:'Fresh'}]})
+    assert.deepEqual([report.before.exact,report.after.exact],[0,1])
+    writeFileSync(path,JSON.stringify({...read(path),device:'torch-cpu'}))
+    const incompatible=new Generation(lab,{available:true,run})
+    await assert.rejects(incompatible.predict({id,prompt:'New'}),/only for local MLX/)
+    assert.equal(incompatible.busy,false)
+  }
+})
+
+test('only repeated labels in a private Structured training split qualify for closed predictions',
+  {skip:!engineKeys.includes('mlx-cpu')},async t=>{
+  const lab=workspace(t)
+  const gen=new Generation(lab,{available:true,run:async args=>adapter(args)})
+  for(const values of [
+    ['only'],[' x','x'],[' Foo','ＦＯＯ'],['Straße','STRASSE'],[' X','\tY'],
+    ['X','Y\0Z'],['X','<|special|>'],['X','x|>'],['X','a'.repeat(81)],
+    Array.from({length:33},(_,i)=>'Label '+i),['A','B','C','D','E']
+  ]){
+    const train=Array.from({length:values.length>32?66:8},(_,i)=>({prompt:'Q'+i,completion:values[i%values.length]}))
+    const {id}=gen.start({...data,preset:'structured',train})
+    await gen.finished
+    assert.equal(gen.status().runs[0].labelCount,undefined)
+    await assert.rejects(gen.predict({id,prompt:'Next',closedLabels:true}),/labels/)
+  }
+  const train=data.train.map((row,i)=>({...row,completion:i%2?' Label A':' Label B'}))
+  const {id}=gen.start({...data,train})
+  await gen.finished
+  assert.equal(gen.status().runs[0].labelCount,undefined)
+  await assert.rejects(gen.predict({id,prompt:'Next',closedLabels:true}),/labels/)
+  assert.equal(gen.busy,false)
+})
+
+test('closed labels are session-only, opt-in and identical for adapter and base, without test or validation answers',
+  {skip:!engineKeys.includes('mlx-cpu')},async t=>{
+  const lab=workspace(t),labels=[' Secret A',' Secret B '],sent=[]
+  const train=data.train.map((row,i)=>({...row,completion:labels[i%2]}))
+  let bad=false
+  const gen=new Generation(lab,{available:true,structuredQwen:'local-qwen',run:async args=>{
+    if(args[0]==='train')return adapter(args)
+    if(!args.includes('--labels'))return {predictions:['open']}
+    const path=option(args,'--labels')
+    assert.ok(lstatSync(path).isFile())
+    if(process.platform!=='win32')assert.equal(lstatSync(path).mode&0o777,0o600)
+    assert.deepEqual(read(path),labels)
+    sent.push(args.includes('--adapter'))
+    return {predictions:[bad?'invented':labels[1]]}
+  }})
+  const {id}=gen.start({...data,train,preset:'structured-qwen'})
+  await gen.finished
+  const dir=join(gen.root,id),path=join(dir,'labels.json'),prompt='Outside'
+  const examples=[{prompt,completion:'Held out'}]
+  const state=gen.status()
+  assert.equal(state.runs[0].labelCount,2)
+  assert.doesNotMatch(JSON.stringify(state),/Secret|labels\.json|local-qwen/)
+  assert.doesNotMatch(readFileSync(join(dir,'status.json'),'utf8'),/Secret|labels\.json|labelCount/)
+  assert.ok(!libraryModels(gen).some(model=>model.id===id))
+  await assert.rejects(gen.export(id),/local MLX/)
+  const clean=()=>assert.deepEqual(readdirSync(dir).sort(),['adapter','status.json'])
+  clean()
+  assert.equal((await gen.predict({id,prompt})).text,'open')
+  assert.equal((await gen.evaluate({id,examples})).after.predictions[0],'open')
+  for(const closedLabels of [1,null,'true',{},labels]){
+    await assert.rejects(gen.predict({id,prompt,closedLabels}),/labels/)
+    await assert.rejects(gen.evaluate({id,examples,closedLabels}),/labels/)
+  }
+  assert.equal((await gen.predict({id,prompt,closedLabels:true})).text,labels[1])
+  clean()
+  const report=await gen.evaluate({id,examples,closedLabels:true})
+  assert.equal(report.before.exact,0)
+  assert.equal(report.after.exact,0)
+  assert.deepEqual(sent,[true,false,true])
+  clean()
+  bad=true
+  await assert.rejects(gen.predict({id,prompt,closedLabels:true}),/Expected a training label/)
+  clean()
+  const target=join(lab.dir,'untouched')
+  writeFileSync(target,'original')
+  symlinkSync(target,path)
+  await assert.rejects(gen.evaluate({id,examples,closedLabels:true}),/temporary training labels/)
+  assert.equal(readFileSync(target,'utf8'),'original')
+  clean()
+  gen.close()
+  assert.equal(gen.status().runs[0].labelCount,undefined)
+  writeFileSync(path,'left after a crash')
+  const reopened=new Generation(lab,{available:true,structuredQwen:'local-qwen'})
+  clean()
+  assert.equal(reopened.status().runs[0].labelCount,undefined)
+  await assert.rejects(reopened.predict({id,prompt,closedLabels:true}),/labels/)
+})
+
 test('generation locks the lab, saves progress, selects the best epoch and clears private rows',async t=>{
   const lab=workspace(t)
   const wait=Promise.withResolvers()
   const gen=new Generation(lab,{available:true,run:async(args,ctrl,progress)=>{
     assert.equal(args[0],'train')
     assert.equal(option(args,'--select'),'best')
+    assert.equal(option(args,'--targets'),'attn')
+    assert.ok(!args.includes('--order'))
     assert.deepEqual(readFileSync(option(args,'--train'),'utf8').trim().split('\n').map(s=>JSON.parse(s)),data.train)
     progress({epoch:1,bestEpoch:1,loss:1,validationLoss:1.5})
     await wait.promise
@@ -68,6 +266,8 @@ test('generation locks the lab, saves progress, selects the best epoch and clear
   assert.equal(gen.busy,false)
   const run=gen.runs[0]
   assert.equal(run.status,'ready')
+  assert.ok(!run.preset&&!run.recipe)
+  assert.ok(libraryModels(gen).some(m=>m.id===id))
   assert.equal(run.epoch,3)
   assert.equal(run.bestEpoch,2)
   assert.equal(run.validationLoss,.75)
@@ -193,6 +393,10 @@ test('private generation routes reject cross-origin access and invalid jobs befo
       assert.equal(res.status,400)
       assert.ok((await res.json()).error)
     }
+    const invalid=await fetch(url+'/train',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...data,preset:'structured',personalTask:'instruct'})})
+    assert.equal(invalid.status,400)
+    assert.match((await invalid.json()).error,/Structured/)
     assert.equal((await fetch(url+'/export?id=unknown')).status,400)
     const state=await (await fetch(url)).json()
     assert.equal(state.busy,false)
@@ -263,7 +467,8 @@ test('personal Qwen jobs use one chat template across all splits without enterin
   const gen=new Generation(lab,{available:true,field,run:async(args,ctrl,progress,model)=>{
     assert.equal(model,field.base)
     if(args[0]==='train'){
-      for(const [name,value] of Object.entries({layers:24,batch:2,rank:8,seed:42}))assert.equal(option(args,'--'+name),String(value))
+      for(const [name,value] of Object.entries({layers:24,batch:2,rank:8,seed:42,targets:'attn'}))assert.equal(option(args,'--'+name),String(value))
+      assert.ok(!args.includes('--order'))
       for(const key of ['train','validation']){
         const sent=readFileSync(option(args,'--'+key),'utf8').trim().split('\n').map(s=>JSON.parse(s))
         assert.deepEqual(sent,data[key].map(r=>({...r,prompt:chat(r.prompt)})))
