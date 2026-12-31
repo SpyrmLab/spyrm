@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Private security contact
-    url: https://x.com/SpyrmLab
-    about: Ask for a private channel only. Never describe a vulnerability in public.
+    url: https://github.com/SpyrmLab/spyrm/security/advisories/new
+    about: Send a private vulnerability report to Spyrm. Remove personal data and credentials.

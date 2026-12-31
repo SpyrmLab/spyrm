@@ -2,9 +2,13 @@
 
 # Spyrm
 
+[![Lab checks](https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/SpyrmLab/spyrm/actions/workflows/checks.yml) [MIT license](LICENSE) · [Desktop preview 0.28.0](https://github.com/SpyrmLab/spyrm/releases/tag/v0.28.0)
+
 **Train a text model on your computer. See which examples it gets wrong. Take the model with you.**
 
-[Downloads](docs/desktop.md) · [Echo Library](docs/library.md) · [GPU setup](docs/accelerators.md) · [Tour the lab](docs/tour.md) · [Results](docs/results.md) · [Roadmap](docs/roadmap.md) · [Changes](CHANGELOG.md) · [@SpyrmLab](https://x.com/SpyrmLab)
+[Download the offline trainer](https://github.com/SpyrmLab/spyrm/releases/download/v0.28.0/spyrm-offline.html) and open the file in your browser. Try the example messages, change a label, then train again. Save the result as a standalone HTML tool you can use offline.
+
+[Mac, Windows & Linux](docs/desktop.md) · [Echo Library](docs/library.md) · [GPU setup](docs/accelerators.md) · [Tour the lab](docs/tour.md) · [Results](docs/results.md) · [Roadmap](docs/roadmap.md) · [Changes](CHANGELOG.md) · [@SpyrmLab](https://x.com/SpyrmLab)
 
 **Quick start** &nbsp; English · [Español](docs/start/es.md) · [Français](docs/start/fr.md) · [Deutsch](docs/start/de.md) · [Português](docs/start/pt-BR.md) · [日本語](docs/start/ja.md) · [한국어](docs/start/ko.md) · [简体中文](docs/start/zh-CN.md) · [Indonesia](docs/start/id.md)
 

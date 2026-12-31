@@ -1,6 +1,11 @@
 # Changes
 
-## 0.28.0 · release candidate
+## 0.28.0 · desktop preview
+
+### Distribution
+
+- Choose [a desktop package or the offline trainer](docs/desktop.md#download-0280) and verify the published checksums.
+- The optional Lab Pass service now pins the transitive WebSocket library to `ws` 8.23.4. Run `npm ci --prefix pass --ignore-scripts` to install the reviewed lockfile. The core lab runs without this service.
 
 ### Evidence in Echo Library
 
