@@ -1,0 +1,1479 @@
+{
+  "runs": {
+    "old": [
+      {
+        "cycle": 1,
+        "actions": {
+          "Echo": "travel_safe",
+          "Kip": "joined",
+          "Pip": "unseen",
+          "Mist": "rebalance",
+          "Zip": "rebalance",
+          "Drift": "rebalance"
+        },
+        "chosen": "previous",
+        "seed": 42,
+        "goal": "safe",
+        "dataset": "travel",
+        "priorCorrect": 247,
+        "validation": 260,
+        "test": {
+          "total": 1240,
+          "correct": 1173,
+          "score": 0.7698333333333334,
+          "accuracy": 0.9459677419354838,
+          "errors": 42,
+          "review": 987,
+          "baseline": 0.9266129032258065,
+          "unknownSent": 38,
+          "unknown": 1000,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 245,
+            "gained": 2,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 247,
+            "gained": 4,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 246,
+            "gained": 2,
+            "lost": 3,
+            "reason": "lost"
+          }
+        ]
+      },
+      {
+        "cycle": 2,
+        "actions": {
+          "Echo": "inbox_safe",
+          "Pip": "unseen",
+          "Kip": "joined",
+          "Mist": "rebalance",
+          "Zip": "rebalance",
+          "Drift": "rebalance"
+        },
+        "chosen": "previous",
+        "seed": 42,
+        "goal": "safe",
+        "dataset": "inbox",
+        "priorCorrect": 42,
+        "validation": 48,
+        "test": {
+          "total": 48,
+          "correct": 42,
+          "score": 0.71875,
+          "accuracy": 0.875,
+          "errors": 1,
+          "review": 20,
+          "baseline": 0.5625,
+          "unknownSent": 1,
+          "unknown": 16,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 39,
+            "gained": 1,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 39,
+            "gained": 1,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 41,
+            "gained": 1,
+            "lost": 2,
+            "reason": "lost"
+          }
+        ]
+      },
+      {
+        "cycle": 3,
+        "actions": {
+          "Echo": "tools_safe",
+          "Kip": "joined",
+          "Pip": "unseen",
+          "Mist": "rebalance",
+          "Zip": "rebalance",
+          "Drift": "rebalance"
+        },
+        "chosen": "previous",
+        "seed": 42,
+        "goal": "safe",
+        "dataset": "tools",
+        "priorCorrect": 50,
+        "validation": 60,
+        "test": {
+          "total": 60,
+          "correct": 50,
+          "score": 0.375,
+          "accuracy": 0.8333333333333334,
+          "errors": 5,
+          "review": 20,
+          "baseline": 0.6666666666666666,
+          "unknownSent": 5,
+          "unknown": 20,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 44,
+            "gained": 4,
+            "lost": 10,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 47,
+            "gained": 2,
+            "lost": 5,
+            "reason": "lost"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 47,
+            "gained": 3,
+            "lost": 6,
+            "reason": "lost"
+          }
+        ]
+      },
+      {
+        "cycle": 4,
+        "actions": {
+          "Echo": "travel_safe",
+          "Kip": "trim",
+          "Pip": "outside",
+          "Mist": "replay",
+          "Zip": "focus",
+          "Drift": "replay"
+        },
+        "chosen": "Drift",
+        "seed": 104771,
+        "goal": "safe",
+        "dataset": "travel",
+        "priorCorrect": 247,
+        "validation": 260,
+        "test": {
+          "total": 1240,
+          "correct": 1175,
+          "score": 0.7803333333333333,
+          "accuracy": 0.9475806451612904,
+          "errors": 43,
+          "review": 983,
+          "baseline": 0.9266129032258065,
+          "unknownSent": 39,
+          "unknown": 1000,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 249,
+            "gained": 5,
+            "lost": 3,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 236,
+            "gained": 1,
+            "lost": 12,
+            "reason": "lost"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 248,
+            "gained": 1,
+            "lost": 0,
+            "reason": "promoted"
+          }
+        ]
+      },
+      {
+        "cycle": 5,
+        "actions": {
+          "Echo": "inbox_safe",
+          "Kip": "trim",
+          "Pip": "outside",
+          "Mist": "replay",
+          "Drift": "focus",
+          "Zip": "refine"
+        },
+        "chosen": "Drift",
+        "seed": 104771,
+        "goal": "safe",
+        "dataset": "inbox",
+        "priorCorrect": 42,
+        "validation": 48,
+        "test": {
+          "total": 48,
+          "correct": 46,
+          "score": 0.84375,
+          "accuracy": 0.9583333333333334,
+          "errors": 1,
+          "review": 16,
+          "baseline": 0.5625,
+          "unknownSent": 1,
+          "unknown": 16,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 40,
+            "gained": 2,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 42,
+            "gained": 0,
+            "lost": 0,
+            "reason": "flat"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 44,
+            "gained": 2,
+            "lost": 0,
+            "reason": "promoted"
+          }
+        ]
+      },
+      {
+        "cycle": 6,
+        "actions": {
+          "Echo": "tools_balanced",
+          "Kip": "trim",
+          "Pip": "outside",
+          "Mist": "replay",
+          "Drift": "replay",
+          "Zip": "refine"
+        },
+        "chosen": "previous",
+        "seed": 104771,
+        "goal": "balanced",
+        "dataset": "tools",
+        "priorCorrect": 50,
+        "validation": 60,
+        "test": {
+          "total": 60,
+          "correct": 50,
+          "score": 0.375,
+          "accuracy": 0.8333333333333334,
+          "errors": 5,
+          "review": 20,
+          "baseline": 0.6666666666666666,
+          "unknownSent": 5,
+          "unknown": 20,
+          "fresh": false
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 42,
+            "gained": 4,
+            "lost": 12,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 50,
+            "gained": 0,
+            "lost": 0,
+            "reason": "flat"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 43,
+            "gained": 2,
+            "lost": 9,
+            "reason": "lost"
+          }
+        ]
+      }
+    ],
+    "final": [
+      {
+        "cycle": 1,
+        "actions": {
+          "Echo": "travel_safe",
+          "Kip": "joined",
+          "Pip": "unseen",
+          "Mist": "rebalance",
+          "Zip": "rebalance",
+          "Drift": "contrast"
+        },
+        "chosen": "previous",
+        "seed": 42,
+        "goal": "safe",
+        "dataset": "travel",
+        "priorCorrect": 247,
+        "validation": 260,
+        "test": {
+          "total": 1240,
+          "correct": 1173,
+          "score": 0.7698333333333334,
+          "accuracy": 0.9459677419354838,
+          "errors": 42,
+          "review": 987,
+          "baseline": 0.9266129032258065,
+          "unknownSent": 38,
+          "unknown": 1000,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 245,
+            "gained": 2,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 247,
+            "gained": 4,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 247,
+            "gained": 3,
+            "lost": 3,
+            "reason": "lost"
+          }
+        ]
+      },
+      {
+        "cycle": 2,
+        "actions": {
+          "Echo": "inbox_safe",
+          "Kip": "joined",
+          "Pip": "unseen",
+          "Mist": "contrast",
+          "Zip": "rebalance",
+          "Drift": "contrast"
+        },
+        "chosen": "previous",
+        "seed": 42,
+        "goal": "safe",
+        "dataset": "inbox",
+        "priorCorrect": 42,
+        "validation": 48,
+        "test": {
+          "total": 48,
+          "correct": 42,
+          "score": 0.71875,
+          "accuracy": 0.875,
+          "errors": 1,
+          "review": 20,
+          "baseline": 0.5625,
+          "unknownSent": 1,
+          "unknown": 16,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 42,
+            "gained": 3,
+            "lost": 3,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 39,
+            "gained": 1,
+            "lost": 4,
+            "reason": "lost"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 43,
+            "gained": 3,
+            "lost": 2,
+            "reason": "lost"
+          }
+        ]
+      },
+      {
+        "cycle": 3,
+        "actions": {
+          "Echo": "tools_safe",
+          "Kip": "joined",
+          "Pip": "unseen",
+          "Mist": "rebalance",
+          "Zip": "focus",
+          "Drift": "rebalance"
+        },
+        "chosen": "Zip",
+        "seed": 42,
+        "goal": "safe",
+        "dataset": "tools",
+        "priorCorrect": 50,
+        "validation": 60,
+        "test": {
+          "total": 60,
+          "correct": 52,
+          "score": 0.375,
+          "accuracy": 0.8666666666666667,
+          "errors": 6,
+          "review": 17,
+          "baseline": 0.6666666666666666,
+          "unknownSent": 5,
+          "unknown": 20,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 44,
+            "gained": 4,
+            "lost": 10,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 54,
+            "gained": 4,
+            "lost": 0,
+            "reason": "promoted",
+            "probes": {
+              "typo": {
+                "before": 42,
+                "after": 45,
+                "total": 55
+              },
+              "spacing": {
+                "before": 45,
+                "after": 48,
+                "total": 56
+              },
+              "joined": {
+                "before": 49,
+                "after": 52,
+                "total": 60
+              },
+              "trim": {
+                "before": 47,
+                "after": 49,
+                "total": 60
+              }
+            }
+          },
+          {
+            "mode": "Mixed",
+            "correct": 47,
+            "gained": 3,
+            "lost": 6,
+            "reason": "lost"
+          }
+        ]
+      },
+      {
+        "cycle": 4,
+        "actions": {
+          "Echo": "travel_safe",
+          "Kip": "trim",
+          "Pip": "brief",
+          "Mist": "contrast",
+          "Zip": "contrast",
+          "Drift": "replay"
+        },
+        "chosen": "Drift",
+        "seed": 104771,
+        "goal": "safe",
+        "dataset": "travel",
+        "priorCorrect": 247,
+        "validation": 260,
+        "test": {
+          "total": 1240,
+          "correct": 1175,
+          "score": 0.7803333333333333,
+          "accuracy": 0.9475806451612904,
+          "errors": 43,
+          "review": 983,
+          "baseline": 0.9266129032258065,
+          "unknownSent": 39,
+          "unknown": 1000,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 248,
+            "gained": 3,
+            "lost": 2,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 241,
+            "gained": 0,
+            "lost": 6,
+            "reason": "lost"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 248,
+            "gained": 1,
+            "lost": 0,
+            "reason": "promoted",
+            "probes": {
+              "typo": {
+                "before": 207,
+                "after": 208,
+                "total": 226
+              },
+              "spacing": {
+                "before": 207,
+                "after": 208,
+                "total": 228
+              },
+              "joined": {
+                "before": 241,
+                "after": 241,
+                "total": 259
+              },
+              "trim": {
+                "before": 244,
+                "after": 246,
+                "total": 260
+              }
+            }
+          }
+        ]
+      },
+      {
+        "cycle": 5,
+        "actions": {
+          "Echo": "tools_safe",
+          "Kip": "trim",
+          "Pip": "brief",
+          "Mist": "contrast",
+          "Drift": "contrast",
+          "Zip": "refine"
+        },
+        "chosen": "previous",
+        "seed": 104771,
+        "goal": "safe",
+        "dataset": "tools",
+        "priorCorrect": 54,
+        "validation": 60,
+        "test": {
+          "total": 60,
+          "correct": 52,
+          "score": 0.375,
+          "accuracy": 0.8666666666666667,
+          "errors": 6,
+          "review": 17,
+          "baseline": 0.6666666666666666,
+          "unknownSent": 5,
+          "unknown": 20,
+          "fresh": false
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 43,
+            "gained": 2,
+            "lost": 13,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 54,
+            "gained": 0,
+            "lost": 0,
+            "reason": "flat"
+          },
+          {
+            "mode": "Mixed",
+            "correct": 53,
+            "gained": 1,
+            "lost": 2,
+            "reason": "lost"
+          }
+        ]
+      },
+      {
+        "cycle": 6,
+        "actions": {
+          "Echo": "inbox_balanced",
+          "Kip": "trim",
+          "Pip": "outside",
+          "Mist": "rebalance",
+          "Zip": "focus",
+          "Drift": "rebalance"
+        },
+        "chosen": "Zip",
+        "seed": 104771,
+        "goal": "balanced",
+        "dataset": "inbox",
+        "priorCorrect": 42,
+        "validation": 48,
+        "test": {
+          "total": 48,
+          "correct": 45,
+          "score": 0.75,
+          "accuracy": 0.9375,
+          "errors": 2,
+          "review": 16,
+          "baseline": 0.5625,
+          "unknownSent": 1,
+          "unknown": 16,
+          "fresh": true
+        },
+        "rows": [
+          {
+            "mode": "Words",
+            "correct": 40,
+            "gained": 1,
+            "lost": 3,
+            "reason": "lost"
+          },
+          {
+            "mode": "Pieces",
+            "correct": 44,
+            "gained": 2,
+            "lost": 0,
+            "reason": "promoted",
+            "probes": {
+              "typo": {
+                "before": 35,
+                "after": 36,
+                "total": 44
+              },
+              "spacing": {
+                "before": 34,
+                "after": 37,
+                "total": 41
+              },
+              "joined": {
+                "before": 40,
+                "after": 43,
+                "total": 48
+              },
+              "trim": {
+                "before": 42,
+                "after": 44,
+                "total": 48
+              }
+            }
+          },
+          {
+            "mode": "Mixed",
+            "correct": 41,
+            "gained": 1,
+            "lost": 2,
+            "reason": "lost"
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "travel": {
+      "scores": [
+        {
+          "total": 1240,
+          "correct": 1175,
+          "wrong": 4,
+          "unknownSent": 39,
+          "unknown": 1000,
+          "knownCorrect": 214,
+          "review": 983
+        },
+        {
+          "total": 1240,
+          "correct": 1175,
+          "wrong": 4,
+          "unknownSent": 39,
+          "unknown": 1000,
+          "knownCorrect": 214,
+          "review": 983
+        }
+      ],
+      "changed": [],
+      "field": {
+        "edition": "field-01",
+        "key": "travel",
+        "packSha256": "e5510d4a11fec6add472e5c991cbbdb11247443f8188a358e0ac61e28abe8db6",
+        "total": 24,
+        "inScope": 16,
+        "outside": 8,
+        "checkpoints": [
+          {
+            "sha256": "9c4220b870610cd3073284ed461581698062fd4bd64e53e0339f09d1fb87afb1",
+            "mode": "Mixed",
+            "cut": 0.5,
+            "correct": 11,
+            "routed": 4,
+            "wrong": 0,
+            "held": 12,
+            "falseForwards": 1
+          },
+          {
+            "sha256": "9c4220b870610cd3073284ed461581698062fd4bd64e53e0339f09d1fb87afb1",
+            "mode": "Mixed",
+            "cut": 0.5,
+            "correct": 11,
+            "routed": 4,
+            "wrong": 0,
+            "held": 12,
+            "falseForwards": 1
+          }
+        ],
+        "cases": [
+          {
+            "text": "Has the afternoon flight from Lisbon landed in Dublin yet?",
+            "expected": "flight_status",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Is the 6 a.m. departure to Seattle still on schedule?",
+            "expected": "flight_status",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "How many miles separate the ferry terminal and the old town?",
+            "expected": "distance",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Roughly how long is the drive from Denver to Boulder?",
+            "expected": "distance",
+            "routes": [
+              "distance",
+              "distance"
+            ]
+          },
+          {
+            "text": "The carousel stopped and my checked suitcase never showed up.",
+            "expected": "lost_luggage",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "The airline misplaced my duffel on the way to Oslo. Who can trace it?",
+            "expected": "lost_luggage",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Does a laptop bag count toward my carry-on allowance?",
+            "expected": "carry_on",
+            "routes": [
+              "carry_on",
+              "carry_on"
+            ]
+          },
+          {
+            "text": "What size backpack am I allowed to bring into the cabin?",
+            "expected": "carry_on",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Reserve a double room in Kyoto for two nights starting May 8.",
+            "expected": "book_hotel",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Find me a hotel with a vacancy near the marina this weekend.",
+            "expected": "book_hotel",
+            "routes": [
+              "book_hotel",
+              "book_hotel"
+            ]
+          },
+          {
+            "text": "Which turns should I take to reach the stadium from city hall?",
+            "expected": "directions",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Give me walking directions from the cathedral to the riverfront.",
+            "expected": "directions",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Find a one-way airfare to Austin from Boston for next Tuesday.",
+            "expected": "book_flight",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "I need two nonstop plane tickets from Rome to Athens in June.",
+            "expected": "book_flight",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Can I rent a station wagon in Edinburgh for the weekend?",
+            "expected": "car_rental",
+            "routes": [
+              "car_rental",
+              "car_rental"
+            ]
+          },
+          {
+            "text": "Arrange a rental van for six passengers at the Phoenix airport.",
+            "expected": "car_rental",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Can I order a vegetarian meal on my flight?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "How much will the airline charge to check a second suitcase?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "What time is breakfast served at my hotel?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Please reserve two seats on the overnight train to Paris.",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Do I need a tourist visa for a week in Vietnam?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Change the name printed on my boarding pass.",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "What’s the local time in Buenos Aires?",
+            "expected": "oos",
+            "routes": [
+              "distance",
+              "distance"
+            ]
+          },
+          {
+            "text": "Book a table near the airport for a party of five.",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          }
+        ]
+      }
+    },
+    "inbox": {
+      "scores": [
+        {
+          "total": 48,
+          "correct": 46,
+          "wrong": 0,
+          "unknownSent": 1,
+          "unknown": 16,
+          "knownCorrect": 31,
+          "review": 16
+        },
+        {
+          "total": 48,
+          "correct": 45,
+          "wrong": 1,
+          "unknownSent": 1,
+          "unknown": 16,
+          "knownCorrect": 30,
+          "review": 16
+        }
+      ],
+      "changed": [
+        {
+          "index": 18,
+          "expected": "returns",
+          "old": "returns",
+          "updated": "delivery"
+        },
+        {
+          "index": 37,
+          "expected": "oos",
+          "old": "returns",
+          "updated": "oos"
+        },
+        {
+          "index": 46,
+          "expected": "oos",
+          "old": "oos",
+          "updated": "returns"
+        }
+      ],
+      "field": {
+        "edition": "field-01",
+        "key": "inbox",
+        "packSha256": "e8f3e99bd46ab5c991e91878e81f2720362d3b1eccf3b9706974f60161d08a7f",
+        "total": 24,
+        "inScope": 16,
+        "outside": 8,
+        "checkpoints": [
+          {
+            "sha256": "54841935577cc553b44adc89fb60208d2b52f1749b8f2d84f8c5aa8cc4ea17cd",
+            "mode": "Mixed",
+            "cut": 0.45,
+            "correct": 18,
+            "routed": 12,
+            "wrong": 0,
+            "held": 4,
+            "falseForwards": 2
+          },
+          {
+            "sha256": "bd4e85183757eda0a29caa7ffe176c2af5051f3f0288c664055e1b23e17f4e25",
+            "mode": "Pieces",
+            "cut": 0.48,
+            "correct": 19,
+            "routed": 13,
+            "wrong": 1,
+            "held": 2,
+            "falseForwards": 2
+          }
+        ],
+        "cases": [
+          {
+            "text": "The price on my invoice is higher than the amount at checkout.",
+            "expected": "billing",
+            "routes": [
+              "billing",
+              "billing"
+            ]
+          },
+          {
+            "text": "Can I pay the balance in three installments?",
+            "expected": "billing",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "My bank shows two charges for a single order.",
+            "expected": "billing",
+            "routes": [
+              "billing",
+              "billing"
+            ]
+          },
+          {
+            "text": "Could you send an itemized receipt for yesterday’s purchase?",
+            "expected": "billing",
+            "routes": [
+              "oos",
+              "returns"
+            ]
+          },
+          {
+            "text": "The courier marked my parcel delivered but the porch is empty.",
+            "expected": "delivery",
+            "routes": [
+              "delivery",
+              "delivery"
+            ]
+          },
+          {
+            "text": "Can the driver leave my order at the front desk?",
+            "expected": "delivery",
+            "routes": [
+              "delivery",
+              "delivery"
+            ]
+          },
+          {
+            "text": "My tracking page hasn’t moved since Monday. Where’s the box?",
+            "expected": "delivery",
+            "routes": [
+              "oos",
+              "delivery"
+            ]
+          },
+          {
+            "text": "Please reroute the shipment to a pickup point.",
+            "expected": "delivery",
+            "routes": [
+              "delivery",
+              "delivery"
+            ]
+          },
+          {
+            "text": "These boots pinch. Can I swap them for a wider pair?",
+            "expected": "returns",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "I need a prepaid label to send this coat back.",
+            "expected": "returns",
+            "routes": [
+              "returns",
+              "returns"
+            ]
+          },
+          {
+            "text": "How many days do I have to return an unopened blender?",
+            "expected": "returns",
+            "routes": [
+              "returns",
+              "returns"
+            ]
+          },
+          {
+            "text": "The mug arrived in pieces. I’d like a replacement.",
+            "expected": "returns",
+            "routes": [
+              "returns",
+              "returns"
+            ]
+          },
+          {
+            "text": "The sign-in screen keeps rejecting my password.",
+            "expected": "access",
+            "routes": [
+              "access",
+              "access"
+            ]
+          },
+          {
+            "text": "I changed phones and now I can’t get past two-step verification.",
+            "expected": "access",
+            "routes": [
+              "access",
+              "access"
+            ]
+          },
+          {
+            "text": "Every time I try to log in, I get sent back to the login page.",
+            "expected": "access",
+            "routes": [
+              "access",
+              "access"
+            ]
+          },
+          {
+            "text": "Please unlock my account after too many failed attempts.",
+            "expected": "access",
+            "routes": [
+              "access",
+              "access"
+            ]
+          },
+          {
+            "text": "Do you carry these boots in half sizes?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Can I get a gift box and a handwritten note with my order?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "How do I unsubscribe from the weekly deals email?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Is the shop open for late shoppers on Fridays?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "When will the blue jacket be back in stock?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Where can I apply for a job as a delivery driver?",
+            "expected": "oos",
+            "routes": [
+              "delivery",
+              "delivery"
+            ]
+          },
+          {
+            "text": "What’s the return on a one-year savings bond?",
+            "expected": "oos",
+            "routes": [
+              "returns",
+              "returns"
+            ]
+          },
+          {
+            "text": "Can the blender jar go in the dishwasher?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          }
+        ]
+      }
+    },
+    "tools": {
+      "scores": [
+        {
+          "total": 60,
+          "correct": 50,
+          "wrong": 0,
+          "unknownSent": 5,
+          "unknown": 20,
+          "knownCorrect": 35,
+          "review": 20
+        },
+        {
+          "total": 60,
+          "correct": 52,
+          "wrong": 1,
+          "unknownSent": 5,
+          "unknown": 20,
+          "knownCorrect": 37,
+          "review": 17
+        }
+      ],
+      "changed": [
+        {
+          "index": 4,
+          "expected": "docs",
+          "old": "oos",
+          "updated": "docs"
+        },
+        {
+          "index": 11,
+          "expected": "releases",
+          "old": "oos",
+          "updated": "docs"
+        },
+        {
+          "index": 36,
+          "expected": "human",
+          "old": "oos",
+          "updated": "human"
+        }
+      ],
+      "field": {
+        "edition": "field-01",
+        "key": "tools",
+        "packSha256": "f88d7bf99ed27457ff22748f552278208a468cb283c75713f1ce3beebdf3e5eb",
+        "total": 24,
+        "inScope": 16,
+        "outside": 8,
+        "checkpoints": [
+          {
+            "sha256": "83135d79e584fa34963882785ab699c34717ebc7ff325c5935583c376bd618e8",
+            "mode": "Pieces",
+            "cut": 0.62,
+            "correct": 17,
+            "routed": 14,
+            "wrong": 0,
+            "held": 2,
+            "falseForwards": 5
+          },
+          {
+            "sha256": "279ec5878c2aad431bc6c49787554c1b45232807790e7e5ba51c6c809d5cafb9",
+            "mode": "Pieces",
+            "cut": 0.47,
+            "correct": 17,
+            "routed": 14,
+            "wrong": 0,
+            "held": 2,
+            "falseForwards": 5
+          }
+        ],
+        "cases": [
+          {
+            "text": "Which page explains how to import a CSV into the dashboard?",
+            "expected": "docs",
+            "routes": [
+              "docs",
+              "docs"
+            ]
+          },
+          {
+            "text": "I need a working example of the pagination options in the SDK.",
+            "expected": "docs",
+            "routes": [
+              "docs",
+              "docs"
+            ]
+          },
+          {
+            "text": "Point me to the reference for the export command.",
+            "expected": "docs",
+            "routes": [
+              "docs",
+              "docs"
+            ]
+          },
+          {
+            "text": "Is there a walkthrough for setting up the client on a shared machine?",
+            "expected": "docs",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Did the most recent patch fix the blurry icons on Windows?",
+            "expected": "releases",
+            "routes": [
+              "releases",
+              "releases"
+            ]
+          },
+          {
+            "text": "Which release first supported nested folders?",
+            "expected": "releases",
+            "routes": [
+              "releases",
+              "releases"
+            ]
+          },
+          {
+            "text": "I skipped two versions. What changed in the desktop app?",
+            "expected": "releases",
+            "routes": [
+              "releases",
+              "releases"
+            ]
+          },
+          {
+            "text": "Pull up the changelog for the March build.",
+            "expected": "releases",
+            "routes": [
+              "releases",
+              "releases"
+            ]
+          },
+          {
+            "text": "Everyone here is getting a 503 from the API. Any incident in progress?",
+            "expected": "status",
+            "routes": [
+              "status",
+              "status"
+            ]
+          },
+          {
+            "text": "Has the service recovered from this morning’s outage?",
+            "expected": "status",
+            "routes": [
+              "status",
+              "status"
+            ]
+          },
+          {
+            "text": "Check whether the file servers are online at the moment.",
+            "expected": "status",
+            "routes": [
+              "status",
+              "status"
+            ]
+          },
+          {
+            "text": "Uploads just stopped across three offices. Is the platform having trouble?",
+            "expected": "status",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Please put a support agent on this ticket.",
+            "expected": "human",
+            "routes": [
+              "human",
+              "human"
+            ]
+          },
+          {
+            "text": "I need a person to review the charge on my subscription.",
+            "expected": "human",
+            "routes": [
+              "human",
+              "human"
+            ]
+          },
+          {
+            "text": "Could someone from the team call me about my locked account?",
+            "expected": "human",
+            "routes": [
+              "human",
+              "human"
+            ]
+          },
+          {
+            "text": "Escalate my case to a supervisor, please.",
+            "expected": "human",
+            "routes": [
+              "human",
+              "human"
+            ]
+          },
+          {
+            "text": "Check the status of the parcel I mailed last week.",
+            "expected": "oos",
+            "routes": [
+              "status",
+              "status"
+            ]
+          },
+          {
+            "text": "When will the studio release the next episode?",
+            "expected": "oos",
+            "routes": [
+              "releases",
+              "releases"
+            ]
+          },
+          {
+            "text": "Help me write a quick start guide for our board game.",
+            "expected": "oos",
+            "routes": [
+              "docs",
+              "docs"
+            ]
+          },
+          {
+            "text": "What time does the support act go on stage tonight?",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Is the northbound train running on time today?",
+            "expected": "oos",
+            "routes": [
+              "status",
+              "status"
+            ]
+          },
+          {
+            "text": "Sort these receipts by month and add up the totals.",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          },
+          {
+            "text": "Translate the words “service outage” into Italian.",
+            "expected": "oos",
+            "routes": [
+              "status",
+              "status"
+            ]
+          },
+          {
+            "text": "Set a reminder to update my grocery list after lunch.",
+            "expected": "oos",
+            "routes": [
+              "oos",
+              "oos"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

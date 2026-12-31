@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<title>Spyrm · Generative training</title>
+<meta name="description" content="Fine-tune a small language model in the private Spyrm lab.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/generate.css">
+<script type="module" src="/generate.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" href="/"><i data-ic="arrow"></i><span data-text="lab"></span></a>
+  <a id="compose-link" href="/compose.html"><i data-ic="feather"></i>Echo Studio</a>
+  <a id="play-link" href="/playground.html" data-text="title">Playground</a>
+  <a href="/library" class="book-entry" aria-label="Echo Library" title="Echo Library"><i data-ic="book"></i><span>Library</span></a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+ <div class="lead">
+  <div>
+   <p class="local"><i data-ic="lock"></i><span data-text="privateLab"></span><span>· LoRA</span></p>
+   <h1 data-text="headline">Generative training</h1>
+   <p data-text="sub"></p>
+  </div>
+  <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+ </div>
+ <div id="workbench">
+  <section id="automatic" aria-labelledby="auto-heading">
+   <div class="test-head">
+    <div class="auto-title">
+     <h2 id="auto-heading" class="task"><i data-ic="pulse"></i><span data-text="autoTitle"></span></h2>
+     <span id="auto-phase" role="status"></span>
+    </div>
+    <div class="auto-actions">
+     <button id="cycle-next" disabled hidden><i data-ic="play"></i><span data-text="cycleNow"></span></button>
+     <button id="auto-toggle" class="select" disabled></button>
+    </div>
+   </div>
+   <div class="auto-context">
+    <strong id="auto-now"></strong>
+    <span id="auto-next"></span>
+   </div>
+   <p id="auto-error" role="alert" hidden></p>
+   <div id="auto-crew"></div>
+   <div id="lessons" hidden></div>
+   <div class="auto-footer">
+    <button id="auto-expand" aria-expanded="false" aria-controls="auto-details"><i data-ic="history"></i><span data-text="history"></span><i data-ic="down"></i></button>
+    <span id="auto-last"></span>
+   </div>
+   <div id="auto-details" hidden>
+    <div><h3 data-text="eventLog"></h3><div id="auto-log"></div></div>
+    <div><h3 data-text="outcomes"></h3><p class="note" data-text="beforeAfter"></p><div id="auto-outcomes"></div><p class="note" id="nll-info" data-text="lessonCopy" hidden></p></div>
+   </div>
+  </section>
+  <section id="edit" aria-labelledby="examples-heading">
+   <div class="test-head">
+    <h2 class="task" id="examples-heading"><span>01</span><span data-text="pairs"></span></h2>
+    <button id="format" aria-pressed="false"><i data-ic="code"></i>JSONL</button>
+   </div>
+   <p class="note" id="guide" data-text="guide"></p>
+   <div class="tabs">
+    <button id="train-tab" aria-pressed="true" aria-controls="editor"><span data-text="training"></span><span id="train-count"></span></button>
+    <button id="validation-tab" aria-pressed="false" aria-controls="editor"><span data-text="validation"></span><span id="validation-count"></span></button>
+   </div>
+   <div id="editor" aria-describedby="guide">
+    <div id="paired">
+     <div class="head"><span data-text="prompt"></span><span data-text="completion"></span></div>
+     <div id="examples"></div>
+     <button id="add"><i data-ic="plus"></i><span data-text="add"></span></button>
+    </div>
+    <div id="raw" hidden>
+     <textarea id="training" rows="12" dir="auto" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+     <textarea id="validation" rows="12" dir="auto" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" hidden></textarea>
+    </div>
+   </div>
+   <label class="select" id="personal-row" hidden>
+    <span data-text="backbone"></span>
+    <strong id="personal-label">SmolLM2 · 135M</strong><i data-ic="down"></i>
+    <select id="personal-model"></select>
+   </label>
+   <label class="select" id="device-row" hidden>
+    <i data-ic="cpu"></i><strong id="device-name"></strong><i data-ic="down"></i>
+    <select id="train-device" aria-label="CPU / GPU"></select>
+   </label>
+   <p class="note"><span id="personal-name">SmolLM2-135M-Instruct</span> · <span data-text="privacy"></span></p>
+   <p id="issue" role="alert" hidden></p>
+   <div class="actions">
+    <label class="select"><span data-text="epochs"></span><strong id="epoch-value">4</strong><i data-ic="down"></i><select id="epochs"></select></label>
+    <button class="primary" id="train" disabled><i data-ic="play"></i><span data-text="train"></span></button>
+   </div>
+  </section>
+  <div class="right">
+   <section id="measure" aria-labelledby="run-heading">
+    <div class="test-head">
+     <h2 id="run-heading" class="task"><span>02</span><span data-text="runs"></span></h2>
+     <button id="refresh"><i data-ic="reset"></i><span data-text="retry"></span></button>
+    </div>
+    <div class="base" id="base-name">SmolLM2-135M-Instruct</div>
+    <p id="notice" role="status"></p>
+    <div id="metrics" hidden>
+     <label class="select"><i data-ic="history"></i><span id="run-label"></span><i data-ic="down"></i><select id="run"></select></label>
+     <div class="line"><strong id="status" role="status"></strong><span id="epoch"></span></div>
+     <progress id="progress" value="0" max="1"></progress>
+     <div class="values">
+      <div><span data-text="lossLabel"></span><strong id="loss">—</strong></div>
+      <div><span data-text="validationLabel"></span><strong id="validation-loss">—</strong></div>
+     </div>
+     <div id="trend" hidden>
+      <svg viewBox="0 0 300 66" aria-hidden="true">
+       <path d="M4 5H296M4 33H296M4 61H296" stroke="var(--line)"/>
+       <polyline id="train-line" stroke="var(--ink)"/>
+       <polyline id="val-line" stroke="var(--b)"/>
+      </svg>
+      <div id="curve-values" class="note"></div>
+     </div>
+     <p class="note" id="split"></p>
+     <p class="note" data-text="hintLoss"></p>
+     <p id="fault" role="alert" hidden></p>
+     <button id="stop" hidden><i data-ic="stop"></i><span data-text="stop"></span></button>
+     <a id="export" download hidden><i data-ic="download"></i><span data-text="download"></span> LoRA</a>
+    </div>
+   </section>
+   <section id="try" aria-labelledby="try-heading">
+    <div class="test-head">
+     <h2 class="task" id="try-heading"><span>03</span><label for="prompt" data-text="try"></label></h2>
+     <button id="auto-sample" hidden><i data-ic="wave"></i><span data-text="sample"></span></button>
+    </div>
+    <div class="input">
+     <textarea id="prompt" maxlength="4096" rows="2" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+     <div class="tools">
+      <label class="budget"><span id="max-label"></span><i data-ic="down"></i><select id="max-tokens"></select></label>
+      <button id="predict" disabled><span data-text="generate"></span><i data-ic="arrow"></i></button></div>
+    </div>
+    <p class="note" id="reply-state" role="status"></p>
+    <pre id="output" dir="auto" role="status" hidden></pre>
+   </section>
+  </div>
+  <section id="compare" aria-labelledby="compare-heading">
+   <div class="test-head">
+    <h2 class="task" id="compare-heading"><span>04</span><span data-text="compare"></span></h2>
+    <div class="test-tools">
+     <label class="budget"><span id="test-label"></span><i data-ic="down"></i><select id="test-tokens" aria-describedby="test-budget"></select></label>
+     <button id="evaluate" class="primary" disabled><span data-text="evaluate"></span></button>
+    </div>
+   </div>
+   <p class="note" data-text="compareHint"></p>
+   <p id="test-budget" class="note"></p>
+   <details><summary><span data-text="cases"></span> · JSONL</summary>
+    <textarea id="cases" dir="auto" autocomplete="off" spellcheck="false" rows="5"></textarea>
+   </details>
+   <strong id="result" role="status"></strong>
+   <div id="breakdown"></div>
+  </section>
+ </div>
+</main>
+<template id="pair">
+ <div class="example">
+  <textarea maxlength="4096" rows="1" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" dir="auto"></textarea>
+  <textarea maxlength="4096" rows="1" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" dir="auto"></textarea>
+  <button class="remove"><i data-ic="x"></i></button>
+ </div>
+</template>
+</body>
+</html>

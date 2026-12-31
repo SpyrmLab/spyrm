@@ -1,0 +1,382 @@
+{
+  "questions": 270,
+  "controls": 270,
+  "baseline": {
+    "penalty": 0,
+    "cutoff": 0,
+    "exact": 129,
+    "cited": 144,
+    "returned": 219,
+    "unsupported": 59
+  },
+  "selected": {
+    "penalty": 0,
+    "cutoff": 3,
+    "exact": 124,
+    "cited": 139,
+    "returned": 202,
+    "unsupported": 41
+  },
+  "options": [
+    {
+      "penalty": 0,
+      "cutoff": 0,
+      "exact": 129,
+      "cited": 144,
+      "returned": 219,
+      "unsupported": 59
+    },
+    {
+      "penalty": 0,
+      "cutoff": 1,
+      "exact": 125,
+      "cited": 140,
+      "returned": 211,
+      "unsupported": 52
+    },
+    {
+      "penalty": 0,
+      "cutoff": 2,
+      "exact": 124,
+      "cited": 139,
+      "returned": 207,
+      "unsupported": 47
+    },
+    {
+      "penalty": 0,
+      "cutoff": 3,
+      "exact": 124,
+      "cited": 139,
+      "returned": 202,
+      "unsupported": 41
+    },
+    {
+      "penalty": 0,
+      "cutoff": 4,
+      "exact": 121,
+      "cited": 136,
+      "returned": 198,
+      "unsupported": 37
+    },
+    {
+      "penalty": 0,
+      "cutoff": 5,
+      "exact": 118,
+      "cited": 132,
+      "returned": 189,
+      "unsupported": 35
+    },
+    {
+      "penalty": 0,
+      "cutoff": 6,
+      "exact": 114,
+      "cited": 128,
+      "returned": 181,
+      "unsupported": 29
+    },
+    {
+      "penalty": 0,
+      "cutoff": 7,
+      "exact": 109,
+      "cited": 123,
+      "returned": 175,
+      "unsupported": 27
+    },
+    {
+      "penalty": 0,
+      "cutoff": 8,
+      "exact": 103,
+      "cited": 115,
+      "returned": 165,
+      "unsupported": 20
+    },
+    {
+      "penalty": 1,
+      "cutoff": 0,
+      "exact": 129,
+      "cited": 145,
+      "returned": 217,
+      "unsupported": 53
+    },
+    {
+      "penalty": 1,
+      "cutoff": 1,
+      "exact": 124,
+      "cited": 140,
+      "returned": 208,
+      "unsupported": 48
+    },
+    {
+      "penalty": 1,
+      "cutoff": 2,
+      "exact": 123,
+      "cited": 139,
+      "returned": 204,
+      "unsupported": 42
+    },
+    {
+      "penalty": 1,
+      "cutoff": 3,
+      "exact": 122,
+      "cited": 138,
+      "returned": 200,
+      "unsupported": 36
+    },
+    {
+      "penalty": 1,
+      "cutoff": 4,
+      "exact": 119,
+      "cited": 135,
+      "returned": 196,
+      "unsupported": 33
+    },
+    {
+      "penalty": 1,
+      "cutoff": 5,
+      "exact": 115,
+      "cited": 130,
+      "returned": 187,
+      "unsupported": 29
+    },
+    {
+      "penalty": 1,
+      "cutoff": 6,
+      "exact": 112,
+      "cited": 127,
+      "returned": 179,
+      "unsupported": 26
+    },
+    {
+      "penalty": 1,
+      "cutoff": 7,
+      "exact": 105,
+      "cited": 120,
+      "returned": 170,
+      "unsupported": 22
+    },
+    {
+      "penalty": 1,
+      "cutoff": 8,
+      "exact": 102,
+      "cited": 115,
+      "returned": 162,
+      "unsupported": 19
+    },
+    {
+      "penalty": 2,
+      "cutoff": 0,
+      "exact": 130,
+      "cited": 146,
+      "returned": 214,
+      "unsupported": 47
+    },
+    {
+      "penalty": 2,
+      "cutoff": 1,
+      "exact": 125,
+      "cited": 141,
+      "returned": 207,
+      "unsupported": 44
+    },
+    {
+      "penalty": 2,
+      "cutoff": 2,
+      "exact": 122,
+      "cited": 138,
+      "returned": 202,
+      "unsupported": 38
+    },
+    {
+      "penalty": 2,
+      "cutoff": 3,
+      "exact": 122,
+      "cited": 138,
+      "returned": 197,
+      "unsupported": 34
+    },
+    {
+      "penalty": 2,
+      "cutoff": 4,
+      "exact": 118,
+      "cited": 134,
+      "returned": 193,
+      "unsupported": 28
+    },
+    {
+      "penalty": 2,
+      "cutoff": 5,
+      "exact": 114,
+      "cited": 129,
+      "returned": 184,
+      "unsupported": 27
+    },
+    {
+      "penalty": 2,
+      "cutoff": 6,
+      "exact": 110,
+      "cited": 125,
+      "returned": 176,
+      "unsupported": 23
+    },
+    {
+      "penalty": 2,
+      "cutoff": 7,
+      "exact": 106,
+      "cited": 121,
+      "returned": 169,
+      "unsupported": 21
+    },
+    {
+      "penalty": 2,
+      "cutoff": 8,
+      "exact": 102,
+      "cited": 115,
+      "returned": 160,
+      "unsupported": 16
+    },
+    {
+      "penalty": 3,
+      "cutoff": 0,
+      "exact": 129,
+      "cited": 145,
+      "returned": 212,
+      "unsupported": 45
+    },
+    {
+      "penalty": 3,
+      "cutoff": 1,
+      "exact": 123,
+      "cited": 139,
+      "returned": 204,
+      "unsupported": 41
+    },
+    {
+      "penalty": 3,
+      "cutoff": 2,
+      "exact": 122,
+      "cited": 138,
+      "returned": 200,
+      "unsupported": 36
+    },
+    {
+      "penalty": 3,
+      "cutoff": 3,
+      "exact": 121,
+      "cited": 137,
+      "returned": 196,
+      "unsupported": 29
+    },
+    {
+      "penalty": 3,
+      "cutoff": 4,
+      "exact": 118,
+      "cited": 134,
+      "returned": 192,
+      "unsupported": 26
+    },
+    {
+      "penalty": 3,
+      "cutoff": 5,
+      "exact": 113,
+      "cited": 128,
+      "returned": 182,
+      "unsupported": 24
+    },
+    {
+      "penalty": 3,
+      "cutoff": 6,
+      "exact": 111,
+      "cited": 126,
+      "returned": 175,
+      "unsupported": 21
+    },
+    {
+      "penalty": 3,
+      "cutoff": 7,
+      "exact": 105,
+      "cited": 120,
+      "returned": 165,
+      "unsupported": 17
+    },
+    {
+      "penalty": 3,
+      "cutoff": 8,
+      "exact": 102,
+      "cited": 115,
+      "returned": 158,
+      "unsupported": 14
+    },
+    {
+      "penalty": 4,
+      "cutoff": 0,
+      "exact": 128,
+      "cited": 144,
+      "returned": 211,
+      "unsupported": 43
+    },
+    {
+      "penalty": 4,
+      "cutoff": 1,
+      "exact": 123,
+      "cited": 139,
+      "returned": 203,
+      "unsupported": 38
+    },
+    {
+      "penalty": 4,
+      "cutoff": 2,
+      "exact": 121,
+      "cited": 137,
+      "returned": 199,
+      "unsupported": 31
+    },
+    {
+      "penalty": 4,
+      "cutoff": 3,
+      "exact": 120,
+      "cited": 136,
+      "returned": 194,
+      "unsupported": 28
+    },
+    {
+      "penalty": 4,
+      "cutoff": 4,
+      "exact": 116,
+      "cited": 132,
+      "returned": 189,
+      "unsupported": 24
+    },
+    {
+      "penalty": 4,
+      "cutoff": 5,
+      "exact": 113,
+      "cited": 128,
+      "returned": 180,
+      "unsupported": 21
+    },
+    {
+      "penalty": 4,
+      "cutoff": 6,
+      "exact": 110,
+      "cited": 125,
+      "returned": 172,
+      "unsupported": 18
+    },
+    {
+      "penalty": 4,
+      "cutoff": 7,
+      "exact": 105,
+      "cited": 120,
+      "returned": 164,
+      "unsupported": 16
+    },
+    {
+      "penalty": 4,
+      "cutoff": 8,
+      "exact": 100,
+      "cited": 113,
+      "returned": 155,
+      "unsupported": 13
+    }
+  ]
+}

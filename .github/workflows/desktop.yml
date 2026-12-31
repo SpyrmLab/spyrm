@@ -1,0 +1,75 @@
+name: Desktop rehearsal
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Get pinned runtime archives
+        run: |
+          mkdir -p "$RUNNER_TEMP/node-releases"
+          python3 -B scripts/runtime-cache.py "$RUNNER_TEMP/node-releases"
+      - name: Inspect all six archives
+        run: |
+          python3 -B scripts/desktop.py "$RUNNER_TEMP/node-releases" out/release
+          npm run release:check -- out/release
+          python3 -B scripts/verify-desktop.py out/release "$RUNNER_TEMP/node-releases"
+      - name: Test the native host's bundled lab
+        run: |
+          case "$(uname -m)" in
+            arm64) ARCH=arm64 ;;
+            x86_64) ARCH=x64 ;;
+            *) exit 1 ;;
+          esac
+          unzip -q out/release/spyrm-*-mac-"$ARCH".zip -d "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          codesign --verify --deep --strict Spyrm.app
+          Spyrm.app/Contents/MacOS/node Spyrm.app/Contents/Resources/lab/desktop/start.mjs --check
+
+  native-session:
+    name: Host check · ${{ matrix.host }} · ${{ matrix.arch }}
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { host: macos-15, arch: arm64 }
+          - { host: macos-15-intel, arch: x64 }
+          - { host: ubuntu-24.04, arch: x64 }
+          - { host: ubuntu-24.04-arm, arch: arm64 }
+          - { host: windows-2025, arch: x64 }
+          - { host: windows-11-arm, arch: arm64 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: lab
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          architecture: ${{ matrix.arch }}
+          package-manager-cache: false
+      - name: Prepare a disposable source file for this host
+        run: git -C lab archive --format=zip --output=../spyrm-source.zip HEAD
+      - name: Check the requested architecture
+        run: node -e "if (process.arch !== '${{ matrix.arch }}' || !require('node:fs').existsSync('spyrm-source.zip')) process.exit(1)"
+      - name: Start a private lab, verify access and clean up
+        run: node lab/desktop/start.mjs --check
+      - name: Fit the example model
+        run: node lab/cli.mjs train tools --out first
+      - name: Load the example from disk
+        run: node lab/cli.mjs predict first "Show me the release notes"

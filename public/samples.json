@@ -1,0 +1,738 @@
+{
+  "format": 1,
+  "outputLanguage": "auto",
+  "model": "Qwen2.5-0.5B-Instruct",
+  "limit": 768,
+  "reviewer": "Qwen3.5-4B",
+  "reviewLimit": 768,
+  "rows": [
+    {
+      "name": "Echo",
+      "task": "writing",
+      "lang": "en",
+      "prompt": "Write a short story about the last light in an underwater city. Tell it in the first person, in two short paragraphs.",
+      "cycle": 55,
+      "selected": true,
+      "answers": [
+        {
+          "text": "In the last light of a city submerged beneath the waves, I, a submarine navigator, made a choice. I had to navigate through the maelstrom of the ocean, my heart racing with fear and excitement alike. The ship was battered and broken, its hull glistening with salt water and debris. I had to make a decision: should I risk my life to free myself or stay put and be crushed by the waves?\n\nI decided to stay put. The ship was sinking, its engines roared as it sank deeper into the ocean. The pressure was immense, and I knew that if I moved, I would be crushed by the waves. But I had to make this decision now or risk my life and be crushed by the ocean.\n\nAs I watched the ship sink, I felt a sense of loss and sadness. The city was gone, forever lost in the depths of the ocean. But I also felt a sense of purpose. This was my last chance to save myself and save those who were trapped in the city.\n\nI turned off my navigation system and lowered myself into the water. The water was cold and murky, but it was also alive with life. I swam through the water, my heart pounding in my chest as I tried to find a way out.\n\nFinally, I found a small opening in the water and pushed myself out. The world outside the ship was dark and dangerous, but I knew that I had to try. I swam towards the shore of the city, my heart pounding in my chest as fear threatened to consume me.\n\nAs I reached the shore, I saw a small boat. It was not mine, but it was still there. The city was gone, but the boat was still there. I swam towards it and boarded it, feeling a sense of relief wash over me.\n\nThe boat was empty, but it was still there. I swam towards the ship and lowered myself into it, feeling a sense of peace wash over me. The ship was broken and destroyed, but it had been saved.\n\nAs I boarded the ship, I felt a sense of loss and regret. But I also felt a sense of freedom and hope. The city was gone, but the ship was still there. And I knew that I would never be free again, but I knew that I would never be alone again.\n\nI swam towards the shore of the city and boarded the boat, feeling a sense of purpose wash over me. The boat was empty, but it was still there, waiting for me.",
+          "tokens": 509,
+          "clipped": false,
+          "words": 440,
+          "hash": "090a2eac5b3236929ca62e125c3632590aeac89b96e72f5501119b9d0385d61c"
+        },
+        {
+          "text": "In the last light of a city submerged beneath the sea, I, a submarine engineer, stood at the edge of the city's surface, a silent sentinel in the darkness. The city, once vibrant and bustling with life, now lay dormant, its once-luminous core turned to obscurity by the weight of its own decay.\n\nI watched as my colleagues began to disassemble the structures that had been built over the years. The steel hulls groaned under their own weight, their internal systems slowly shutting down. The lights that had illuminated our journey were now dim and silent, a testament to the city's ultimate state of collapse.\n\nAs I watched, a familiar figure emerged from the shadows. It was a young woman, her face obscured by her mask, but I could tell she was not alone. She approached me, her eyes searching for meaning in the darkness.\n\n\"Who are you?\" she asked, her voice low and gravelly.\n\n\"I'm an engineer,\" I replied, my voice steady despite the weight of my own presence. \"I'm here to help.\"\n\nShe nodded, her face turning more serious as she looked into my eyes. \"You're right. We need to find a way to break this city's silence.\"\n\nWe walked together, each step a step closer to the truth. The city's collapse was not just a matter of the past; it was the beginning of a new era, one that would leave no trace behind.\n\nAs we made our way through the ruins, I realized that the last light was not just a memory; it was a beacon of hope, a reminder that even in the darkest of times, there is still light to be found.",
+          "tokens": 338,
+          "clipped": false,
+          "words": 279,
+          "hash": "d608d9237fe748c76033caaed4807d2e39f3068d0955f85d6649fa8b10a749e4"
+        },
+        {
+          "text": "The bioluminescent algae on the coral walls of the Undercity finally stopped pulsing, their last rhythmic glow fading into the cold, pressurized black as the central reactor sputtered and died. I adjusted the seal on my helmet, the hiss of the air recyclers my only companion in the vast, silent tomb of the submerged metropolis, feeling the heavy weight of the city's final breath settle against my chest.\n\nA holographic flare flickered to life in the main atrium, casting a dying blue shadow over the skeletal remains of the grand amphitheater. I watched the final data stream dissolve into static, the last command to initiate the emergency buoyancy lift failing to register before the signal cut. There was no time to save the city, only to witness its end as the crushing weight of the ocean closed in, sealing the last light forever.",
+          "tokens": 177,
+          "clipped": false,
+          "words": 143,
+          "hash": "e5d7bbf77b8fff8c5379a0af2f39253ee67c009e77fd6594b4cf81fb8de99cc0"
+        }
+      ]
+    },
+    {
+      "name": "Pip",
+      "task": "lists",
+      "lang": "en",
+      "prompt": "List only the three stops on the afternoon ferry, separated by commas.\n\nThe morning ferry runs to Finch Pier and Sail Bay. The afternoon ferry serves North Key, Pelican Point and Reed Island.",
+      "cycle": 71,
+      "selected": true,
+      "answers": [
+        {
+          "text": "North Key, Pelican Point, Reed Island",
+          "tokens": 9,
+          "clipped": false,
+          "words": 6,
+          "hash": "36fbcf15bd651e3b1dfc811e816030bc613916c5ea397c610a57fa715e79683f"
+        },
+        {
+          "text": "North Key, Pelican Point, Reed Island",
+          "tokens": 9,
+          "clipped": false,
+          "words": 6,
+          "hash": "36fbcf15bd651e3b1dfc811e816030bc613916c5ea397c610a57fa715e79683f"
+        },
+        {
+          "text": "North Key, Pelican Point, Reed Island",
+          "tokens": 9,
+          "clipped": false,
+          "words": 6,
+          "hash": "36fbcf15bd651e3b1dfc811e816030bc613916c5ea397c610a57fa715e79683f"
+        }
+      ]
+    },
+    {
+      "name": "Mist",
+      "task": "brief",
+      "lang": "en",
+      "prompt": "Title: Harbour in Winter\nArtist: Elena Ash\nDate: 1964\nMedium: Ink on paper\nClassification: Drawing\n\nOutput one JSON object. Use keys \"year\" and \"work\" in that order for Date and Title. The year must be a number. Omit the artist.",
+      "cycle": 148,
+      "selected": false,
+      "answers": [
+        {
+          "text": "```json\n{\n  \"year\": 1964,\n  \"work\": \"Harbour in Winter\"\n}\n```",
+          "tokens": 26,
+          "clipped": false,
+          "words": 7,
+          "hash": "047bbdcc7df3d6708dbc67efb529f2e7e79845b155f9c47676ab6160d5f21aca"
+        },
+        {
+          "text": "```json\n{\n  \"year\": 1964,\n  \"work\": \"Harbour in Winter\"\n}\n```",
+          "tokens": 26,
+          "clipped": false,
+          "words": 7,
+          "hash": "047bbdcc7df3d6708dbc67efb529f2e7e79845b155f9c47676ab6160d5f21aca"
+        },
+        {
+          "text": "{\"year\": 1964, \"work\": \"Harbour in Winter\"}",
+          "tokens": 18,
+          "clipped": false,
+          "words": 6,
+          "hash": "18fee7c21a80f3cfabff966883f03e5464a1ce1b986672781600cfb5fb3d9198"
+        }
+      ]
+    },
+    {
+      "name": "Zip",
+      "task": "math",
+      "lang": "en",
+      "prompt": "A boat carries 6 boxes of 12 lanterns. At the first stop the crew unloads 18 lanterns. At the second stop they unload 9 more. How many lanterns are left on the boat?",
+      "cycle": 119,
+      "selected": true,
+      "answers": [
+        {
+          "text": "To solve this problem, we need to follow these steps:\n\n1. Calculate the total number of lanterns initially on the boat.\n2. Subtract the number of lanterns unloaded at the first stop from the total.\n3. Subtract the number of lanterns unloaded at the second stop from the remaining total.\n\nLet's go through each step in detail:\n\n1. **Calculate the total number of lanterns initially on the boat:**\n   - The boat carries 6 boxes, and each box contains 12 lanterns.\n   - Therefore, the total number of lanterns is \\(6 \\times 12 = 72\\).\n\n2. **Subtract the number of lanterns unloaded at the first stop:**\n   - At the first stop, the crew unloaded 18 lanterns.\n   - So, the number of lanterns left after the first stop is \\(72 - 18 = 54\\).\n\n3. **Subtract the number of lanterns unloaded at the second stop:**\n   - At the second stop, the crew unloaded 9 more lanterns.\n   - So, the number of lanterns left after the second stop is \\(54 - 9 = 45\\).\n\nTherefore, the number of lanterns left on the boat is \\(\\boxed{45}\\).",
+          "tokens": 270,
+          "clipped": false,
+          "words": 171,
+          "hash": "33c2e2449d63393c9448b37f68062b8a395af9f68aeb61c39870ffa047c01aed"
+        },
+        {
+          "text": "To solve the word problem, we need to follow these steps:\n\n1. Calculate the total number of lanterns initially on the boat.\n2. Subtract the number of lanterns unloaded at the first stop from the total.\n3. Subtract the number of lanterns unloaded at the second stop from the remaining total.\n\nLet's go through each step in detail:\n\n1. **Calculate the total number of lanterns initially on the boat:**\n   - The boat carries 6 boxes, and each box contains 12 lanterns.\n   - Therefore, the total number of lanterns is \\(6 \\times 12 = 72\\).\n\n2. **Subtract the number of lanterns unloaded at the first stop:**\n   - At the first stop, the crew unloaded 18 lanterns.\n   - So, the number of lanterns left after the first stop is \\(72 - 18 = 54\\).\n\n3. **Subtract the number of lanterns unloaded at the second stop:**\n   - At the second stop, the crew unloaded 9 more lanterns.\n   - So, the number of lanterns left after the second stop is \\(54 - 9 = 45\\).\n\nTherefore, the number of lanterns left on the boat is \\(\\boxed{45}\\).",
+          "tokens": 271,
+          "clipped": false,
+          "words": 172,
+          "hash": "c6648c9656631c0217c591859e85a3adeafb0b96f93900293623a6f413137ccc"
+        },
+        {
+          "text": "6 * 12 = 72\n72 - 18 = 54\n54 - 9 = 45\n45 lanterns",
+          "tokens": 35,
+          "clipped": false,
+          "words": 11,
+          "hash": "85315156e5f44b376f00a51ddf1dddef768b45f556872dfcfc8f52a6db26c246"
+        }
+      ]
+    },
+    {
+      "name": "Drift",
+      "task": "writing",
+      "lang": "en",
+      "prompt": "Write a short letter to a lighthouse keeper. Thank her for guiding your boat through the fog. Ask her one question about the light.",
+      "cycle": 44,
+      "selected": true,
+      "answers": [
+        {
+          "text": "Dear lighthouse keeper,\n\nI hope this letter finds you well. I am writing to express my gratitude for your unwavering guidance during a recent foggy evening. Your expertise and patience in navigating through the dark waters of the harbor have been invaluable, and I am truly grateful for your help.\n\nCould you please share with me one question that you feel would be helpful to the crew? Any insights or tips on navigating the waters would be greatly appreciated.\n\nThank you very much for your time and assistance. I look forward to our next meeting.\n\nBest regards,\n\n[Your Name]",
+          "tokens": 115,
+          "clipped": false,
+          "words": 99,
+          "hash": "7df9c0181ee87fed67ee6d4aa5df9109abba78cafcd07cf7ed93bf4c2f9e3a63"
+        },
+        {
+          "text": "Dear lighthouse keeper,\n\nI am writing to express my gratitude for your unwavering guidance and safety during our recent voyage. Your expertise and care in navigating through the treacherous waters of the fjord were invaluable, and I am immensely grateful for your assistance.\n\nCould you please share a brief observation or a piece of information about the lighthouse's light? It would be helpful to know if there are any particular details or features that you find particularly noteworthy or interesting.\n\nThank you for your time and assistance. I look forward to your reply.\n\nBest regards,\n\n[Your Name]",
+          "tokens": 116,
+          "clipped": false,
+          "words": 97,
+          "hash": "b13b7b37ebbc7eb161b4a665cbfb6d14902b95f9d65f1590abd91f470292cf56"
+        },
+        {
+          "text": "Dear lighthouse keeper,\n\nI am writing to thank you for guiding my boat through the fog. Could you tell me one thing about the light?\n\nI appreciate your help and look forward to your reply.",
+          "tokens": 42,
+          "clipped": false,
+          "words": 35,
+          "hash": "7ce7f6724c5af5be41bb2965d00a221423cd8429fe8494f12dfbd565b0b2f476"
+        }
+      ]
+    },
+    {
+      "name": "Kip",
+      "task": "dialogue",
+      "lang": "es",
+      "prompt": "En español, explica en tres frases por qué la Luna se ve diferente a lo largo del mes. Usa palabras sencillas.",
+      "cycle": 151,
+      "selected": false,
+      "answers": [
+        {
+          "text": "La Luna se ve diferente a lo largo del mes porque las estrellas que rodean a la Luna están en diferentes lugares en el cielo, lo que hace que su iluminación se vea en diferentes áreas.",
+          "tokens": 44,
+          "clipped": false,
+          "words": 36,
+          "hash": "2727ecf5b7059658e6ea6d10030a17a493f6d1e1c462963493017709c0084f57"
+        },
+        {
+          "text": "La Luna se ve diferente a lo largo del mes porque los planetas orbitan más rápido en el mismo día, lo que hace que su lente se vea más estrecha. Esto causa un fenómeno llamado \"la lente de la Luna\", en el que la luz desde la Luna se vea más intensa en ciertos días del mes, especialmente en primavera y verano, cuando el sol está más alto en el horizonte.",
+          "tokens": 96,
+          "clipped": false,
+          "words": 71,
+          "hash": "f77be6b0daa2f1d3a5071af6271026331533b92e1f26270f0f9c5675f6c17d46"
+        },
+        {
+          "text": "La Luna parece diferente porque la Tierra, la Luna y el Sol cambian su posición relativa durante el mes. Esto hace que la parte iluminada de la Luna que vemos desde nuestro planeta varíe constantemente. El ciclo completo de estas formas se llama luna nueva, luna creciente, luna llena y luna menguante.",
+          "tokens": 64,
+          "clipped": false,
+          "words": 52,
+          "hash": "a43b4c782e1068b383f630637f958c4f7369753b47ad75796e2bb86835721df7"
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "fingerprint": "107ef40c119e54a3c8c3876e8bc3ff5b569326481064816cbc4b6eb6197be1cf",
+    "inputs": 592,
+    "answers": 4144,
+    "runs": [
+      {
+        "name": "Base",
+        "weights": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "scores": {
+          "brief": {
+            "count": 112,
+            "metric": "format",
+            "passed": 0,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 112,
+            "strict": 0
+          },
+          "lists": {
+            "count": 32,
+            "metric": "exact",
+            "passed": 11,
+            "gained": 0,
+            "lost": 0,
+            "capped": 1,
+            "same": 32
+          },
+          "math": {
+            "count": 192,
+            "metric": "number",
+            "passed": 84,
+            "gained": 0,
+            "lost": 0,
+            "capped": 6,
+            "same": 192,
+            "strict": 0
+          },
+          "external": {
+            "count": 48,
+            "metric": "exact",
+            "passed": 6,
+            "gained": 0,
+            "lost": 0,
+            "capped": 18,
+            "same": 48
+          },
+          "reading": {
+            "count": 128,
+            "metric": "exact",
+            "passed": 48,
+            "gained": 0,
+            "lost": 0,
+            "capped": 5,
+            "same": 128
+          },
+          "writing": {
+            "count": 48,
+            "metric": "prose",
+            "passed": 46,
+            "gained": 0,
+            "lost": 0,
+            "capped": 1,
+            "same": 48,
+            "nll": 2.6639998456389167
+          },
+          "dialogue": {
+            "count": 32,
+            "metric": "prose",
+            "passed": 32,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 32,
+            "nll": 2.064480773532679
+          }
+        }
+      },
+      {
+        "name": "Echo",
+        "cycle": 55,
+        "selected": true,
+        "focus": "writing",
+        "weights": "63ecdbf9904e3903aeb31aa82cc6c90b681c5af176d22c30022e262e24292316",
+        "config": "8de259d97fb4488bbcb244de9f5743612bfaec04ce2ae158780fd6bee3801680",
+        "scores": {
+          "brief": {
+            "count": 112,
+            "metric": "format",
+            "passed": 64,
+            "gained": 64,
+            "lost": 0,
+            "capped": 0,
+            "same": 30,
+            "strict": 57
+          },
+          "lists": {
+            "count": 32,
+            "metric": "exact",
+            "passed": 12,
+            "gained": 1,
+            "lost": 0,
+            "capped": 1,
+            "same": 21
+          },
+          "math": {
+            "count": 192,
+            "metric": "number",
+            "passed": 84,
+            "gained": 10,
+            "lost": 10,
+            "capped": 7,
+            "same": 30,
+            "strict": 2
+          },
+          "external": {
+            "count": 48,
+            "metric": "exact",
+            "passed": 8,
+            "gained": 4,
+            "lost": 2,
+            "capped": 16,
+            "same": 3
+          },
+          "reading": {
+            "count": 128,
+            "metric": "exact",
+            "passed": 55,
+            "gained": 9,
+            "lost": 2,
+            "capped": 4,
+            "same": 101
+          },
+          "writing": {
+            "count": 48,
+            "metric": "prose",
+            "passed": 45,
+            "gained": 2,
+            "lost": 3,
+            "capped": 1,
+            "same": 1,
+            "nll": 2.619980981109339
+          },
+          "dialogue": {
+            "count": 32,
+            "metric": "prose",
+            "passed": 30,
+            "gained": 0,
+            "lost": 2,
+            "capped": 0,
+            "same": 1,
+            "nll": 2.020254190286502
+          }
+        }
+      },
+      {
+        "name": "Pip",
+        "cycle": 71,
+        "selected": true,
+        "focus": "lists",
+        "weights": "5fa23ea36dd390330748c0f636c74ac8d14c2476b919024e39a33dde5bde36b9",
+        "config": "8de259d97fb4488bbcb244de9f5743612bfaec04ce2ae158780fd6bee3801680",
+        "scores": {
+          "brief": {
+            "count": 112,
+            "metric": "format",
+            "passed": 64,
+            "gained": 64,
+            "lost": 0,
+            "capped": 0,
+            "same": 30,
+            "strict": 57
+          },
+          "lists": {
+            "count": 32,
+            "metric": "exact",
+            "passed": 12,
+            "gained": 1,
+            "lost": 0,
+            "capped": 1,
+            "same": 19
+          },
+          "math": {
+            "count": 192,
+            "metric": "number",
+            "passed": 87,
+            "gained": 15,
+            "lost": 12,
+            "capped": 4,
+            "same": 31,
+            "strict": 2
+          },
+          "external": {
+            "count": 48,
+            "metric": "exact",
+            "passed": 6,
+            "gained": 2,
+            "lost": 2,
+            "capped": 19,
+            "same": 4
+          },
+          "reading": {
+            "count": 128,
+            "metric": "exact",
+            "passed": 58,
+            "gained": 12,
+            "lost": 2,
+            "capped": 3,
+            "same": 96
+          },
+          "writing": {
+            "count": 48,
+            "metric": "prose",
+            "passed": 47,
+            "gained": 2,
+            "lost": 1,
+            "capped": 1,
+            "same": 0,
+            "nll": 2.616336071702683
+          },
+          "dialogue": {
+            "count": 32,
+            "metric": "prose",
+            "passed": 32,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 1,
+            "nll": 2.0190079535595626
+          }
+        }
+      },
+      {
+        "name": "Mist",
+        "cycle": 148,
+        "selected": false,
+        "focus": "brief",
+        "weights": "00ab121e4b62d47bff8f1e0486fcebe6f20f3484df75fed14656f0b182f11aa5",
+        "config": "8de259d97fb4488bbcb244de9f5743612bfaec04ce2ae158780fd6bee3801680",
+        "scores": {
+          "brief": {
+            "count": 112,
+            "metric": "format",
+            "passed": 1,
+            "gained": 1,
+            "lost": 0,
+            "capped": 0,
+            "same": 106,
+            "strict": 0
+          },
+          "lists": {
+            "count": 32,
+            "metric": "exact",
+            "passed": 11,
+            "gained": 0,
+            "lost": 0,
+            "capped": 1,
+            "same": 26
+          },
+          "math": {
+            "count": 192,
+            "metric": "number",
+            "passed": 82,
+            "gained": 10,
+            "lost": 12,
+            "capped": 6,
+            "same": 72,
+            "strict": 0
+          },
+          "external": {
+            "count": 48,
+            "metric": "exact",
+            "passed": 6,
+            "gained": 1,
+            "lost": 1,
+            "capped": 17,
+            "same": 18
+          },
+          "reading": {
+            "count": 128,
+            "metric": "exact",
+            "passed": 48,
+            "gained": 1,
+            "lost": 1,
+            "capped": 5,
+            "same": 120
+          },
+          "writing": {
+            "count": 48,
+            "metric": "prose",
+            "passed": 47,
+            "gained": 2,
+            "lost": 1,
+            "capped": 0,
+            "same": 2,
+            "nll": 2.6575528766037126
+          },
+          "dialogue": {
+            "count": 32,
+            "metric": "prose",
+            "passed": 32,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 5,
+            "nll": 2.062351531661522
+          }
+        }
+      },
+      {
+        "name": "Zip",
+        "cycle": 119,
+        "selected": true,
+        "focus": "math",
+        "weights": "88c3f6218ea62ff7d70d7fd61e424164abc77c0c7e7ba9c2ebd68a94973837ae",
+        "config": "8de259d97fb4488bbcb244de9f5743612bfaec04ce2ae158780fd6bee3801680",
+        "scores": {
+          "brief": {
+            "count": 112,
+            "metric": "format",
+            "passed": 53,
+            "gained": 53,
+            "lost": 0,
+            "capped": 0,
+            "same": 48,
+            "strict": 21
+          },
+          "lists": {
+            "count": 32,
+            "metric": "exact",
+            "passed": 12,
+            "gained": 1,
+            "lost": 0,
+            "capped": 2,
+            "same": 25
+          },
+          "math": {
+            "count": 192,
+            "metric": "number",
+            "passed": 83,
+            "gained": 12,
+            "lost": 13,
+            "capped": 6,
+            "same": 38,
+            "strict": 2
+          },
+          "external": {
+            "count": 48,
+            "metric": "exact",
+            "passed": 7,
+            "gained": 3,
+            "lost": 2,
+            "capped": 18,
+            "same": 6
+          },
+          "reading": {
+            "count": 128,
+            "metric": "exact",
+            "passed": 54,
+            "gained": 8,
+            "lost": 2,
+            "capped": 4,
+            "same": 102
+          },
+          "writing": {
+            "count": 48,
+            "metric": "prose",
+            "passed": 47,
+            "gained": 2,
+            "lost": 1,
+            "capped": 1,
+            "same": 1,
+            "nll": 2.635456063273485
+          },
+          "dialogue": {
+            "count": 32,
+            "metric": "prose",
+            "passed": 32,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 3,
+            "nll": 2.0369782909108514
+          }
+        }
+      },
+      {
+        "name": "Drift",
+        "cycle": 44,
+        "selected": true,
+        "focus": "writing",
+        "weights": "92847dccd2d6eefd10d85495a3760f9d2c84b95bd60c4869662800dfdaecffbf",
+        "config": "8de259d97fb4488bbcb244de9f5743612bfaec04ce2ae158780fd6bee3801680",
+        "scores": {
+          "brief": {
+            "count": 112,
+            "metric": "format",
+            "passed": 1,
+            "gained": 1,
+            "lost": 0,
+            "capped": 0,
+            "same": 100,
+            "strict": 0
+          },
+          "lists": {
+            "count": 32,
+            "metric": "exact",
+            "passed": 12,
+            "gained": 1,
+            "lost": 0,
+            "capped": 1,
+            "same": 24
+          },
+          "math": {
+            "count": 192,
+            "metric": "number",
+            "passed": 84,
+            "gained": 10,
+            "lost": 10,
+            "capped": 6,
+            "same": 54,
+            "strict": 0
+          },
+          "external": {
+            "count": 48,
+            "metric": "exact",
+            "passed": 6,
+            "gained": 1,
+            "lost": 1,
+            "capped": 18,
+            "same": 10
+          },
+          "reading": {
+            "count": 128,
+            "metric": "exact",
+            "passed": 48,
+            "gained": 3,
+            "lost": 3,
+            "capped": 4,
+            "same": 112
+          },
+          "writing": {
+            "count": 48,
+            "metric": "prose",
+            "passed": 48,
+            "gained": 2,
+            "lost": 0,
+            "capped": 2,
+            "same": 1,
+            "nll": 2.628724516422377
+          },
+          "dialogue": {
+            "count": 32,
+            "metric": "prose",
+            "passed": 32,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 2,
+            "nll": 2.0377377982395304
+          }
+        }
+      },
+      {
+        "name": "Kip",
+        "cycle": 151,
+        "selected": false,
+        "focus": "dialogue",
+        "weights": "6e33e711826d2c21580b5a3607c84f9f8276d1c48495a1ede2615707f5b84820",
+        "config": "8de259d97fb4488bbcb244de9f5743612bfaec04ce2ae158780fd6bee3801680",
+        "scores": {
+          "brief": {
+            "count": 112,
+            "metric": "format",
+            "passed": 0,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 107,
+            "strict": 0
+          },
+          "lists": {
+            "count": 32,
+            "metric": "exact",
+            "passed": 11,
+            "gained": 0,
+            "lost": 0,
+            "capped": 1,
+            "same": 28
+          },
+          "math": {
+            "count": 192,
+            "metric": "number",
+            "passed": 90,
+            "gained": 12,
+            "lost": 6,
+            "capped": 5,
+            "same": 64,
+            "strict": 0
+          },
+          "external": {
+            "count": 48,
+            "metric": "exact",
+            "passed": 5,
+            "gained": 0,
+            "lost": 1,
+            "capped": 16,
+            "same": 12
+          },
+          "reading": {
+            "count": 128,
+            "metric": "exact",
+            "passed": 49,
+            "gained": 2,
+            "lost": 1,
+            "capped": 5,
+            "same": 119
+          },
+          "writing": {
+            "count": 48,
+            "metric": "prose",
+            "passed": 47,
+            "gained": 2,
+            "lost": 1,
+            "capped": 1,
+            "same": 2,
+            "nll": 2.6576869523634605
+          },
+          "dialogue": {
+            "count": 32,
+            "metric": "prose",
+            "passed": 32,
+            "gained": 0,
+            "lost": 0,
+            "capped": 0,
+            "same": 4,
+            "nll": 2.0571822734034524
+          }
+        }
+      }
+    ]
+  }
+}

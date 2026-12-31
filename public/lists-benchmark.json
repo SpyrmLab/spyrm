@@ -1,0 +1,1528 @@
+{
+  "format": 1,
+  "task": "lists",
+  "model": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "pythia": "04020392c7a817b6311912d6ad229c1c6ff83e9e",
+  "lessons": "ba3348703b3f07f44d49c55147313c8a3a81d66c2ed0da738d1f985a9017ac36",
+  "recipe": {
+    "batch": 2,
+    "epochs": 1,
+    "rate": 0.000075,
+    "window": 432,
+    "limit": 192
+  },
+  "seeds": [
+    42,
+    91
+  ],
+  "differences": [
+    {
+      "task": "extracted",
+      "metric": "exact",
+      "n": 16,
+      "delta": -0.03125,
+      "low": -0.09375,
+      "high": 0
+    },
+    {
+      "task": "formatted",
+      "metric": "exact",
+      "n": 16,
+      "delta": -0.0625,
+      "low": -0.15625,
+      "high": 0
+    }
+  ],
+  "matched": 32,
+  "total": 32,
+  "training": [
+    {
+      "task": "lists",
+      "seed": 42,
+      "engine": "spyrm",
+      "checkpoint": "f19cabd2943104ee65d62341d00aa6608e092b84a447b46f285a72eda1f9c387",
+      "trainSeconds": 85.114,
+      "selectedStep": 64,
+      "initial": 2.034486325236483,
+      "validation": 1.9579316141683345
+    },
+    {
+      "task": "lists",
+      "seed": 42,
+      "engine": "pythia",
+      "checkpoint": "94d4ce88de2f110bcea4c4fab42591615554ba2d2ca551cad9d5ab29b76ac81f",
+      "trainSeconds": 425.378,
+      "selectedStep": 64,
+      "initial": 2.0344719886779785,
+      "validation": 1.9544798135757446
+    },
+    {
+      "task": "lists",
+      "seed": 91,
+      "engine": "spyrm",
+      "checkpoint": "e0c1d5454162fe0f355e95b11293b259dfe6dcdc0f5d550ebd4e953993de71da",
+      "trainSeconds": 129.441,
+      "selectedStep": 64,
+      "initial": 2.034486325236483,
+      "validation": 1.9597750667245375
+    },
+    {
+      "task": "lists",
+      "seed": 91,
+      "engine": "pythia",
+      "checkpoint": "bd1ba3e1da4aaf1565a76476900137dc157e103093571a24bf6eb7a02b6b3513",
+      "trainSeconds": 463.353,
+      "selectedStep": 64,
+      "initial": 2.0344719886779785,
+      "validation": 1.9609200954437256
+    }
+  ],
+  "results": [
+    {
+      "engine": "spyrm",
+      "seed": 0,
+      "checkpoint": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "summary": {
+        "extracted": {
+          "passed": 5,
+          "total": 16
+        },
+        "formatted": {
+          "passed": 6,
+          "total": 16
+        }
+      },
+      "cases": [
+        {
+          "id": "dolly-list-1825",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "113941fff458875b6e895ee494e33cc77aaa5f4f712db6e96f4bd80c51987c70",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2514",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "5120f74b34a9052176bf48e51e690f985d64af07a643491562f9f8c9aeb9f942",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-3865",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "f970caece106ba7fb4e07beb23f1d533ea780ad25f1b142fa25c00953f6ed73b",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4517",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "659ee78dc2a69accacca9a526b029f2aa626c7ba7cc06649d4f5056e5d10acca",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4663",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0fbaebbd696da99624c56bd5367798fab05206ffa9abb7fd9c6cc86886aed486",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12844",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "3d9bbeb0c36173eac126a2f578c263c8cdb35dcc3e21b65f70501b6419d5d284",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-5974",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "a07685ae2eda63eff66d71d81e2148892315c88c248fa18d4a9d3be095156361",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-13172",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "6486f349f43b6eae3ff0cdfacb77168c09e7d0425da00d69741963d65334b5ea",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8376",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "74ee820c282182671939c97fa6dce296c71264c234c6fd26ec51ebb627f77ffa",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-93",
+          "group": "formatted",
+          "mode": "meters",
+          "hash": "8812a621f58f1d12d6000b83812345bf7a1c3a165f53bd60ee8250480fe11e2e",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-9237",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "44d7669045edea9e297aa3217ec04f0c99933ad37fd71b7c42d8965b916fabbb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4874",
+          "group": "formatted",
+          "mode": "capitals",
+          "hash": "d8d222564f5e4eec64bb65e4d3c225e7061cc01691859dd88c963dc51368b9a6",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12278",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "9142471780659c4a36e857951a5703b66577bfdb3f00945635c70fcf59fe0cd2",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1634",
+          "group": "formatted",
+          "mode": "dashes",
+          "hash": "58a9008b52845c8b7c436b6c45385db8b067b90466d6ca347b94bf597a5323b8",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12862",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "903d3b47516fb00c3828271736d93b0e3f46fab693c2efe22c767988456f8e05",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2611",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "3e8bcf2777c90c31e5726f0afa00064223e9bd21435499582386274f3579afc3",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14509",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "7da722765c49c5dd58869cd36225bf8782f89df7a656616a17b6d42e98e13261",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4814",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "493d3f1ef709af92bff021f39de5e1111ec13af6fe5c174db8728b1267c9ed92",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8861",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0b9a6f2014c99748105480a3e105ea1f285246a232282ff040300142fcea0db0",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8353",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "40a77b06272aee9f4b9c8e430ced70345142193fa12a1ca7cbfdf5599dbf9f98",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1502",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "0fc7e6b0b3a53ef28ef728a8717d968db0219e7c47b0e1c2b0fd1b446c12b94c",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-98",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "eb2b36a44e9c6eac763ab2db04851b4ac0cd746956d9e3ab26086074ae8b8833",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4319",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "bd0508b2ce0eec000f93699bc2074113ed2a0496b865879d4f2352e34d99beb1",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-1340",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "adaf15a7bb2c0a5088c6977aad12de828ea5168cc0c3cdc4da899245ffc67716",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7132",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "0165aee76fa616f12a0f482e19f50412dd389c80c3c4fa1913a7a7204686268a",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7397",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "233c4992a113c64c07cd7aa898ad629e3056f984f67fe16e16966bc22f484acb",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12896",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "18a4b87b041ce557af0d2633ba448d9f2979dba87e05000a04be1178b8cbf66b",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-8936",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "a55c62112656f3542cc015d8698d19dad2765263e1120d0b6bbdb9fdac94fdc3",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14768",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "35f43563b786cc43ccf0e4ca615be49507d3fa5704ba4727f304e5e6623368aa",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2919",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "0b59800b38d586b6a4ac5baa3335a834065993a1d16f2acd2529c49d7e93f9e0",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12833",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "145feeacaa5ae1075c04e3b993b5b86fc863c235a9a330fb7d4fbe471ca32a97",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2404",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "cb731d3eefd0fd9d08f4016eec4713e54648991ead9d126c098277f0338ef737",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "engine": "pythia",
+      "seed": 0,
+      "checkpoint": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "summary": {
+        "extracted": {
+          "passed": 5,
+          "total": 16
+        },
+        "formatted": {
+          "passed": 6,
+          "total": 16
+        }
+      },
+      "cases": [
+        {
+          "id": "dolly-list-1825",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "113941fff458875b6e895ee494e33cc77aaa5f4f712db6e96f4bd80c51987c70",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2514",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "5120f74b34a9052176bf48e51e690f985d64af07a643491562f9f8c9aeb9f942",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-3865",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "f970caece106ba7fb4e07beb23f1d533ea780ad25f1b142fa25c00953f6ed73b",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4517",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "659ee78dc2a69accacca9a526b029f2aa626c7ba7cc06649d4f5056e5d10acca",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4663",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0fbaebbd696da99624c56bd5367798fab05206ffa9abb7fd9c6cc86886aed486",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12844",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "3d9bbeb0c36173eac126a2f578c263c8cdb35dcc3e21b65f70501b6419d5d284",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-5974",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "a07685ae2eda63eff66d71d81e2148892315c88c248fa18d4a9d3be095156361",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-13172",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "6486f349f43b6eae3ff0cdfacb77168c09e7d0425da00d69741963d65334b5ea",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8376",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "74ee820c282182671939c97fa6dce296c71264c234c6fd26ec51ebb627f77ffa",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-93",
+          "group": "formatted",
+          "mode": "meters",
+          "hash": "8812a621f58f1d12d6000b83812345bf7a1c3a165f53bd60ee8250480fe11e2e",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-9237",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "44d7669045edea9e297aa3217ec04f0c99933ad37fd71b7c42d8965b916fabbb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4874",
+          "group": "formatted",
+          "mode": "capitals",
+          "hash": "d8d222564f5e4eec64bb65e4d3c225e7061cc01691859dd88c963dc51368b9a6",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12278",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "9142471780659c4a36e857951a5703b66577bfdb3f00945635c70fcf59fe0cd2",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1634",
+          "group": "formatted",
+          "mode": "dashes",
+          "hash": "58a9008b52845c8b7c436b6c45385db8b067b90466d6ca347b94bf597a5323b8",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12862",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "903d3b47516fb00c3828271736d93b0e3f46fab693c2efe22c767988456f8e05",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2611",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "3e8bcf2777c90c31e5726f0afa00064223e9bd21435499582386274f3579afc3",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14509",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "7da722765c49c5dd58869cd36225bf8782f89df7a656616a17b6d42e98e13261",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4814",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "493d3f1ef709af92bff021f39de5e1111ec13af6fe5c174db8728b1267c9ed92",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8861",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0b9a6f2014c99748105480a3e105ea1f285246a232282ff040300142fcea0db0",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8353",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "40a77b06272aee9f4b9c8e430ced70345142193fa12a1ca7cbfdf5599dbf9f98",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1502",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "0fc7e6b0b3a53ef28ef728a8717d968db0219e7c47b0e1c2b0fd1b446c12b94c",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-98",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "eb2b36a44e9c6eac763ab2db04851b4ac0cd746956d9e3ab26086074ae8b8833",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4319",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "bd0508b2ce0eec000f93699bc2074113ed2a0496b865879d4f2352e34d99beb1",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-1340",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "adaf15a7bb2c0a5088c6977aad12de828ea5168cc0c3cdc4da899245ffc67716",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7132",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "0165aee76fa616f12a0f482e19f50412dd389c80c3c4fa1913a7a7204686268a",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7397",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "233c4992a113c64c07cd7aa898ad629e3056f984f67fe16e16966bc22f484acb",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12896",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "18a4b87b041ce557af0d2633ba448d9f2979dba87e05000a04be1178b8cbf66b",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-8936",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "a55c62112656f3542cc015d8698d19dad2765263e1120d0b6bbdb9fdac94fdc3",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14768",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "35f43563b786cc43ccf0e4ca615be49507d3fa5704ba4727f304e5e6623368aa",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2919",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "0b59800b38d586b6a4ac5baa3335a834065993a1d16f2acd2529c49d7e93f9e0",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12833",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "145feeacaa5ae1075c04e3b993b5b86fc863c235a9a330fb7d4fbe471ca32a97",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2404",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "cb731d3eefd0fd9d08f4016eec4713e54648991ead9d126c098277f0338ef737",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "engine": "spyrm",
+      "seed": 42,
+      "checkpoint": "f19cabd2943104ee65d62341d00aa6608e092b84a447b46f285a72eda1f9c387",
+      "summary": {
+        "extracted": {
+          "passed": 5,
+          "total": 16
+        },
+        "formatted": {
+          "passed": 9,
+          "total": 16
+        }
+      },
+      "cases": [
+        {
+          "id": "dolly-list-1825",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "113941fff458875b6e895ee494e33cc77aaa5f4f712db6e96f4bd80c51987c70",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2514",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "5120f74b34a9052176bf48e51e690f985d64af07a643491562f9f8c9aeb9f942",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-3865",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "f970caece106ba7fb4e07beb23f1d533ea780ad25f1b142fa25c00953f6ed73b",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4517",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "659ee78dc2a69accacca9a526b029f2aa626c7ba7cc06649d4f5056e5d10acca",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4663",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0fbaebbd696da99624c56bd5367798fab05206ffa9abb7fd9c6cc86886aed486",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12844",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "3d9bbeb0c36173eac126a2f578c263c8cdb35dcc3e21b65f70501b6419d5d284",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-5974",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "ad6f75b6773780e2d341ff44f6c724cba7e6d729aa79110b63f5ab1607a0326a",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-13172",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "f760b3f8cf24376994b96c7ba98d81d9d62323a96ca3a2fdc3d86e60359a6db5",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8376",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "4c9a3e8a15dbd02770a58002186a077d0ba7763a2ffe09df504582a7a2ed9dd4",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-93",
+          "group": "formatted",
+          "mode": "meters",
+          "hash": "76c9c7598de6f2e410f1bcdda1137159bd3995689fe5dd667bf914719381eeb5",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-9237",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "44d7669045edea9e297aa3217ec04f0c99933ad37fd71b7c42d8965b916fabbb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4874",
+          "group": "formatted",
+          "mode": "capitals",
+          "hash": "e88b9a180534dc4abd15b33ce49a4318ef2bbfc8a9e9876862975b3cbd05006f",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12278",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "9142471780659c4a36e857951a5703b66577bfdb3f00945635c70fcf59fe0cd2",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1634",
+          "group": "formatted",
+          "mode": "dashes",
+          "hash": "1f0abf942099b8a4cfb271152f538ee5e69cbe0b6e92279b3edc0af3b1bfe01d",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12862",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "903d3b47516fb00c3828271736d93b0e3f46fab693c2efe22c767988456f8e05",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2611",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "e89a2695fb64d9494e02e51684f667dfb6b322b481ca3d0257fc4ec029e45f58",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14509",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "7da722765c49c5dd58869cd36225bf8782f89df7a656616a17b6d42e98e13261",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4814",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "8edf1d3843e5d7cce406dff63a42caed3f433913c92ae66da5fb98cb97a92346",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8861",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0b9a6f2014c99748105480a3e105ea1f285246a232282ff040300142fcea0db0",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8353",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "10e1f63cf468923e845bf467f0a043d8273373675633645a19db4bed2f767dcd",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1502",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "61035b7007789393ce4fdeea5e17973bf79139ecce9790461679ebdc2f66f620",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-98",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "80859bd043e8e9c5eed9cba71818534aae43f443c9817fa36ef275ba2c0e81c8",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4319",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "7de12e13eecb3997a0240ac4e7c9e98a70262b6cfb6bbb0680d40f63f98e259c",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-1340",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "c96d163019298ca8bbdae0b7f535ca07432732aa5d88f5f1ff2334c3a1715f8c",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7132",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "d00dd578577544e34512595e2ef0057be35993e16184ec575f964b9238bc1f32",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7397",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "294aaa68334f1eed8fc5acc2ab0c280b9280f2852a55cfeb47fa25f23bb54ce8",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12896",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "18a4b87b041ce557af0d2633ba448d9f2979dba87e05000a04be1178b8cbf66b",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-8936",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "dcd910fac1ea701d052c62eb37dbf2eaee924a24ccf03617394396fba226c037",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14768",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "4f362b9855a2044b38dd5c86a3b116e61ce1d651120fa28ef022ed8f793c2110",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2919",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "27e04dcefecc8eac6a6dadb40d8b4125852d0087c790dd38ec9998bc8b2bbf5d",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12833",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "a2a9aed51be831f69a7a301d51e27a6a197bbff72d2122846d2cac969b926794",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2404",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "bb5c97a33b378df15db0046796229664a3263e63dfba04b1362ed2de04fd6049",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "engine": "pythia",
+      "seed": 42,
+      "checkpoint": "94d4ce88de2f110bcea4c4fab42591615554ba2d2ca551cad9d5ab29b76ac81f",
+      "summary": {
+        "extracted": {
+          "passed": 6,
+          "total": 16
+        },
+        "formatted": {
+          "passed": 9,
+          "total": 16
+        }
+      },
+      "cases": [
+        {
+          "id": "dolly-list-1825",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "113941fff458875b6e895ee494e33cc77aaa5f4f712db6e96f4bd80c51987c70",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2514",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "5120f74b34a9052176bf48e51e690f985d64af07a643491562f9f8c9aeb9f942",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-3865",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "f970caece106ba7fb4e07beb23f1d533ea780ad25f1b142fa25c00953f6ed73b",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4517",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "659ee78dc2a69accacca9a526b029f2aa626c7ba7cc06649d4f5056e5d10acca",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4663",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0fbaebbd696da99624c56bd5367798fab05206ffa9abb7fd9c6cc86886aed486",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12844",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "3d9bbeb0c36173eac126a2f578c263c8cdb35dcc3e21b65f70501b6419d5d284",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-5974",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "ad6f75b6773780e2d341ff44f6c724cba7e6d729aa79110b63f5ab1607a0326a",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-13172",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "f760b3f8cf24376994b96c7ba98d81d9d62323a96ca3a2fdc3d86e60359a6db5",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8376",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "4c9a3e8a15dbd02770a58002186a077d0ba7763a2ffe09df504582a7a2ed9dd4",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-93",
+          "group": "formatted",
+          "mode": "meters",
+          "hash": "76c9c7598de6f2e410f1bcdda1137159bd3995689fe5dd667bf914719381eeb5",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-9237",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "44d7669045edea9e297aa3217ec04f0c99933ad37fd71b7c42d8965b916fabbb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4874",
+          "group": "formatted",
+          "mode": "capitals",
+          "hash": "e88b9a180534dc4abd15b33ce49a4318ef2bbfc8a9e9876862975b3cbd05006f",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12278",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "9142471780659c4a36e857951a5703b66577bfdb3f00945635c70fcf59fe0cd2",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1634",
+          "group": "formatted",
+          "mode": "dashes",
+          "hash": "1f0abf942099b8a4cfb271152f538ee5e69cbe0b6e92279b3edc0af3b1bfe01d",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12862",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "903d3b47516fb00c3828271736d93b0e3f46fab693c2efe22c767988456f8e05",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2611",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "e89a2695fb64d9494e02e51684f667dfb6b322b481ca3d0257fc4ec029e45f58",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14509",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "7da722765c49c5dd58869cd36225bf8782f89df7a656616a17b6d42e98e13261",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4814",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "12b896eaf15732b4f8740bb7f95ae267a738c5f3f22567d535f7bb476d9cdb06",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8861",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0b9a6f2014c99748105480a3e105ea1f285246a232282ff040300142fcea0db0",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8353",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "10e1f63cf468923e845bf467f0a043d8273373675633645a19db4bed2f767dcd",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1502",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "61035b7007789393ce4fdeea5e17973bf79139ecce9790461679ebdc2f66f620",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-98",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "80859bd043e8e9c5eed9cba71818534aae43f443c9817fa36ef275ba2c0e81c8",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4319",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "7de12e13eecb3997a0240ac4e7c9e98a70262b6cfb6bbb0680d40f63f98e259c",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-1340",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "8247402666b83e560c69e33c0060582e08fa0125e64d3473976d4cb2c621ec7e",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7132",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "4170c2026ef5cd6040d902dcb7f8a8349cbc14debbaff6c5b47ae62dd7fb7227",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7397",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "294aaa68334f1eed8fc5acc2ab0c280b9280f2852a55cfeb47fa25f23bb54ce8",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12896",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "0900ba8d86903a39ef8dce96953dcb1c44b588fda62508c79b9ac06c5fbf0bfe",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8936",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "dcd910fac1ea701d052c62eb37dbf2eaee924a24ccf03617394396fba226c037",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14768",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "4f362b9855a2044b38dd5c86a3b116e61ce1d651120fa28ef022ed8f793c2110",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2919",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "9b6eb76c662915b57da014c3de637272697c4b7474307265a260acb288be24a7",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12833",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "cd9a9800fa35f746bf30f3ad41e10c4db61c76c02f39b232c2fc16723c14a185",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2404",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "bb5c97a33b378df15db0046796229664a3263e63dfba04b1362ed2de04fd6049",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "engine": "spyrm",
+      "seed": 91,
+      "checkpoint": "e0c1d5454162fe0f355e95b11293b259dfe6dcdc0f5d550ebd4e953993de71da",
+      "summary": {
+        "extracted": {
+          "passed": 5,
+          "total": 16
+        },
+        "formatted": {
+          "passed": 10,
+          "total": 16
+        }
+      },
+      "cases": [
+        {
+          "id": "dolly-list-1825",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "113941fff458875b6e895ee494e33cc77aaa5f4f712db6e96f4bd80c51987c70",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2514",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "5120f74b34a9052176bf48e51e690f985d64af07a643491562f9f8c9aeb9f942",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-3865",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "f970caece106ba7fb4e07beb23f1d533ea780ad25f1b142fa25c00953f6ed73b",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4517",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "659ee78dc2a69accacca9a526b029f2aa626c7ba7cc06649d4f5056e5d10acca",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4663",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0fbaebbd696da99624c56bd5367798fab05206ffa9abb7fd9c6cc86886aed486",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12844",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "3d9bbeb0c36173eac126a2f578c263c8cdb35dcc3e21b65f70501b6419d5d284",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-5974",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "ad6f75b6773780e2d341ff44f6c724cba7e6d729aa79110b63f5ab1607a0326a",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-13172",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "f760b3f8cf24376994b96c7ba98d81d9d62323a96ca3a2fdc3d86e60359a6db5",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8376",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "4c9a3e8a15dbd02770a58002186a077d0ba7763a2ffe09df504582a7a2ed9dd4",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-93",
+          "group": "formatted",
+          "mode": "meters",
+          "hash": "76c9c7598de6f2e410f1bcdda1137159bd3995689fe5dd667bf914719381eeb5",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-9237",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "44d7669045edea9e297aa3217ec04f0c99933ad37fd71b7c42d8965b916fabbb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4874",
+          "group": "formatted",
+          "mode": "capitals",
+          "hash": "e88b9a180534dc4abd15b33ce49a4318ef2bbfc8a9e9876862975b3cbd05006f",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12278",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "9142471780659c4a36e857951a5703b66577bfdb3f00945635c70fcf59fe0cd2",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1634",
+          "group": "formatted",
+          "mode": "dashes",
+          "hash": "1f0abf942099b8a4cfb271152f538ee5e69cbe0b6e92279b3edc0af3b1bfe01d",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12862",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "903d3b47516fb00c3828271736d93b0e3f46fab693c2efe22c767988456f8e05",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2611",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "3e8bcf2777c90c31e5726f0afa00064223e9bd21435499582386274f3579afc3",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14509",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "7da722765c49c5dd58869cd36225bf8782f89df7a656616a17b6d42e98e13261",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4814",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "c887be23b2128fbc57e4a8af96b7b90d283feedc930d53255141d86152f1492f",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8861",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0b9a6f2014c99748105480a3e105ea1f285246a232282ff040300142fcea0db0",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8353",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "10e1f63cf468923e845bf467f0a043d8273373675633645a19db4bed2f767dcd",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1502",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "61035b7007789393ce4fdeea5e17973bf79139ecce9790461679ebdc2f66f620",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-98",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "80859bd043e8e9c5eed9cba71818534aae43f443c9817fa36ef275ba2c0e81c8",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4319",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "bd0508b2ce0eec000f93699bc2074113ed2a0496b865879d4f2352e34d99beb1",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-1340",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "7bcdb6b5f6b6899d32b6f4648543ff6ad0cb41d826c375380c54f081d2fafe35",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7132",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "8d13abba94d7ac46e6f25e6cdf45c6ec68f4c7f37c9d5cf2b4f45899ac0a2820",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7397",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "294aaa68334f1eed8fc5acc2ab0c280b9280f2852a55cfeb47fa25f23bb54ce8",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12896",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "18a4b87b041ce557af0d2633ba448d9f2979dba87e05000a04be1178b8cbf66b",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-8936",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "d1dc6eee0b9642c0fad998a5b29741b85d94c6c6705c647e273f2b15b4bebbc1",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-14768",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "3f63892d824102ac8d199d6aaf28bef72467f91bdd68fa4be0aad0a7317ddc99",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2919",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "27e04dcefecc8eac6a6dadb40d8b4125852d0087c790dd38ec9998bc8b2bbf5d",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12833",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "805b4e2a206b00daa4ee109296310c3dcce623098467703ba0a1b383fafc1521",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2404",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "bb5c97a33b378df15db0046796229664a3263e63dfba04b1362ed2de04fd6049",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "engine": "pythia",
+      "seed": 91,
+      "checkpoint": "bd1ba3e1da4aaf1565a76476900137dc157e103093571a24bf6eb7a02b6b3513",
+      "summary": {
+        "extracted": {
+          "passed": 5,
+          "total": 16
+        },
+        "formatted": {
+          "passed": 12,
+          "total": 16
+        }
+      },
+      "cases": [
+        {
+          "id": "dolly-list-1825",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "113941fff458875b6e895ee494e33cc77aaa5f4f712db6e96f4bd80c51987c70",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2514",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "5120f74b34a9052176bf48e51e690f985d64af07a643491562f9f8c9aeb9f942",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-3865",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "f970caece106ba7fb4e07beb23f1d533ea780ad25f1b142fa25c00953f6ed73b",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4517",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "d3a77edefb0237e41f0c0639d0e7ab0abf318b9a8795f7db56640c49d421b1b9",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4663",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0fbaebbd696da99624c56bd5367798fab05206ffa9abb7fd9c6cc86886aed486",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12844",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "3d9bbeb0c36173eac126a2f578c263c8cdb35dcc3e21b65f70501b6419d5d284",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-5974",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0ad08abadf96901a4ca305c85c4d0271b234964ef83f8c9fc458386542d1d4eb",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-13172",
+          "group": "formatted",
+          "mode": "bullets",
+          "hash": "f760b3f8cf24376994b96c7ba98d81d9d62323a96ca3a2fdc3d86e60359a6db5",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8376",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "4c9a3e8a15dbd02770a58002186a077d0ba7763a2ffe09df504582a7a2ed9dd4",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-93",
+          "group": "formatted",
+          "mode": "meters",
+          "hash": "76c9c7598de6f2e410f1bcdda1137159bd3995689fe5dd667bf914719381eeb5",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-9237",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "44d7669045edea9e297aa3217ec04f0c99933ad37fd71b7c42d8965b916fabbb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4874",
+          "group": "formatted",
+          "mode": "capitals",
+          "hash": "e88b9a180534dc4abd15b33ce49a4318ef2bbfc8a9e9876862975b3cbd05006f",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12278",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "9142471780659c4a36e857951a5703b66577bfdb3f00945635c70fcf59fe0cd2",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1634",
+          "group": "formatted",
+          "mode": "dashes",
+          "hash": "1f0abf942099b8a4cfb271152f538ee5e69cbe0b6e92279b3edc0af3b1bfe01d",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-12862",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "903d3b47516fb00c3828271736d93b0e3f46fab693c2efe22c767988456f8e05",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2611",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "e89a2695fb64d9494e02e51684f667dfb6b322b481ca3d0257fc4ec029e45f58",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-14509",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "7da722765c49c5dd58869cd36225bf8782f89df7a656616a17b6d42e98e13261",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-4814",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "8edf1d3843e5d7cce406dff63a42caed3f433913c92ae66da5fb98cb97a92346",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8861",
+          "group": "extracted",
+          "mode": "csv",
+          "hash": "0b9a6f2014c99748105480a3e105ea1f285246a232282ff040300142fcea0db0",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-8353",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "10e1f63cf468923e845bf467f0a043d8273373675633645a19db4bed2f767dcd",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-1502",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "61035b7007789393ce4fdeea5e17973bf79139ecce9790461679ebdc2f66f620",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-98",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "a71bad5333f707c32c5753c6c4132a877b2d4cdeba3092b304525a6a46e7183c",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-4319",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "bd0508b2ce0eec000f93699bc2074113ed2a0496b865879d4f2352e34d99beb1",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-1340",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "8247402666b83e560c69e33c0060582e08fa0125e64d3473976d4cb2c621ec7e",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7132",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "8d13abba94d7ac46e6f25e6cdf45c6ec68f4c7f37c9d5cf2b4f45899ac0a2820",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-7397",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "811d734dd66c5f2a356e3c93a289803574c159c75bbfa89dd6747ff7eee9cafb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12896",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "18a4b87b041ce557af0d2633ba448d9f2979dba87e05000a04be1178b8cbf66b",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-8936",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "d1dc6eee0b9642c0fad998a5b29741b85d94c6c6705c647e273f2b15b4bebbc1",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-14768",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "cf4f20970a48fa82555572b09fcc2e3e080344293584d96e29b9238001bec8e5",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2919",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "0c1373bd2c2bc25741281cfaf18950a1e0af291729220f176b98b1421cbd53eb",
+          "pass": true
+        },
+        {
+          "id": "dolly-list-12833",
+          "group": "extracted",
+          "mode": "source",
+          "hash": "145feeacaa5ae1075c04e3b993b5b86fc863c235a9a330fb7d4fbe471ca32a97",
+          "pass": false
+        },
+        {
+          "id": "dolly-list-2404",
+          "group": "formatted",
+          "mode": "count",
+          "hash": "9d4c9c1466650f74407d8cebaec41136bd0cbed14dfa93a341dabff8f4cbe048",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

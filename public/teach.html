@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<title>Spyrm · Train a classifier</title>
+<meta name="description" content="Train a text classifier using your own examples. Check it against held-out messages and download the resulting model, all in your browser.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/teach.css">
+<script type="module" src="/teach.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" href="/"><i data-ic="arrow"></i><span data-text="lab"></span></a>
+  <a href="/playground.html" data-text="title">Playground</a>
+  <a href="/library" class="book-entry" aria-label="Echo Library" title="Echo Library"><i data-ic="book"></i><span>Library</span></a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+ <div class="lead">
+  <div>
+   <p class="local"><i data-ic="lock"></i><span data-text="private"></span></p>
+   <h1 data-text="teach">Train a classifier</h1>
+   <p data-text="sub"></p>
+  </div>
+  <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+ </div>
+
+ <section id="workbench" aria-labelledby="edit-title">
+  <div class="query">
+   <div class="test-head">
+    <h2 id="edit-title" class="task"><span>01</span><span data-text="examples"></span></h2>
+    <button id="add"><i data-ic="plus"></i><span data-text="add"></span></button>
+   </div>
+   <p id="about" data-text="guide"></p>
+   <div id="groups"></div>
+   <details id="outsiders">
+    <summary><span data-text="outside"></span> <small>· 2–30</small></summary>
+    <div class="input"><textarea id="oos" dir="auto" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" maxlength="15400"></textarea></div>
+   </details>
+   <p id="issue" role="alert" hidden></p>
+   <div class="action">
+    <label class="fit-device"><span data-text="device"></span>
+     <select id="fit-device"><option value="cpu">CPU</option><option value="gpu">WebGPU</option></select>
+    </label>
+    <button id="train" class="train"><i data-ic="play"></i><span data-text="train"></span></button>
+    <button id="cancel-fit" type="button" data-text="cancelFit" hidden></button>
+    <progress id="progress" hidden></progress>
+    <span id="state" role="status"></span>
+   </div>
+  </div>
+  <section id="results" aria-labelledby="results-title" tabindex="-1" hidden>
+   <div class="test-head">
+    <h2 id="results-title" class="task"><span>02</span><span data-text="test"></span></h2>
+    <span id="split"></span>
+   </div>
+   <div id="totals">
+    <div><strong id="accuracy"></strong><span data-text="correctCount"></span></div>
+    <div><strong id="errors"></strong><span data-text="errors"></span></div>
+    <div><strong id="held"></strong><span data-text="review"></span></div>
+   </div>
+   <p class="note" data-text="scope"></p>
+   <details id="field-details">
+    <summary data-text="cases"></summary>
+    <div id="test-cases"></div>
+   </details>
+   <h2 class="task"><span>03</span><label for="message" data-text="try"></label></h2>
+   <div class="input">
+    <textarea id="message" rows="2" maxlength="512" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    <div class="tools">
+     <button id="clear"><i data-ic="x"></i><span data-text="clear"></span></button>
+     <span id="length"></span>
+    </div>
+   </div>
+   <div id="reply" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <strong id="route" dir="auto"></strong>
+    <span id="confidence"></span>
+   </div>
+   <p class="note" data-text="hint"></p>
+   <div class="action">
+    <button id="save"><i data-ic="download"></i><span data-text="download"></span> JSON</button>
+    <p class="note" data-text="privacy"></p>
+   </div>
+  </section>
+ </section>
+</main>
+<template id="group">
+ <article>
+  <div class="label-head">
+   <i aria-hidden="true"></i>
+   <input type="text" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="40">
+   <span></span>
+   <button class="remove"><i data-ic="x"></i></button>
+  </div>
+  <div class="input">
+   <textarea dir="auto" rows="6" maxlength="15400" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+  </div>
+ </article>
+</template>
+</body>
+</html>

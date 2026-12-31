@@ -1,0 +1,12 @@
+{
+  "name": "spyrm-lab-pass",
+  "version": "0.28.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test wallet.test.mjs"
+  },
+  "dependencies": {
+    "viem": "2.58.16"
+  }
+}

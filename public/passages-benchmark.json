@@ -1,0 +1,5646 @@
+{
+  "format": 1,
+  "task": "reading",
+  "model": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "pythia": "04020392c7a817b6311912d6ad229c1c6ff83e9e",
+  "seeds": [
+    42,
+    91
+  ],
+  "train": "536aed0b7c12b5b6d81159368b98adbe3e36a28ec2939cd2e07f1c37d6011e16",
+  "test": [
+    "16690392c1f4f95daa4e1073eedea9dffb6efec2b34c94117f56f321374e0d28",
+    "a07764e1276ab626727a2dad4f1abee8979abceeaec29726f1813ecadcdc1c76"
+  ],
+  "recipe": {
+    "batch": 2,
+    "epochs": 2,
+    "rate": 0.0001,
+    "window": 432,
+    "limit": 64
+  },
+  "results": [
+    {
+      "engine": "spyrm",
+      "seed": 0,
+      "checkpoint": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "cases": [
+        {
+          "id": "tydi-indonesian-6642048640433333226-1",
+          "group": "id",
+          "hash": "2805150bc18835691f42ef2169ccb5820c392d931145085bcd7e794600f1c7e2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--946152862847362246-5",
+          "group": "id",
+          "hash": "13ea6c6b77f4885b2b087fb6e8899b1748ba36f19fcf56a94fc5634dfcb6b862",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-2036433024400206392-0",
+          "group": "id",
+          "hash": "520ba62fa65ae697a80e13d1ca1519030fc6fcfec740a92f6fb7ab58fcf442e8",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3853087137648665184-0",
+          "group": "id",
+          "hash": "21cb18cfc3c1cb0945214ad2e594de1e2266a3901a816c611b6389ddf59778e1",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-8549766724318606626-0",
+          "group": "id",
+          "hash": "f9d0f09021f6f606f2709c2ef1d18ea1361a9c31bf2e31c793024bfe5f9df7f9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--904221691152630074-1",
+          "group": "id",
+          "hash": "f7851bcd4a7d788688b4c519804d46d1989f40ff0985cc2641aeb22d709387f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5493664379047958017-8",
+          "group": "id",
+          "hash": "1306abf92087d4bcefa17fb5a486cd65b2615744aff7adf37d0bf7139fe72a79",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-1906590851264221380-1",
+          "group": "id",
+          "hash": "4ca76a587149090dbf127e7f960d5739b671575bad43d4a666fe72a7f30d8ff3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3683035370203180217-1",
+          "group": "id",
+          "hash": "77459b9b941bcb4714d0c121313c900ecf30541d158eb2b9b178cdb8eca6457e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5857681310548958575-0",
+          "group": "id",
+          "hash": "ed6b634a64e42a6e5ed164611489e66b2a7dfa0f220f165cfea754dd1a04d42e",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--8187875428315456042-0",
+          "group": "id",
+          "hash": "52bb7cc738dbf5e5eee2c76754d87904e6750c63eda5e0a866197d2e16d9c142",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9008769043131219120-31",
+          "group": "id",
+          "hash": "146d8f786d26ff0f537464222c046c5c4bf061c064ede6bec88d4c5abd0dfdf9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3090441137268449671-1",
+          "group": "id",
+          "hash": "68722dedde84631c45b4aade9365a91aa6fd11c5766e66191ffbf07361204a4c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8422154359215375503-3",
+          "group": "id",
+          "hash": "b027f034e3e5308228282f2023dfd45f617d721c09e1f3122e00bcfced13a3c4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--1442664571146567437-0",
+          "group": "id",
+          "hash": "e0ecf0584f9b417a3607c49a85b421a99302b7e8ab9c05f8f15dad7f0918cca0",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-5504523980933763749-0",
+          "group": "id",
+          "hash": "57c9287f98294265c563126bbea0e09f876e66c8fd3b5bb8ae845c5143f47852",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-7848940388465270475-1",
+          "group": "id",
+          "hash": "f64d6c78e161f9748f79caf773f321187196a8bfa5d925f0f6b213f2bbdaf8dc",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-7175633602522221765-0",
+          "group": "id",
+          "hash": "150fb44e2835bd111bc250c41860f5fa8e772ac5f0211895885bfa9fca339d92",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--2667991963230128795-0",
+          "group": "id",
+          "hash": "11c9b7f53b4e1dc87c34338afd4130ba6bde821e19bbc4703c645b3a95564ff3",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--9117916853695338851-0",
+          "group": "id",
+          "hash": "5a3879ee10e1fd4bdf22312b45be0dbc7a5d2cb6b496a3c07f906f645047d4ca",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--5629393827601609865-0",
+          "group": "id",
+          "hash": "3c027c1d9a61356d6fa334389ca8855858dfcaad019b3bed528548744e8ba03e",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-1196143324092985694-0",
+          "group": "id",
+          "hash": "7ba1a1f85209e4f655b4f2b561cd3ea65d5e54cd43e9e6b9b1e3c3ad324cd561",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3281642559770623309-1",
+          "group": "id",
+          "hash": "46c41286704e329b949cf29127fffe3986ef58d55e4fc71f64c9559857f11b10",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8380718726832560895-2",
+          "group": "id",
+          "hash": "0359bdb72fa3b3ee4adfdfcae848c4b5cc3c889bc7400efc01051e9cd67482c9",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--806401275785095864-3",
+          "group": "id",
+          "hash": "732e5b92503ced9a1f2510dd1f8e8ddee6164af894f21ae22b4de6dcde4dd896",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4083933607531793437-8",
+          "group": "id",
+          "hash": "335c254f271721367829a7b4cad507a9295f10073bbb305c89b463f9fbb41a30",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-6042608857904435749-0",
+          "group": "id",
+          "hash": "ce8457d59078a699acb70416f88155a96a906b7b7aad43708402e3a3bcc8a4b4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--375135310713422495-0",
+          "group": "id",
+          "hash": "65937226da9ec237d10023a09ab89748694bc342804c6c32c1bab378903c9af5",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-4924477778898764602-54",
+          "group": "id",
+          "hash": "5e81f4769f7de1b0bd96d61c9f0d3b3b0defd0f9e59459b3e8a133edf12bae33",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5167829171566207857-0",
+          "group": "id",
+          "hash": "30694babd84af1f2c9d4b3916149dd7a5cab43fa958bc805064a5def31f64d45",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8908592808758908032-0",
+          "group": "id",
+          "hash": "5b22919f0966e570550aec1b80780153e616d5df197ef9febfd43876af64982e",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-6961197999855194785-0",
+          "group": "id",
+          "hash": "3b01c9a8a29d533ae063543f73d221342199e3872adfc7a5cb72035991a71129",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-4731978889478766166-4",
+          "group": "ko",
+          "hash": "e4abfc8689bf79f4320da73937417949b15d67bfb3ddd2cc4a767e22296ed79b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6777526244104476356-0",
+          "group": "ko",
+          "hash": "39ea75416ebfdf41152a34d6e40f356081ee24f165b885627c03f233d39dbf60",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-959573971131310621-0",
+          "group": "ko",
+          "hash": "29a81b3c9b20903c7e9bcc2eb2d24999436c3573d05aa78119c27fda3cb1be21",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2204178634196261834-3",
+          "group": "ko",
+          "hash": "9bad603404f521372d4e29fca18d8cf831785b635f6a1a8e6b86878e93ec92c2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3519785520722427209-11",
+          "group": "ko",
+          "hash": "9f24aa176bfff13f7527ef416968b5d2c038874c20c6e7e6c31fb21181785408",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--9020032657789962665-0",
+          "group": "ko",
+          "hash": "7cc6d52968dc70f92b487ff05a38293a1bcfbc846098be2cb55aa5323267401d",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--7611052840688982023-3",
+          "group": "ko",
+          "hash": "fd2329c10c00093ebdb636f648e0e2e712bdabd251a38b22c372ef2860ad4449",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-3854704352840109683-1",
+          "group": "ko",
+          "hash": "4059a7ff80ce23066b4afd179dbfda86a3db8f158ffa1f99dddc5c4af5f52972",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3501656389656719737-0",
+          "group": "ko",
+          "hash": "51152ba37d669f37396fe5b0f5685ede61859759ba355b51ad28d0a2d9f41cfa",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--1390161183847139085-0",
+          "group": "ko",
+          "hash": "13fc170161287db6b065be4feac5455a05b48698a00e4e1f1889e9b5a7e8fd25",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-7754957588988072895-0",
+          "group": "ko",
+          "hash": "df562b55081d3a439d1cbc57261babc58d659515346ee235217cab64a13189b1",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--5358372969358799329-0",
+          "group": "ko",
+          "hash": "837c6b57e1f79b143cc68d89d756a3e951cfed0ea28e941e7c9355790f0f259d",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--1469093818965592083-1",
+          "group": "ko",
+          "hash": "b0aa1182ad1c904bf002d3dcffc53f76d0e4396227c912ab09e399569cd05c74",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-8123352165806628131-15",
+          "group": "ko",
+          "hash": "3d765c381bb484107e9ec5c00e21f4000bd5c6ec6dc36a41e480eea8831ed618",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4223415776635299156-0",
+          "group": "ko",
+          "hash": "309cec38eafcd166b8d74f1546be4717ab2b9a64091c54401a7922eebded6b80",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-5340856725918751440-1",
+          "group": "ko",
+          "hash": "34442b99f445b8a704154899c41052f0adcb51acce0fd0dd965ba9b60e5bc11d",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--2025350690056048064-7",
+          "group": "ko",
+          "hash": "aba0a01c654b00347145724b36d4a53a4503b7f8c601da4ae969f2af9f539d84",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3478520046868148420-20",
+          "group": "ko",
+          "hash": "7f9cd02d6cfdaaaf0da7ec95cbf7b82748bfbc147aa19d5135cddd05535351d6",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6466921484966449195-50",
+          "group": "ko",
+          "hash": "0b9f517284c3c399d01df1aa6fd6cdefcd7b7fa5b67f3a83931bf5451c1bcad1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1743220297777040002-22",
+          "group": "ko",
+          "hash": "1cd78b74394ba0233d31ebe2a72d9561a7750c53059af12f9ba45dbd36f3e707",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-2215558459299250288-84",
+          "group": "ko",
+          "hash": "0f34351f3987725927c17ac4cb95723f44acf6fbf9f261c8d48287a6be36ac53",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-6449945618705090520-0",
+          "group": "ko",
+          "hash": "3b435d2ad274192eb7084b23fa22e877666b72af4b6a080736c937fc38a851b2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-7274910267216840990-0",
+          "group": "ko",
+          "hash": "15ce1f2741447810f7b39df32c1dde3d4b8073c4f554323bac0d25856af2c4bb",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-4366615047335403822-0",
+          "group": "ko",
+          "hash": "1e3b173ac9ff12ae5d2ef44dd7364ba661a92ea7441a1c45219508c28b0fbe7b",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-143463125877409453-1",
+          "group": "ko",
+          "hash": "8d37982df3bdd74b13cf4985441f113a7d162ec7245fcf2937fcaed2c33731a9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--239884639284418581-3",
+          "group": "ko",
+          "hash": "771fcf259b000e9c076ad48657ba87407fa86af6fad177566ba7de7eaf963cbc",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-898676319063778010-0",
+          "group": "ko",
+          "hash": "ea88e1dbd800a33a7c24dd087e5c676bffbaca8d33c98fe7215c161f4609e08f",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-4101276838996007998-0",
+          "group": "ko",
+          "hash": "7a9a1acae5c4edcee3f25d37a13d39accdeaa071a01847b314ac20b9b826e9da",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-148115504649351135-0",
+          "group": "ko",
+          "hash": "fe19b8bbc287b64168c5189fc7f0ab3984609ceb10e4079c3583fb84760871f9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--7766157635581715307-8",
+          "group": "ko",
+          "hash": "12123984480d5240abaf194e21655798fa77051aebdfdd24e3bf67a4a2a290bf",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--8028977936696142934-9",
+          "group": "ko",
+          "hash": "53003c7bb8ceb5817a5b6fd908a4a6e4a64f832b5bac2d2218da92ad220f68a9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-1788659171682415216-4",
+          "group": "ko",
+          "hash": "42564f565d38f886aa7e4cf04a927829b9af3f52c89517d253c756939a747921",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5ac401bb55429919431738f4",
+          "group": "bridge",
+          "hash": "89b5e5bf9f0306a54bd6e1ec2fbf64f1a4e648a10e6711677ca6811edbbb1819",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a84be095542992a431d1a97",
+          "group": "comparison",
+          "hash": "3d3a05edff5c31681333a859f474f789147916b51feb0f6619f13c24e4fd20c4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8e3ea95542995a26add48d",
+          "group": "bridge",
+          "hash": "5a59ef2e40c5f89adb8c0c6ad0a8019b0e252fff530cf2ee822880eac13599c3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a888abc5542997e5c09a604",
+          "group": "comparison",
+          "hash": "9f8d429c9dfe866b6c70152f44c8452667ad7865f2be735a25ebc98d1e647734",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf8c375542995534e8c7dd",
+          "group": "bridge",
+          "hash": "d7c7673ba8ca7b0f04b1af4df026cbea7fed5b8acf59b27d33ef988c60eff054",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7e3a3f5542995ed0d166dd",
+          "group": "comparison",
+          "hash": "6d5e3d349c788b78a31642658f83ffb0e76298c21b992f2296ed79e12ef5032a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8c493e554299653c1aa020",
+          "group": "bridge",
+          "hash": "a2787c886f1d16f91c50ef0344adbf04b4e84ae5f7a6f56b04c07b16691ad542",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f68365542994857a7672e",
+          "group": "comparison",
+          "hash": "ffc0fee9028fd19ae126ddb3c20a46256b6f31ad4a01d39e182d61034918fcc3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8ae0ae55429950cd6afbc2",
+          "group": "bridge",
+          "hash": "6dcbc03af6de2cbc8bcd47ac10f422dcb736a7252371170655568961b971ee2f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a714dea5542994082a3e7a9",
+          "group": "comparison",
+          "hash": "523066806b147a63f61102d6f7af19e9054ea7da843c56366f93896659ba8f91",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5add1aa65542990d50227de1",
+          "group": "bridge",
+          "hash": "13006739a8b55a3897d6a62303c1092bcc7d0f64545c31fe77cb601a3e28650f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8d8eb5554299068b959d3a",
+          "group": "comparison",
+          "hash": "c6444104d16e6a34afa16938785b95d2b24acb544e5bd0d815adb841a4921656",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a7c4a6455429907fabeef53",
+          "group": "bridge",
+          "hash": "ac310fdaedb0e15faf230df32cd8ee77546f82713aa71f1613d01e976e1dca3a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade74285542992fa25da78c",
+          "group": "comparison",
+          "hash": "07c41c6cd0476a2bf0a306491e9a14ee4cf1be4f97b7f78cbcc629130b695308",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8a57fe55429930ff3c0da0",
+          "group": "bridge",
+          "hash": "72d1b5da6eeaf1789df86487da50ad5e9dadb5ffaecb56b6de592aa286c9c1b8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adbe1b355429944faac23a0",
+          "group": "comparison",
+          "hash": "9c7ec3aabc15421ccd3c72b4bb11c9309f2ef86b520a35cde7fd1f0d5bf21ee0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7717635542994aec3b71e3",
+          "group": "bridge",
+          "hash": "7686a6a0879edee888541c6ed08dd732d2eeb7346da76490829c0d618cb74535",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae249925542994d89d5b3c1",
+          "group": "comparison",
+          "hash": "9d7615452c8af1c8b642f9223cc5ff21371dc6aef37cd6b62a79b1556c8761e5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88a19a5542997e5c09a64b",
+          "group": "bridge",
+          "hash": "4ad60a0d6c742096797327105d612414323c6b8c2559edcc35f485962a9dfc85",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a75a76b5542992db9473697",
+          "group": "comparison",
+          "hash": "846d6d6df1b1921cac5a0e384a4bb3422b3c6df370013ca1c8386558403748c2",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88401c5542994846c1ce60",
+          "group": "bridge",
+          "hash": "d54123de468bd42ea00dafbd777f85fe5fa1ff6404d9838c007953c25c92a1c5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a86ec9f55429960ec39b6d7",
+          "group": "comparison",
+          "hash": "9d4d0a9b4f2c197360ea52dc9a6113e2c121c8afdc594ab2d2d389ec1263d7dd",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7fb23f5542994857a767be",
+          "group": "bridge",
+          "hash": "bfec47f97df5780878ef3ad5faed4fe214567d8f5d89fa11e585626d03012d27",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac13a3d5542996f0d89cc75",
+          "group": "comparison",
+          "hash": "926b0c96f840f9042f64b1562f38705773810f26e770352e4764260fd7fb66d4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf0ae45542992d7e9f9286",
+          "group": "bridge",
+          "hash": "977e347dc5163851fddfeb6de27111788d5240ba38df0181e5c64f2a5b0c365f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b76225542997c3ec9719c",
+          "group": "comparison",
+          "hash": "c069df59885114170698b49eb436a28fdbd90253bd59664df5c675c7cf072dd9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae0ff95554299422ee995b0",
+          "group": "bridge",
+          "hash": "46010a3ace6e7bd1c2a4e81ff64d41ef703e25163d12a1d71f4d830c902da5b0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade2bce5542997c77aded96",
+          "group": "comparison",
+          "hash": "4c0f9e0366c9bde14f7f7e3c71718ba6f6c7bfb6ea92cf62cb412bf8f0479703",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a776a805542993735360269",
+          "group": "bridge",
+          "hash": "a068409a4f38d1ef699af51ea05caeff642b7bb30e8fc374ea4d32d385577d3b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfde655542997719eab6f2",
+          "group": "comparison",
+          "hash": "0e90dba02f3176cd90fee1541d0daec5e47aa23932d05a86e82411741027d3f1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a838fcd5542992ef85e2305",
+          "group": "bridge",
+          "hash": "22bc585ecd2bd755363b525c10a618cb28af227f96beadcf81d06e5af4019421",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a72aec45542994cef4bc3d7",
+          "group": "comparison",
+          "hash": "04b46e2b4d868b8ca906def5d3385d8490b8018c343391f6936e0c6cc51fde87",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a75e60e55429976ec32bc88",
+          "group": "bridge",
+          "hash": "6d16d69885a77917c905f795885bffceefa0ccef68ed416c41d699763d1ff633",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adff4a555429925eb1afb91",
+          "group": "comparison",
+          "hash": "2184d2bb87ba2dfd85fafab2465b2bfca53ea165cd3808f0ed6c8e63ae5775a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab5c263554299488d4d9a18",
+          "group": "bridge",
+          "hash": "4bef16df1755bca99ff5f132ef91c6777ca4ceda51605626abff54c8adfd9026",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a89d3e15542992e4fca83d4",
+          "group": "comparison",
+          "hash": "bad7df0a08cf0dd4a659fcd66f080874b4385cadc9bc28818b4506a64ecd0b5c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adfa451554299025d62a319",
+          "group": "bridge",
+          "hash": "59f0549798c3cd693d9f4d564eb154f720daff38b76d351bb0a6d068828f57c0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ddfc55542995f4f4022e9",
+          "group": "comparison",
+          "hash": "fcd7922266f410e837d7301e48120c0a00c5bef2594ae0efb5fb7475d3854fb3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7331705542991f9a20c67a",
+          "group": "bridge",
+          "hash": "3831d05b162dc5690a67c911d3d6a1763cd5f286b0813a4c0847bdb2b3ad7ddc",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab871725542990e739ec8f8",
+          "group": "comparison",
+          "hash": "bd58d6258a461112dcce2e43729bbefccec7f1bf3820e4a5c4ec811b7acab96e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac2943a55429921a00aafce",
+          "group": "bridge",
+          "hash": "1a9e230794e19f2887e194fbd6add61251c5540261641aa71487469a9fdc62ef",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83108d55429966c78a6b1e",
+          "group": "comparison",
+          "hash": "df3d54a87e9a1479206a9442a54bad01d790dade22145554f0a01232818ccadb",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a8634fe554299211dda2aac",
+          "group": "bridge",
+          "hash": "0603e8c1cbe028cea5ddd97405e72ef0750f04ba3674a4688fbd4829406d8abc",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab29486554299545a2cf9a4",
+          "group": "comparison",
+          "hash": "bd501e647f5285a2728ba154f7da5770b01f7b3b27c9aabba39ab7899678eea2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5ab92f52554299131ca422a9",
+          "group": "bridge",
+          "hash": "45f16144c18cb09894ec3e2410e50711f7edcd915b80bf7c7151701dda0ee98a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a793ea55542994bb9456fce",
+          "group": "comparison",
+          "hash": "31b5a0d9944c53207f06ca13de2254ee9ff69e41c9a7963763d87062fceb8cff",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab9535a5542996be202047e",
+          "group": "bridge",
+          "hash": "e4432baa90819aaef51d2a7f8e148bf7e679610f3173752fabb4dcb2d0f418d3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8637415542994775f60724",
+          "group": "comparison",
+          "hash": "94dfe4e422e90d2b07bde5d2e4494b2eb4dafabda9c7d1ac1247c54cc81e51d1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a90580655429933b8a204ef",
+          "group": "bridge",
+          "hash": "11d2d4b5fb4b0badab43960702e371ff803d3c6dbd1ac40a96ce15a352b21702",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f7b3b5542992097ad2f81",
+          "group": "comparison",
+          "hash": "83d5405d8214677b233a4882db15e8904d59e5267396b4f5a148aa2806d90364",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a82930655429966c78a6a5e",
+          "group": "bridge",
+          "hash": "7d12ba56e9f8b3dc64f77c87318c4f37bc12cfbf1a37573cdf3e4fa683f20155",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae385df5542992f92d82305",
+          "group": "comparison",
+          "hash": "af209876ae5359924d3e7faef975b9c6d3e0073fe72b4256697b0ecc26f8a79c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a862b0b554299211dda2a98",
+          "group": "bridge",
+          "hash": "eab0c0d0c7d5b20396dc0d937640c9db0d47b3c7a19833e4f180dfe8a27e1f48",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7299e75542991f9a20c524",
+          "group": "comparison",
+          "hash": "6c68aa23ef6ba2bea785a0a26e183a66632ee46ce6a016726fb639b300a5b007",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a803ed45542996402f6a496",
+          "group": "bridge",
+          "hash": "2bdc08cbe4b8f470d5254d1215b1e5151773da970b75c52a697b95b29eb26545",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab96c93554299743d22eb63",
+          "group": "comparison",
+          "hash": "9a9738664b2a78f41c63cd6946bd40f172f19bdd5e49131752b7c5bdb6ef45b2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a83438955429966c78a6b61",
+          "group": "bridge",
+          "hash": "9d2c7ded0d247b299b40074a1588d48200e3a03d93069cf3e0502f739cf752a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b66135542997c3ec97145",
+          "group": "comparison",
+          "hash": "77d7a628871ca9a223d23510e4b1b58fe7a86c4b3b297a08027ffc06ca781140",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75d9c05542992db94736f6",
+          "group": "bridge",
+          "hash": "8f5112909de91fcec465abce12ed799baaf7512e334ce50af427adf27b0b27a3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ec6f355429934daa2fc61",
+          "group": "comparison",
+          "hash": "04fe7633a4697b2e47c17285d3da0fa44c8afe4b0100cd4c5317d7732ef0b374",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7613c15542994ccc9186bf",
+          "group": "bridge",
+          "hash": "e8230d51fba12501a9e6a124fc1e63ffbc49ca914324b36b363acd2e6a7a27e0",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5abfa0285542990832d3a171",
+          "group": "comparison",
+          "hash": "beb09a31252cc0e5993ebf33d4bd067a17768dc93e9aa3471b5fdfb19b483299",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8887a055429938390d3f72",
+          "group": "bridge",
+          "hash": "4c706e079b25db35cb40418feffb42eab302ef83cb014addbc5edf6946204222",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae1e9635542997f29b3c19e",
+          "group": "comparison",
+          "hash": "70994e39d2e300c1e3c47d869b88fa35cfce10888523e514bc8fa71327953f3c",
+          "exact": false,
+          "quoted": true
+        }
+      ],
+      "summary": {
+        "id": {
+          "count": 32,
+          "exact": 12,
+          "quoted": 18
+        },
+        "ko": {
+          "count": 32,
+          "exact": 4,
+          "quoted": 12
+        },
+        "bridge": {
+          "count": 32,
+          "exact": 13,
+          "quoted": 30
+        },
+        "comparison": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 27
+        }
+      }
+    },
+    {
+      "engine": "pythia",
+      "seed": 0,
+      "checkpoint": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "cases": [
+        {
+          "id": "tydi-indonesian-6642048640433333226-1",
+          "group": "id",
+          "hash": "2805150bc18835691f42ef2169ccb5820c392d931145085bcd7e794600f1c7e2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--946152862847362246-5",
+          "group": "id",
+          "hash": "13ea6c6b77f4885b2b087fb6e8899b1748ba36f19fcf56a94fc5634dfcb6b862",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-2036433024400206392-0",
+          "group": "id",
+          "hash": "520ba62fa65ae697a80e13d1ca1519030fc6fcfec740a92f6fb7ab58fcf442e8",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3853087137648665184-0",
+          "group": "id",
+          "hash": "21cb18cfc3c1cb0945214ad2e594de1e2266a3901a816c611b6389ddf59778e1",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-8549766724318606626-0",
+          "group": "id",
+          "hash": "f9d0f09021f6f606f2709c2ef1d18ea1361a9c31bf2e31c793024bfe5f9df7f9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--904221691152630074-1",
+          "group": "id",
+          "hash": "f7851bcd4a7d788688b4c519804d46d1989f40ff0985cc2641aeb22d709387f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5493664379047958017-8",
+          "group": "id",
+          "hash": "1306abf92087d4bcefa17fb5a486cd65b2615744aff7adf37d0bf7139fe72a79",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-1906590851264221380-1",
+          "group": "id",
+          "hash": "4ca76a587149090dbf127e7f960d5739b671575bad43d4a666fe72a7f30d8ff3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3683035370203180217-1",
+          "group": "id",
+          "hash": "77459b9b941bcb4714d0c121313c900ecf30541d158eb2b9b178cdb8eca6457e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5857681310548958575-0",
+          "group": "id",
+          "hash": "ed6b634a64e42a6e5ed164611489e66b2a7dfa0f220f165cfea754dd1a04d42e",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--8187875428315456042-0",
+          "group": "id",
+          "hash": "52bb7cc738dbf5e5eee2c76754d87904e6750c63eda5e0a866197d2e16d9c142",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9008769043131219120-31",
+          "group": "id",
+          "hash": "146d8f786d26ff0f537464222c046c5c4bf061c064ede6bec88d4c5abd0dfdf9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3090441137268449671-1",
+          "group": "id",
+          "hash": "68722dedde84631c45b4aade9365a91aa6fd11c5766e66191ffbf07361204a4c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8422154359215375503-3",
+          "group": "id",
+          "hash": "b027f034e3e5308228282f2023dfd45f617d721c09e1f3122e00bcfced13a3c4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--1442664571146567437-0",
+          "group": "id",
+          "hash": "e0ecf0584f9b417a3607c49a85b421a99302b7e8ab9c05f8f15dad7f0918cca0",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-5504523980933763749-0",
+          "group": "id",
+          "hash": "57c9287f98294265c563126bbea0e09f876e66c8fd3b5bb8ae845c5143f47852",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-7848940388465270475-1",
+          "group": "id",
+          "hash": "f64d6c78e161f9748f79caf773f321187196a8bfa5d925f0f6b213f2bbdaf8dc",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-7175633602522221765-0",
+          "group": "id",
+          "hash": "150fb44e2835bd111bc250c41860f5fa8e772ac5f0211895885bfa9fca339d92",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--2667991963230128795-0",
+          "group": "id",
+          "hash": "11c9b7f53b4e1dc87c34338afd4130ba6bde821e19bbc4703c645b3a95564ff3",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--9117916853695338851-0",
+          "group": "id",
+          "hash": "5a3879ee10e1fd4bdf22312b45be0dbc7a5d2cb6b496a3c07f906f645047d4ca",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian--5629393827601609865-0",
+          "group": "id",
+          "hash": "3c027c1d9a61356d6fa334389ca8855858dfcaad019b3bed528548744e8ba03e",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-1196143324092985694-0",
+          "group": "id",
+          "hash": "7ba1a1f85209e4f655b4f2b561cd3ea65d5e54cd43e9e6b9b1e3c3ad324cd561",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3281642559770623309-1",
+          "group": "id",
+          "hash": "46c41286704e329b949cf29127fffe3986ef58d55e4fc71f64c9559857f11b10",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8380718726832560895-2",
+          "group": "id",
+          "hash": "0359bdb72fa3b3ee4adfdfcae848c4b5cc3c889bc7400efc01051e9cd67482c9",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--806401275785095864-3",
+          "group": "id",
+          "hash": "732e5b92503ced9a1f2510dd1f8e8ddee6164af894f21ae22b4de6dcde4dd896",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4083933607531793437-8",
+          "group": "id",
+          "hash": "335c254f271721367829a7b4cad507a9295f10073bbb305c89b463f9fbb41a30",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-6042608857904435749-0",
+          "group": "id",
+          "hash": "ce8457d59078a699acb70416f88155a96a906b7b7aad43708402e3a3bcc8a4b4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--375135310713422495-0",
+          "group": "id",
+          "hash": "65937226da9ec237d10023a09ab89748694bc342804c6c32c1bab378903c9af5",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-4924477778898764602-54",
+          "group": "id",
+          "hash": "5e81f4769f7de1b0bd96d61c9f0d3b3b0defd0f9e59459b3e8a133edf12bae33",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5167829171566207857-0",
+          "group": "id",
+          "hash": "30694babd84af1f2c9d4b3916149dd7a5cab43fa958bc805064a5def31f64d45",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8908592808758908032-0",
+          "group": "id",
+          "hash": "5b22919f0966e570550aec1b80780153e616d5df197ef9febfd43876af64982e",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-6961197999855194785-0",
+          "group": "id",
+          "hash": "3b01c9a8a29d533ae063543f73d221342199e3872adfc7a5cb72035991a71129",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-4731978889478766166-4",
+          "group": "ko",
+          "hash": "e4abfc8689bf79f4320da73937417949b15d67bfb3ddd2cc4a767e22296ed79b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6777526244104476356-0",
+          "group": "ko",
+          "hash": "39ea75416ebfdf41152a34d6e40f356081ee24f165b885627c03f233d39dbf60",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-959573971131310621-0",
+          "group": "ko",
+          "hash": "29a81b3c9b20903c7e9bcc2eb2d24999436c3573d05aa78119c27fda3cb1be21",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2204178634196261834-3",
+          "group": "ko",
+          "hash": "9bad603404f521372d4e29fca18d8cf831785b635f6a1a8e6b86878e93ec92c2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3519785520722427209-11",
+          "group": "ko",
+          "hash": "9f24aa176bfff13f7527ef416968b5d2c038874c20c6e7e6c31fb21181785408",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--9020032657789962665-0",
+          "group": "ko",
+          "hash": "7cc6d52968dc70f92b487ff05a38293a1bcfbc846098be2cb55aa5323267401d",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--7611052840688982023-3",
+          "group": "ko",
+          "hash": "fd2329c10c00093ebdb636f648e0e2e712bdabd251a38b22c372ef2860ad4449",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-3854704352840109683-1",
+          "group": "ko",
+          "hash": "4059a7ff80ce23066b4afd179dbfda86a3db8f158ffa1f99dddc5c4af5f52972",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3501656389656719737-0",
+          "group": "ko",
+          "hash": "51152ba37d669f37396fe5b0f5685ede61859759ba355b51ad28d0a2d9f41cfa",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--1390161183847139085-0",
+          "group": "ko",
+          "hash": "13fc170161287db6b065be4feac5455a05b48698a00e4e1f1889e9b5a7e8fd25",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-7754957588988072895-0",
+          "group": "ko",
+          "hash": "df562b55081d3a439d1cbc57261babc58d659515346ee235217cab64a13189b1",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--5358372969358799329-0",
+          "group": "ko",
+          "hash": "837c6b57e1f79b143cc68d89d756a3e951cfed0ea28e941e7c9355790f0f259d",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--1469093818965592083-1",
+          "group": "ko",
+          "hash": "b0aa1182ad1c904bf002d3dcffc53f76d0e4396227c912ab09e399569cd05c74",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-8123352165806628131-15",
+          "group": "ko",
+          "hash": "3d765c381bb484107e9ec5c00e21f4000bd5c6ec6dc36a41e480eea8831ed618",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4223415776635299156-0",
+          "group": "ko",
+          "hash": "309cec38eafcd166b8d74f1546be4717ab2b9a64091c54401a7922eebded6b80",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-5340856725918751440-1",
+          "group": "ko",
+          "hash": "34442b99f445b8a704154899c41052f0adcb51acce0fd0dd965ba9b60e5bc11d",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--2025350690056048064-7",
+          "group": "ko",
+          "hash": "aba0a01c654b00347145724b36d4a53a4503b7f8c601da4ae969f2af9f539d84",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3478520046868148420-20",
+          "group": "ko",
+          "hash": "7f9cd02d6cfdaaaf0da7ec95cbf7b82748bfbc147aa19d5135cddd05535351d6",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6466921484966449195-50",
+          "group": "ko",
+          "hash": "0b9f517284c3c399d01df1aa6fd6cdefcd7b7fa5b67f3a83931bf5451c1bcad1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1743220297777040002-22",
+          "group": "ko",
+          "hash": "1cd78b74394ba0233d31ebe2a72d9561a7750c53059af12f9ba45dbd36f3e707",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-2215558459299250288-84",
+          "group": "ko",
+          "hash": "0f34351f3987725927c17ac4cb95723f44acf6fbf9f261c8d48287a6be36ac53",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-6449945618705090520-0",
+          "group": "ko",
+          "hash": "3b435d2ad274192eb7084b23fa22e877666b72af4b6a080736c937fc38a851b2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-7274910267216840990-0",
+          "group": "ko",
+          "hash": "15ce1f2741447810f7b39df32c1dde3d4b8073c4f554323bac0d25856af2c4bb",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-4366615047335403822-0",
+          "group": "ko",
+          "hash": "1e3b173ac9ff12ae5d2ef44dd7364ba661a92ea7441a1c45219508c28b0fbe7b",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-143463125877409453-1",
+          "group": "ko",
+          "hash": "8d37982df3bdd74b13cf4985441f113a7d162ec7245fcf2937fcaed2c33731a9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--239884639284418581-3",
+          "group": "ko",
+          "hash": "771fcf259b000e9c076ad48657ba87407fa86af6fad177566ba7de7eaf963cbc",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-898676319063778010-0",
+          "group": "ko",
+          "hash": "ea88e1dbd800a33a7c24dd087e5c676bffbaca8d33c98fe7215c161f4609e08f",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-4101276838996007998-0",
+          "group": "ko",
+          "hash": "7a9a1acae5c4edcee3f25d37a13d39accdeaa071a01847b314ac20b9b826e9da",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-148115504649351135-0",
+          "group": "ko",
+          "hash": "fe19b8bbc287b64168c5189fc7f0ab3984609ceb10e4079c3583fb84760871f9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--7766157635581715307-8",
+          "group": "ko",
+          "hash": "12123984480d5240abaf194e21655798fa77051aebdfdd24e3bf67a4a2a290bf",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--8028977936696142934-9",
+          "group": "ko",
+          "hash": "53003c7bb8ceb5817a5b6fd908a4a6e4a64f832b5bac2d2218da92ad220f68a9",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-1788659171682415216-4",
+          "group": "ko",
+          "hash": "42564f565d38f886aa7e4cf04a927829b9af3f52c89517d253c756939a747921",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5ac401bb55429919431738f4",
+          "group": "bridge",
+          "hash": "89b5e5bf9f0306a54bd6e1ec2fbf64f1a4e648a10e6711677ca6811edbbb1819",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a84be095542992a431d1a97",
+          "group": "comparison",
+          "hash": "3d3a05edff5c31681333a859f474f789147916b51feb0f6619f13c24e4fd20c4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8e3ea95542995a26add48d",
+          "group": "bridge",
+          "hash": "5a59ef2e40c5f89adb8c0c6ad0a8019b0e252fff530cf2ee822880eac13599c3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a888abc5542997e5c09a604",
+          "group": "comparison",
+          "hash": "9f8d429c9dfe866b6c70152f44c8452667ad7865f2be735a25ebc98d1e647734",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf8c375542995534e8c7dd",
+          "group": "bridge",
+          "hash": "d7c7673ba8ca7b0f04b1af4df026cbea7fed5b8acf59b27d33ef988c60eff054",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7e3a3f5542995ed0d166dd",
+          "group": "comparison",
+          "hash": "6d5e3d349c788b78a31642658f83ffb0e76298c21b992f2296ed79e12ef5032a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8c493e554299653c1aa020",
+          "group": "bridge",
+          "hash": "a2787c886f1d16f91c50ef0344adbf04b4e84ae5f7a6f56b04c07b16691ad542",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f68365542994857a7672e",
+          "group": "comparison",
+          "hash": "ffc0fee9028fd19ae126ddb3c20a46256b6f31ad4a01d39e182d61034918fcc3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8ae0ae55429950cd6afbc2",
+          "group": "bridge",
+          "hash": "6dcbc03af6de2cbc8bcd47ac10f422dcb736a7252371170655568961b971ee2f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a714dea5542994082a3e7a9",
+          "group": "comparison",
+          "hash": "523066806b147a63f61102d6f7af19e9054ea7da843c56366f93896659ba8f91",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5add1aa65542990d50227de1",
+          "group": "bridge",
+          "hash": "13006739a8b55a3897d6a62303c1092bcc7d0f64545c31fe77cb601a3e28650f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8d8eb5554299068b959d3a",
+          "group": "comparison",
+          "hash": "c6444104d16e6a34afa16938785b95d2b24acb544e5bd0d815adb841a4921656",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a7c4a6455429907fabeef53",
+          "group": "bridge",
+          "hash": "ac310fdaedb0e15faf230df32cd8ee77546f82713aa71f1613d01e976e1dca3a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade74285542992fa25da78c",
+          "group": "comparison",
+          "hash": "07c41c6cd0476a2bf0a306491e9a14ee4cf1be4f97b7f78cbcc629130b695308",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8a57fe55429930ff3c0da0",
+          "group": "bridge",
+          "hash": "72d1b5da6eeaf1789df86487da50ad5e9dadb5ffaecb56b6de592aa286c9c1b8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adbe1b355429944faac23a0",
+          "group": "comparison",
+          "hash": "9c7ec3aabc15421ccd3c72b4bb11c9309f2ef86b520a35cde7fd1f0d5bf21ee0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7717635542994aec3b71e3",
+          "group": "bridge",
+          "hash": "7686a6a0879edee888541c6ed08dd732d2eeb7346da76490829c0d618cb74535",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae249925542994d89d5b3c1",
+          "group": "comparison",
+          "hash": "9d7615452c8af1c8b642f9223cc5ff21371dc6aef37cd6b62a79b1556c8761e5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88a19a5542997e5c09a64b",
+          "group": "bridge",
+          "hash": "4ad60a0d6c742096797327105d612414323c6b8c2559edcc35f485962a9dfc85",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a75a76b5542992db9473697",
+          "group": "comparison",
+          "hash": "846d6d6df1b1921cac5a0e384a4bb3422b3c6df370013ca1c8386558403748c2",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88401c5542994846c1ce60",
+          "group": "bridge",
+          "hash": "d54123de468bd42ea00dafbd777f85fe5fa1ff6404d9838c007953c25c92a1c5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a86ec9f55429960ec39b6d7",
+          "group": "comparison",
+          "hash": "9d4d0a9b4f2c197360ea52dc9a6113e2c121c8afdc594ab2d2d389ec1263d7dd",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7fb23f5542994857a767be",
+          "group": "bridge",
+          "hash": "bfec47f97df5780878ef3ad5faed4fe214567d8f5d89fa11e585626d03012d27",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac13a3d5542996f0d89cc75",
+          "group": "comparison",
+          "hash": "926b0c96f840f9042f64b1562f38705773810f26e770352e4764260fd7fb66d4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf0ae45542992d7e9f9286",
+          "group": "bridge",
+          "hash": "977e347dc5163851fddfeb6de27111788d5240ba38df0181e5c64f2a5b0c365f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b76225542997c3ec9719c",
+          "group": "comparison",
+          "hash": "c069df59885114170698b49eb436a28fdbd90253bd59664df5c675c7cf072dd9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae0ff95554299422ee995b0",
+          "group": "bridge",
+          "hash": "46010a3ace6e7bd1c2a4e81ff64d41ef703e25163d12a1d71f4d830c902da5b0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade2bce5542997c77aded96",
+          "group": "comparison",
+          "hash": "4c0f9e0366c9bde14f7f7e3c71718ba6f6c7bfb6ea92cf62cb412bf8f0479703",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a776a805542993735360269",
+          "group": "bridge",
+          "hash": "a068409a4f38d1ef699af51ea05caeff642b7bb30e8fc374ea4d32d385577d3b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfde655542997719eab6f2",
+          "group": "comparison",
+          "hash": "0e90dba02f3176cd90fee1541d0daec5e47aa23932d05a86e82411741027d3f1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a838fcd5542992ef85e2305",
+          "group": "bridge",
+          "hash": "22bc585ecd2bd755363b525c10a618cb28af227f96beadcf81d06e5af4019421",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a72aec45542994cef4bc3d7",
+          "group": "comparison",
+          "hash": "04b46e2b4d868b8ca906def5d3385d8490b8018c343391f6936e0c6cc51fde87",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a75e60e55429976ec32bc88",
+          "group": "bridge",
+          "hash": "6d16d69885a77917c905f795885bffceefa0ccef68ed416c41d699763d1ff633",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adff4a555429925eb1afb91",
+          "group": "comparison",
+          "hash": "2184d2bb87ba2dfd85fafab2465b2bfca53ea165cd3808f0ed6c8e63ae5775a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab5c263554299488d4d9a18",
+          "group": "bridge",
+          "hash": "4bef16df1755bca99ff5f132ef91c6777ca4ceda51605626abff54c8adfd9026",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a89d3e15542992e4fca83d4",
+          "group": "comparison",
+          "hash": "bad7df0a08cf0dd4a659fcd66f080874b4385cadc9bc28818b4506a64ecd0b5c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adfa451554299025d62a319",
+          "group": "bridge",
+          "hash": "59f0549798c3cd693d9f4d564eb154f720daff38b76d351bb0a6d068828f57c0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ddfc55542995f4f4022e9",
+          "group": "comparison",
+          "hash": "fcd7922266f410e837d7301e48120c0a00c5bef2594ae0efb5fb7475d3854fb3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7331705542991f9a20c67a",
+          "group": "bridge",
+          "hash": "3831d05b162dc5690a67c911d3d6a1763cd5f286b0813a4c0847bdb2b3ad7ddc",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab871725542990e739ec8f8",
+          "group": "comparison",
+          "hash": "bd58d6258a461112dcce2e43729bbefccec7f1bf3820e4a5c4ec811b7acab96e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac2943a55429921a00aafce",
+          "group": "bridge",
+          "hash": "1a9e230794e19f2887e194fbd6add61251c5540261641aa71487469a9fdc62ef",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83108d55429966c78a6b1e",
+          "group": "comparison",
+          "hash": "df3d54a87e9a1479206a9442a54bad01d790dade22145554f0a01232818ccadb",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a8634fe554299211dda2aac",
+          "group": "bridge",
+          "hash": "0603e8c1cbe028cea5ddd97405e72ef0750f04ba3674a4688fbd4829406d8abc",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab29486554299545a2cf9a4",
+          "group": "comparison",
+          "hash": "bd501e647f5285a2728ba154f7da5770b01f7b3b27c9aabba39ab7899678eea2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5ab92f52554299131ca422a9",
+          "group": "bridge",
+          "hash": "45f16144c18cb09894ec3e2410e50711f7edcd915b80bf7c7151701dda0ee98a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a793ea55542994bb9456fce",
+          "group": "comparison",
+          "hash": "31b5a0d9944c53207f06ca13de2254ee9ff69e41c9a7963763d87062fceb8cff",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab9535a5542996be202047e",
+          "group": "bridge",
+          "hash": "e4432baa90819aaef51d2a7f8e148bf7e679610f3173752fabb4dcb2d0f418d3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8637415542994775f60724",
+          "group": "comparison",
+          "hash": "94dfe4e422e90d2b07bde5d2e4494b2eb4dafabda9c7d1ac1247c54cc81e51d1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a90580655429933b8a204ef",
+          "group": "bridge",
+          "hash": "11d2d4b5fb4b0badab43960702e371ff803d3c6dbd1ac40a96ce15a352b21702",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f7b3b5542992097ad2f81",
+          "group": "comparison",
+          "hash": "83d5405d8214677b233a4882db15e8904d59e5267396b4f5a148aa2806d90364",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a82930655429966c78a6a5e",
+          "group": "bridge",
+          "hash": "7d12ba56e9f8b3dc64f77c87318c4f37bc12cfbf1a37573cdf3e4fa683f20155",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae385df5542992f92d82305",
+          "group": "comparison",
+          "hash": "af209876ae5359924d3e7faef975b9c6d3e0073fe72b4256697b0ecc26f8a79c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a862b0b554299211dda2a98",
+          "group": "bridge",
+          "hash": "eab0c0d0c7d5b20396dc0d937640c9db0d47b3c7a19833e4f180dfe8a27e1f48",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7299e75542991f9a20c524",
+          "group": "comparison",
+          "hash": "6c68aa23ef6ba2bea785a0a26e183a66632ee46ce6a016726fb639b300a5b007",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a803ed45542996402f6a496",
+          "group": "bridge",
+          "hash": "2bdc08cbe4b8f470d5254d1215b1e5151773da970b75c52a697b95b29eb26545",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab96c93554299743d22eb63",
+          "group": "comparison",
+          "hash": "9a9738664b2a78f41c63cd6946bd40f172f19bdd5e49131752b7c5bdb6ef45b2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5a83438955429966c78a6b61",
+          "group": "bridge",
+          "hash": "9d2c7ded0d247b299b40074a1588d48200e3a03d93069cf3e0502f739cf752a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b66135542997c3ec97145",
+          "group": "comparison",
+          "hash": "77d7a628871ca9a223d23510e4b1b58fe7a86c4b3b297a08027ffc06ca781140",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75d9c05542992db94736f6",
+          "group": "bridge",
+          "hash": "8f5112909de91fcec465abce12ed799baaf7512e334ce50af427adf27b0b27a3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ec6f355429934daa2fc61",
+          "group": "comparison",
+          "hash": "04fe7633a4697b2e47c17285d3da0fa44c8afe4b0100cd4c5317d7732ef0b374",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7613c15542994ccc9186bf",
+          "group": "bridge",
+          "hash": "e8230d51fba12501a9e6a124fc1e63ffbc49ca914324b36b363acd2e6a7a27e0",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "hotpot-5abfa0285542990832d3a171",
+          "group": "comparison",
+          "hash": "beb09a31252cc0e5993ebf33d4bd067a17768dc93e9aa3471b5fdfb19b483299",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8887a055429938390d3f72",
+          "group": "bridge",
+          "hash": "4c706e079b25db35cb40418feffb42eab302ef83cb014addbc5edf6946204222",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae1e9635542997f29b3c19e",
+          "group": "comparison",
+          "hash": "70994e39d2e300c1e3c47d869b88fa35cfce10888523e514bc8fa71327953f3c",
+          "exact": false,
+          "quoted": true
+        }
+      ],
+      "summary": {
+        "id": {
+          "count": 32,
+          "exact": 12,
+          "quoted": 18
+        },
+        "ko": {
+          "count": 32,
+          "exact": 4,
+          "quoted": 12
+        },
+        "bridge": {
+          "count": 32,
+          "exact": 13,
+          "quoted": 30
+        },
+        "comparison": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 27
+        }
+      }
+    },
+    {
+      "engine": "spyrm",
+      "seed": 42,
+      "checkpoint": "184e761dc759097e0d738321bc578eb0fd9292a8e7564e9e4b4f6ce4bc7fca1e",
+      "cases": [
+        {
+          "id": "tydi-indonesian-6642048640433333226-1",
+          "group": "id",
+          "hash": "09db18c996155a599601756dbc84e05025da4ec4eb4c46d718992038031eb54b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--946152862847362246-5",
+          "group": "id",
+          "hash": "b4d1d593b240bacf068e96628b4aac992a6c44aca7dc4891ef8438f51f8ab844",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-2036433024400206392-0",
+          "group": "id",
+          "hash": "bea6287ecc2c5aa33c3ed088da04065dc1341958235e09a8de0ec11bad3b739e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3853087137648665184-0",
+          "group": "id",
+          "hash": "61e3234f0b2f6aee44bd518fa9aae67d687f6444bbc66b01f18d05d925f5c436",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8549766724318606626-0",
+          "group": "id",
+          "hash": "61697e084834fbb2cf9ceebd945b42bdb9cd7cee96e0eaeb3df2232ccc95a3f0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--904221691152630074-1",
+          "group": "id",
+          "hash": "f7851bcd4a7d788688b4c519804d46d1989f40ff0985cc2641aeb22d709387f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5493664379047958017-8",
+          "group": "id",
+          "hash": "8880e4a43c3111bf540bccc6cf483135faedd87b35fa43f3562408b80ad72d9d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1906590851264221380-1",
+          "group": "id",
+          "hash": "4ca76a587149090dbf127e7f960d5739b671575bad43d4a666fe72a7f30d8ff3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3683035370203180217-1",
+          "group": "id",
+          "hash": "77459b9b941bcb4714d0c121313c900ecf30541d158eb2b9b178cdb8eca6457e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5857681310548958575-0",
+          "group": "id",
+          "hash": "9b93e9b95cab4dde260adc1d8ddcd80087082c8055542f5784424c61483e425a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8187875428315456042-0",
+          "group": "id",
+          "hash": "52bb7cc738dbf5e5eee2c76754d87904e6750c63eda5e0a866197d2e16d9c142",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9008769043131219120-31",
+          "group": "id",
+          "hash": "146d8f786d26ff0f537464222c046c5c4bf061c064ede6bec88d4c5abd0dfdf9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3090441137268449671-1",
+          "group": "id",
+          "hash": "68722dedde84631c45b4aade9365a91aa6fd11c5766e66191ffbf07361204a4c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8422154359215375503-3",
+          "group": "id",
+          "hash": "619da0bfc8b636e3c94648a86db302b2ae26de94f4450673a55c56a33c68a08c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--1442664571146567437-0",
+          "group": "id",
+          "hash": "cd1e787dbcb00673e737f3b9fbd1ed13d27e2610f9b9bca860e6c95ccbf4eb2e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5504523980933763749-0",
+          "group": "id",
+          "hash": "b53a7292b38e011dbe6efc79c22d028ddd364da2e6b9aa182915572742330ea9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7848940388465270475-1",
+          "group": "id",
+          "hash": "f37f3f2b0dc57a86dee4ba6ff855283bb4d2f0dea1c5bd1b708853444c2ffcec",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7175633602522221765-0",
+          "group": "id",
+          "hash": "150fb44e2835bd111bc250c41860f5fa8e772ac5f0211895885bfa9fca339d92",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--2667991963230128795-0",
+          "group": "id",
+          "hash": "bcc7fffba0327d6911b1c056a241d448e6384d956532fa66f233b1df7b6cea50",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9117916853695338851-0",
+          "group": "id",
+          "hash": "fac9502c54f01b455720b3b346cd238cc911e605c54a7c084c59c31c4d5e77de",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5629393827601609865-0",
+          "group": "id",
+          "hash": "307225e0208cf8e92b2bbff8a8839fd0267f5d5f3a20d7fbe966298a67cf0d4a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1196143324092985694-0",
+          "group": "id",
+          "hash": "088c8a32cd8ac18d72b3ec259c74ebd47ee2a6567c1ef9db1390977b32a40788",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3281642559770623309-1",
+          "group": "id",
+          "hash": "46c41286704e329b949cf29127fffe3986ef58d55e4fc71f64c9559857f11b10",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8380718726832560895-2",
+          "group": "id",
+          "hash": "f804663d999ea924c7537b90bfa97955add47fb390ccda98c0ea1647c48b782c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--806401275785095864-3",
+          "group": "id",
+          "hash": "732e5b92503ced9a1f2510dd1f8e8ddee6164af894f21ae22b4de6dcde4dd896",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4083933607531793437-8",
+          "group": "id",
+          "hash": "218ee3dd2f8a060c673a87c1071510e13b0aae0e7f17e24bb5b9bbfde85e0931",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6042608857904435749-0",
+          "group": "id",
+          "hash": "ce8457d59078a699acb70416f88155a96a906b7b7aad43708402e3a3bcc8a4b4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--375135310713422495-0",
+          "group": "id",
+          "hash": "d2675c478d2ce4c97607e30cb39181e633d9b51caf7d3443180fae3911119297",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4924477778898764602-54",
+          "group": "id",
+          "hash": "5e81f4769f7de1b0bd96d61c9f0d3b3b0defd0f9e59459b3e8a133edf12bae33",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5167829171566207857-0",
+          "group": "id",
+          "hash": "2b5d2ba5803e6fe3a2bc08b5f3965f47a92918a9c44b8090618d5d5a2876cf8c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8908592808758908032-0",
+          "group": "id",
+          "hash": "8352dd9eb8b64669e0a8347fd37ae6e5cd67c817f2b4b1eec4475d466ab59eb7",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6961197999855194785-0",
+          "group": "id",
+          "hash": "36c531903b25493bd39a97b3db2784908b21ae09f6fa64f62b9f370ef65bd8a1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4731978889478766166-4",
+          "group": "ko",
+          "hash": "e4abfc8689bf79f4320da73937417949b15d67bfb3ddd2cc4a767e22296ed79b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6777526244104476356-0",
+          "group": "ko",
+          "hash": "d52c178a10556025e2c2c5560b93eb5d770fdf176092ef5279ea7ef31468159f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-959573971131310621-0",
+          "group": "ko",
+          "hash": "b53d2c31c1ff34af4ad49b246e133fdfdad1663c3117ba5ee354dcff583b08d4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2204178634196261834-3",
+          "group": "ko",
+          "hash": "9bad603404f521372d4e29fca18d8cf831785b635f6a1a8e6b86878e93ec92c2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3519785520722427209-11",
+          "group": "ko",
+          "hash": "b643e3812ccbd852ad117a030756026abbbb5492bda18da7a24dfc6ef80b8202",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--9020032657789962665-0",
+          "group": "ko",
+          "hash": "eb4f616ef1ef28156d0fb4afbee8cb95c000c44df63ad65a524a0763d136d756",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7611052840688982023-3",
+          "group": "ko",
+          "hash": "b75f96d702f58c3ad80cd0f9ed157fdd1e3421156d2b6d3bfd03d9f78614c2e3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-3854704352840109683-1",
+          "group": "ko",
+          "hash": "df98806ab8e1859e6dc22cc7980c438162e2ee72d64f0ec79721727063271af1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3501656389656719737-0",
+          "group": "ko",
+          "hash": "78120c866a4aa3db5dfe44a5696955ff0c894989f165df1e2a35b9fab2e5fa6f",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1390161183847139085-0",
+          "group": "ko",
+          "hash": "61d0a55a987e409669c418f2fe7ca9c430536cc2b56c89289c250b1cc3657f5a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7754957588988072895-0",
+          "group": "ko",
+          "hash": "a0a4206cc50bfc742f0f1d0b55a904e889164204db2508dfc9e472de36049f3f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--5358372969358799329-0",
+          "group": "ko",
+          "hash": "b0abb2d466a604673bc770b075176cf8307935dd7c405e69dc5d82340ad7a4c3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1469093818965592083-1",
+          "group": "ko",
+          "hash": "748e02f3e43e03187d70a5f6632634c00f64c8f3b4ae2dedb4e91efd2df30fbb",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-8123352165806628131-15",
+          "group": "ko",
+          "hash": "39ad2109c2493eca5f233102ffec951416163b224633d77d25cb91a3d6f5c816",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4223415776635299156-0",
+          "group": "ko",
+          "hash": "3c4ea731e93d07a082d171ba2f5afdd5dea53a21a013847be36e133ab53bef94",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-5340856725918751440-1",
+          "group": "ko",
+          "hash": "f83ccb28fc8f9f8e41fc82722d3bd53660af3553cbe42b2c8dfe3af01fd5541c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2025350690056048064-7",
+          "group": "ko",
+          "hash": "e3a32c22c0fcc06637a24a17ffbace8e72041f18908bc1f73a1525dc1bf83ae4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3478520046868148420-20",
+          "group": "ko",
+          "hash": "eebe479469c62b099b8d6f59b707f28f15ea53b00c227b889fe101b52b1253d1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6466921484966449195-50",
+          "group": "ko",
+          "hash": "0b9f517284c3c399d01df1aa6fd6cdefcd7b7fa5b67f3a83931bf5451c1bcad1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1743220297777040002-22",
+          "group": "ko",
+          "hash": "d779f3d8da395c8a3721baaf9c6b509242c8a7c0db3870aeb34666f6c18c62b2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-2215558459299250288-84",
+          "group": "ko",
+          "hash": "d034fb43c47ce83b10f09de9abd92ca0b34756fc3741001e22d00c6ab07d95f1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-6449945618705090520-0",
+          "group": "ko",
+          "hash": "beb286fbd02f8c9286c5ba93b11f6c4f2190dace94b347166a20110c08f4a280",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7274910267216840990-0",
+          "group": "ko",
+          "hash": "e31ae187d9f3869f9951077dc3cff9558b68a35758508b8017ec3afbea10b89e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4366615047335403822-0",
+          "group": "ko",
+          "hash": "82fc57911762417f97234405174dae75146f85571bb8f3f4d7af2b40d67b2493",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-143463125877409453-1",
+          "group": "ko",
+          "hash": "8e81e4c135427199e84eab669a66a4edee0d6c125523a358d99a339b74f51ed9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--239884639284418581-3",
+          "group": "ko",
+          "hash": "e6fb9b2ff67a3e13e184a381ca06a6e2b242493043b5d77b60bdac7fb2fbbe1c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-898676319063778010-0",
+          "group": "ko",
+          "hash": "e30cec1dcbd6b2da27aa6c1fafd13477e1716877421757a8514eaae6477a5ac3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4101276838996007998-0",
+          "group": "ko",
+          "hash": "8b3455c4fb62337622e798150998876e6e9add42b642ec666913da204366ce35",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-148115504649351135-0",
+          "group": "ko",
+          "hash": "a21bb067eac10f8c8549cb1b51a6d42180322ce14aa202e3851ddb1f25c60763",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7766157635581715307-8",
+          "group": "ko",
+          "hash": "12123984480d5240abaf194e21655798fa77051aebdfdd24e3bf67a4a2a290bf",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--8028977936696142934-9",
+          "group": "ko",
+          "hash": "98cb78df2ad020698c713686ae941be01688c51b1a689fe00d1176409b079af6",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-1788659171682415216-4",
+          "group": "ko",
+          "hash": "9a562295a177c0c3b89e1a4cc778da11f3ac082ad50b003f88e0d5e44ac248d4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac401bb55429919431738f4",
+          "group": "bridge",
+          "hash": "5bcd2c054eea3f35bc9dbb5bcc09541e64917b8be7a18241deb6f52c56c4ed5d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a84be095542992a431d1a97",
+          "group": "comparison",
+          "hash": "3d3a05edff5c31681333a859f474f789147916b51feb0f6619f13c24e4fd20c4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8e3ea95542995a26add48d",
+          "group": "bridge",
+          "hash": "02769062c120c8f191f4b2f4018632247c4adaa2c3f630a89a07b703e9c151d5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a888abc5542997e5c09a604",
+          "group": "comparison",
+          "hash": "9f8d429c9dfe866b6c70152f44c8452667ad7865f2be735a25ebc98d1e647734",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf8c375542995534e8c7dd",
+          "group": "bridge",
+          "hash": "d7c7673ba8ca7b0f04b1af4df026cbea7fed5b8acf59b27d33ef988c60eff054",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7e3a3f5542995ed0d166dd",
+          "group": "comparison",
+          "hash": "6d5e3d349c788b78a31642658f83ffb0e76298c21b992f2296ed79e12ef5032a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8c493e554299653c1aa020",
+          "group": "bridge",
+          "hash": "a2787c886f1d16f91c50ef0344adbf04b4e84ae5f7a6f56b04c07b16691ad542",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f68365542994857a7672e",
+          "group": "comparison",
+          "hash": "ffc0fee9028fd19ae126ddb3c20a46256b6f31ad4a01d39e182d61034918fcc3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8ae0ae55429950cd6afbc2",
+          "group": "bridge",
+          "hash": "6dcbc03af6de2cbc8bcd47ac10f422dcb736a7252371170655568961b971ee2f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a714dea5542994082a3e7a9",
+          "group": "comparison",
+          "hash": "795445857191846e748a45a856fb66cccfa4d951102d152d800ef355edd6412b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5add1aa65542990d50227de1",
+          "group": "bridge",
+          "hash": "13006739a8b55a3897d6a62303c1092bcc7d0f64545c31fe77cb601a3e28650f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8d8eb5554299068b959d3a",
+          "group": "comparison",
+          "hash": "190987e7c02f48b91221bc4914ee26eaec486dab371296a53a5e7e583cdfc663",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7c4a6455429907fabeef53",
+          "group": "bridge",
+          "hash": "ac310fdaedb0e15faf230df32cd8ee77546f82713aa71f1613d01e976e1dca3a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade74285542992fa25da78c",
+          "group": "comparison",
+          "hash": "07c41c6cd0476a2bf0a306491e9a14ee4cf1be4f97b7f78cbcc629130b695308",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8a57fe55429930ff3c0da0",
+          "group": "bridge",
+          "hash": "72d1b5da6eeaf1789df86487da50ad5e9dadb5ffaecb56b6de592aa286c9c1b8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adbe1b355429944faac23a0",
+          "group": "comparison",
+          "hash": "9c7ec3aabc15421ccd3c72b4bb11c9309f2ef86b520a35cde7fd1f0d5bf21ee0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7717635542994aec3b71e3",
+          "group": "bridge",
+          "hash": "0d3981b3ecda2c93d5a5a9699b67dd350c72841af3313df7e7a689fe6f3702af",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae249925542994d89d5b3c1",
+          "group": "comparison",
+          "hash": "9d7615452c8af1c8b642f9223cc5ff21371dc6aef37cd6b62a79b1556c8761e5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88a19a5542997e5c09a64b",
+          "group": "bridge",
+          "hash": "19c3d6e4f5c8b0da71e2d0fb9a7db15b030db09a672f7d57705c278b2c0e4979",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75a76b5542992db9473697",
+          "group": "comparison",
+          "hash": "846d6d6df1b1921cac5a0e384a4bb3422b3c6df370013ca1c8386558403748c2",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88401c5542994846c1ce60",
+          "group": "bridge",
+          "hash": "d54123de468bd42ea00dafbd777f85fe5fa1ff6404d9838c007953c25c92a1c5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a86ec9f55429960ec39b6d7",
+          "group": "comparison",
+          "hash": "9d4d0a9b4f2c197360ea52dc9a6113e2c121c8afdc594ab2d2d389ec1263d7dd",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7fb23f5542994857a767be",
+          "group": "bridge",
+          "hash": "bfec47f97df5780878ef3ad5faed4fe214567d8f5d89fa11e585626d03012d27",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac13a3d5542996f0d89cc75",
+          "group": "comparison",
+          "hash": "35c251586daa9440fed79fe5d53d1bb4d0a318f6857da94d2cc8b40d0a5bc083",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf0ae45542992d7e9f9286",
+          "group": "bridge",
+          "hash": "de1398a3dbcb7090151ba7ad9b9a6bd0d6eb268d1b9165333f5d732c7b99a6c7",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b76225542997c3ec9719c",
+          "group": "comparison",
+          "hash": "33e20dd4ad1d8942ec8069fe71a2faa77d8a499cfd61bf91ce7a8967a62e0f0e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae0ff95554299422ee995b0",
+          "group": "bridge",
+          "hash": "46010a3ace6e7bd1c2a4e81ff64d41ef703e25163d12a1d71f4d830c902da5b0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade2bce5542997c77aded96",
+          "group": "comparison",
+          "hash": "4c0f9e0366c9bde14f7f7e3c71718ba6f6c7bfb6ea92cf62cb412bf8f0479703",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a776a805542993735360269",
+          "group": "bridge",
+          "hash": "a068409a4f38d1ef699af51ea05caeff642b7bb30e8fc374ea4d32d385577d3b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfde655542997719eab6f2",
+          "group": "comparison",
+          "hash": "808ed51137308015c71ccb45d27995efea3745131b48229f0eeac7d39500cad3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a838fcd5542992ef85e2305",
+          "group": "bridge",
+          "hash": "a7f0b0cc3fe61a9dcde152b986a3e8691da89d7230eaf68e180ffee8d0852754",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a72aec45542994cef4bc3d7",
+          "group": "comparison",
+          "hash": "c71f132b0213ef375ee9b45266eac31ecf763480ed0aec6fc16f556b1683adb0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75e60e55429976ec32bc88",
+          "group": "bridge",
+          "hash": "9ef9ccf4e26c9d24c1f84705811431d0aa4b49168db5c14598e88c1f3d68836c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adff4a555429925eb1afb91",
+          "group": "comparison",
+          "hash": "2184d2bb87ba2dfd85fafab2465b2bfca53ea165cd3808f0ed6c8e63ae5775a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab5c263554299488d4d9a18",
+          "group": "bridge",
+          "hash": "4bef16df1755bca99ff5f132ef91c6777ca4ceda51605626abff54c8adfd9026",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a89d3e15542992e4fca83d4",
+          "group": "comparison",
+          "hash": "bad7df0a08cf0dd4a659fcd66f080874b4385cadc9bc28818b4506a64ecd0b5c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adfa451554299025d62a319",
+          "group": "bridge",
+          "hash": "59f0549798c3cd693d9f4d564eb154f720daff38b76d351bb0a6d068828f57c0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ddfc55542995f4f4022e9",
+          "group": "comparison",
+          "hash": "fcd7922266f410e837d7301e48120c0a00c5bef2594ae0efb5fb7475d3854fb3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7331705542991f9a20c67a",
+          "group": "bridge",
+          "hash": "3831d05b162dc5690a67c911d3d6a1763cd5f286b0813a4c0847bdb2b3ad7ddc",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab871725542990e739ec8f8",
+          "group": "comparison",
+          "hash": "bd58d6258a461112dcce2e43729bbefccec7f1bf3820e4a5c4ec811b7acab96e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac2943a55429921a00aafce",
+          "group": "bridge",
+          "hash": "1a9e230794e19f2887e194fbd6add61251c5540261641aa71487469a9fdc62ef",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83108d55429966c78a6b1e",
+          "group": "comparison",
+          "hash": "0ff350ebf7420bb1c35950b8ba580b39580588468b1b2d76cf6db8a0b00ab1f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8634fe554299211dda2aac",
+          "group": "bridge",
+          "hash": "0603e8c1cbe028cea5ddd97405e72ef0750f04ba3674a4688fbd4829406d8abc",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab29486554299545a2cf9a4",
+          "group": "comparison",
+          "hash": "e0dac6f4930c1d61170360e29179eda46d64054995dde59ac0a002e27f111f37",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab92f52554299131ca422a9",
+          "group": "bridge",
+          "hash": "45f16144c18cb09894ec3e2410e50711f7edcd915b80bf7c7151701dda0ee98a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a793ea55542994bb9456fce",
+          "group": "comparison",
+          "hash": "5b19cd3d1167f0766aa095b783841d9028b1de124c274dc5c63b289189c16619",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab9535a5542996be202047e",
+          "group": "bridge",
+          "hash": "e4432baa90819aaef51d2a7f8e148bf7e679610f3173752fabb4dcb2d0f418d3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8637415542994775f60724",
+          "group": "comparison",
+          "hash": "51307bb071033e70e06cabd9478ce0f81583f2dd379cd00ba6a409f7f7c9f15b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a90580655429933b8a204ef",
+          "group": "bridge",
+          "hash": "11d2d4b5fb4b0badab43960702e371ff803d3c6dbd1ac40a96ce15a352b21702",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f7b3b5542992097ad2f81",
+          "group": "comparison",
+          "hash": "83d5405d8214677b233a4882db15e8904d59e5267396b4f5a148aa2806d90364",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a82930655429966c78a6a5e",
+          "group": "bridge",
+          "hash": "13753b19203cddf1fdc68ca79cf41164e029424413b3e83f74107cef0008461f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae385df5542992f92d82305",
+          "group": "comparison",
+          "hash": "af209876ae5359924d3e7faef975b9c6d3e0073fe72b4256697b0ecc26f8a79c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a862b0b554299211dda2a98",
+          "group": "bridge",
+          "hash": "4b9a7f50c0bb198c6f5414c5a8459f5d216d34ab521ea94c060ea35cac66f900",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7299e75542991f9a20c524",
+          "group": "comparison",
+          "hash": "6c68aa23ef6ba2bea785a0a26e183a66632ee46ce6a016726fb639b300a5b007",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a803ed45542996402f6a496",
+          "group": "bridge",
+          "hash": "2bdc08cbe4b8f470d5254d1215b1e5151773da970b75c52a697b95b29eb26545",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab96c93554299743d22eb63",
+          "group": "comparison",
+          "hash": "7661d7de97cac1e902c5302635874c1b7a235fea2f7ad31a06d29f3f48a3b9ca",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83438955429966c78a6b61",
+          "group": "bridge",
+          "hash": "9d2c7ded0d247b299b40074a1588d48200e3a03d93069cf3e0502f739cf752a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b66135542997c3ec97145",
+          "group": "comparison",
+          "hash": "77d7a628871ca9a223d23510e4b1b58fe7a86c4b3b297a08027ffc06ca781140",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75d9c05542992db94736f6",
+          "group": "bridge",
+          "hash": "8f5112909de91fcec465abce12ed799baaf7512e334ce50af427adf27b0b27a3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ec6f355429934daa2fc61",
+          "group": "comparison",
+          "hash": "3c56c62c6c9af659e8e69a5b81628758e7ac8556b1d1b8cedf4e04cb26843d50",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7613c15542994ccc9186bf",
+          "group": "bridge",
+          "hash": "2a14287635e247c2e488f828dd179d6704047751fc098ca7379ce0abbb0197f9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfa0285542990832d3a171",
+          "group": "comparison",
+          "hash": "beb09a31252cc0e5993ebf33d4bd067a17768dc93e9aa3471b5fdfb19b483299",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8887a055429938390d3f72",
+          "group": "bridge",
+          "hash": "4c706e079b25db35cb40418feffb42eab302ef83cb014addbc5edf6946204222",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae1e9635542997f29b3c19e",
+          "group": "comparison",
+          "hash": "70994e39d2e300c1e3c47d869b88fa35cfce10888523e514bc8fa71327953f3c",
+          "exact": false,
+          "quoted": true
+        }
+      ],
+      "summary": {
+        "id": {
+          "count": 32,
+          "exact": 17,
+          "quoted": 32
+        },
+        "ko": {
+          "count": 32,
+          "exact": 15,
+          "quoted": 31
+        },
+        "bridge": {
+          "count": 32,
+          "exact": 14,
+          "quoted": 32
+        },
+        "comparison": {
+          "count": 32,
+          "exact": 18,
+          "quoted": 32
+        }
+      }
+    },
+    {
+      "engine": "pythia",
+      "seed": 42,
+      "checkpoint": "ba2fcb325168ed009a7c2780ceac6fc74951d8fcdefdc7f52f91a5a7cbb4df11",
+      "cases": [
+        {
+          "id": "tydi-indonesian-6642048640433333226-1",
+          "group": "id",
+          "hash": "09db18c996155a599601756dbc84e05025da4ec4eb4c46d718992038031eb54b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--946152862847362246-5",
+          "group": "id",
+          "hash": "b4d1d593b240bacf068e96628b4aac992a6c44aca7dc4891ef8438f51f8ab844",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-2036433024400206392-0",
+          "group": "id",
+          "hash": "bea6287ecc2c5aa33c3ed088da04065dc1341958235e09a8de0ec11bad3b739e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3853087137648665184-0",
+          "group": "id",
+          "hash": "61e3234f0b2f6aee44bd518fa9aae67d687f6444bbc66b01f18d05d925f5c436",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8549766724318606626-0",
+          "group": "id",
+          "hash": "61697e084834fbb2cf9ceebd945b42bdb9cd7cee96e0eaeb3df2232ccc95a3f0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--904221691152630074-1",
+          "group": "id",
+          "hash": "f7851bcd4a7d788688b4c519804d46d1989f40ff0985cc2641aeb22d709387f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5493664379047958017-8",
+          "group": "id",
+          "hash": "8880e4a43c3111bf540bccc6cf483135faedd87b35fa43f3562408b80ad72d9d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1906590851264221380-1",
+          "group": "id",
+          "hash": "4ca76a587149090dbf127e7f960d5739b671575bad43d4a666fe72a7f30d8ff3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3683035370203180217-1",
+          "group": "id",
+          "hash": "77459b9b941bcb4714d0c121313c900ecf30541d158eb2b9b178cdb8eca6457e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5857681310548958575-0",
+          "group": "id",
+          "hash": "9b93e9b95cab4dde260adc1d8ddcd80087082c8055542f5784424c61483e425a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8187875428315456042-0",
+          "group": "id",
+          "hash": "52bb7cc738dbf5e5eee2c76754d87904e6750c63eda5e0a866197d2e16d9c142",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9008769043131219120-31",
+          "group": "id",
+          "hash": "146d8f786d26ff0f537464222c046c5c4bf061c064ede6bec88d4c5abd0dfdf9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3090441137268449671-1",
+          "group": "id",
+          "hash": "68722dedde84631c45b4aade9365a91aa6fd11c5766e66191ffbf07361204a4c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8422154359215375503-3",
+          "group": "id",
+          "hash": "619da0bfc8b636e3c94648a86db302b2ae26de94f4450673a55c56a33c68a08c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--1442664571146567437-0",
+          "group": "id",
+          "hash": "cd1e787dbcb00673e737f3b9fbd1ed13d27e2610f9b9bca860e6c95ccbf4eb2e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5504523980933763749-0",
+          "group": "id",
+          "hash": "b53a7292b38e011dbe6efc79c22d028ddd364da2e6b9aa182915572742330ea9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7848940388465270475-1",
+          "group": "id",
+          "hash": "f37f3f2b0dc57a86dee4ba6ff855283bb4d2f0dea1c5bd1b708853444c2ffcec",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7175633602522221765-0",
+          "group": "id",
+          "hash": "150fb44e2835bd111bc250c41860f5fa8e772ac5f0211895885bfa9fca339d92",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--2667991963230128795-0",
+          "group": "id",
+          "hash": "bcc7fffba0327d6911b1c056a241d448e6384d956532fa66f233b1df7b6cea50",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9117916853695338851-0",
+          "group": "id",
+          "hash": "fac9502c54f01b455720b3b346cd238cc911e605c54a7c084c59c31c4d5e77de",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5629393827601609865-0",
+          "group": "id",
+          "hash": "fd458d492c4ec1e211e3fc8fcacc29061021a512d55c29f685feb469b299c264",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1196143324092985694-0",
+          "group": "id",
+          "hash": "f52b44aaee6270c10c36a0bc4c833765456f488bdb364c3cdcc88ce4629f0c21",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3281642559770623309-1",
+          "group": "id",
+          "hash": "46c41286704e329b949cf29127fffe3986ef58d55e4fc71f64c9559857f11b10",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8380718726832560895-2",
+          "group": "id",
+          "hash": "c2387b339857d53d7700d9a024a4151ab94be911466371876f4a55d694c2e477",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--806401275785095864-3",
+          "group": "id",
+          "hash": "732e5b92503ced9a1f2510dd1f8e8ddee6164af894f21ae22b4de6dcde4dd896",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4083933607531793437-8",
+          "group": "id",
+          "hash": "218ee3dd2f8a060c673a87c1071510e13b0aae0e7f17e24bb5b9bbfde85e0931",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6042608857904435749-0",
+          "group": "id",
+          "hash": "ce8457d59078a699acb70416f88155a96a906b7b7aad43708402e3a3bcc8a4b4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--375135310713422495-0",
+          "group": "id",
+          "hash": "d2675c478d2ce4c97607e30cb39181e633d9b51caf7d3443180fae3911119297",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4924477778898764602-54",
+          "group": "id",
+          "hash": "5e81f4769f7de1b0bd96d61c9f0d3b3b0defd0f9e59459b3e8a133edf12bae33",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5167829171566207857-0",
+          "group": "id",
+          "hash": "30694babd84af1f2c9d4b3916149dd7a5cab43fa958bc805064a5def31f64d45",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8908592808758908032-0",
+          "group": "id",
+          "hash": "80df89d6556f849f1828da91c8a396ff41dec06c2592f233fa7976a2700df2ad",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6961197999855194785-0",
+          "group": "id",
+          "hash": "36c531903b25493bd39a97b3db2784908b21ae09f6fa64f62b9f370ef65bd8a1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4731978889478766166-4",
+          "group": "ko",
+          "hash": "e4abfc8689bf79f4320da73937417949b15d67bfb3ddd2cc4a767e22296ed79b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6777526244104476356-0",
+          "group": "ko",
+          "hash": "d52c178a10556025e2c2c5560b93eb5d770fdf176092ef5279ea7ef31468159f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-959573971131310621-0",
+          "group": "ko",
+          "hash": "29a81b3c9b20903c7e9bcc2eb2d24999436c3573d05aa78119c27fda3cb1be21",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2204178634196261834-3",
+          "group": "ko",
+          "hash": "9bad603404f521372d4e29fca18d8cf831785b635f6a1a8e6b86878e93ec92c2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3519785520722427209-11",
+          "group": "ko",
+          "hash": "b643e3812ccbd852ad117a030756026abbbb5492bda18da7a24dfc6ef80b8202",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--9020032657789962665-0",
+          "group": "ko",
+          "hash": "eb4f616ef1ef28156d0fb4afbee8cb95c000c44df63ad65a524a0763d136d756",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7611052840688982023-3",
+          "group": "ko",
+          "hash": "b75f96d702f58c3ad80cd0f9ed157fdd1e3421156d2b6d3bfd03d9f78614c2e3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-3854704352840109683-1",
+          "group": "ko",
+          "hash": "df98806ab8e1859e6dc22cc7980c438162e2ee72d64f0ec79721727063271af1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3501656389656719737-0",
+          "group": "ko",
+          "hash": "78120c866a4aa3db5dfe44a5696955ff0c894989f165df1e2a35b9fab2e5fa6f",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1390161183847139085-0",
+          "group": "ko",
+          "hash": "61d0a55a987e409669c418f2fe7ca9c430536cc2b56c89289c250b1cc3657f5a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7754957588988072895-0",
+          "group": "ko",
+          "hash": "12992e6a22cd9b3a8de6fdfe33879e5c9069df2fd803d3fde61f9973aba51394",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--5358372969358799329-0",
+          "group": "ko",
+          "hash": "b0abb2d466a604673bc770b075176cf8307935dd7c405e69dc5d82340ad7a4c3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1469093818965592083-1",
+          "group": "ko",
+          "hash": "748e02f3e43e03187d70a5f6632634c00f64c8f3b4ae2dedb4e91efd2df30fbb",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-8123352165806628131-15",
+          "group": "ko",
+          "hash": "4025fc75a1d427081b9b0cd722b81e2edbe45f9557ada2a42396ca65ae28c07e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4223415776635299156-0",
+          "group": "ko",
+          "hash": "3c4ea731e93d07a082d171ba2f5afdd5dea53a21a013847be36e133ab53bef94",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-5340856725918751440-1",
+          "group": "ko",
+          "hash": "3c1baccff095cbc44f4e89694f96ad93ab16ed6b3191c425bd055db636e27ee4",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean--2025350690056048064-7",
+          "group": "ko",
+          "hash": "e3a32c22c0fcc06637a24a17ffbace8e72041f18908bc1f73a1525dc1bf83ae4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3478520046868148420-20",
+          "group": "ko",
+          "hash": "7f9cd02d6cfdaaaf0da7ec95cbf7b82748bfbc147aa19d5135cddd05535351d6",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6466921484966449195-50",
+          "group": "ko",
+          "hash": "0b9f517284c3c399d01df1aa6fd6cdefcd7b7fa5b67f3a83931bf5451c1bcad1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1743220297777040002-22",
+          "group": "ko",
+          "hash": "744eefe54d3cd900fd259b06d64bd8443ca5ac3871747f56e31a107299bacd99",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-2215558459299250288-84",
+          "group": "ko",
+          "hash": "76df54a9a0c529aa89ce2ab0a7cf2f6e7579580b81a066564d1b524eae27d3bf",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-6449945618705090520-0",
+          "group": "ko",
+          "hash": "beb286fbd02f8c9286c5ba93b11f6c4f2190dace94b347166a20110c08f4a280",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7274910267216840990-0",
+          "group": "ko",
+          "hash": "e31ae187d9f3869f9951077dc3cff9558b68a35758508b8017ec3afbea10b89e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4366615047335403822-0",
+          "group": "ko",
+          "hash": "82fc57911762417f97234405174dae75146f85571bb8f3f4d7af2b40d67b2493",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-143463125877409453-1",
+          "group": "ko",
+          "hash": "8e81e4c135427199e84eab669a66a4edee0d6c125523a358d99a339b74f51ed9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--239884639284418581-3",
+          "group": "ko",
+          "hash": "957cc7c40e02d2120b0c30ba39dabe99a712201dc2db6a52dea0ee8437e48cee",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-898676319063778010-0",
+          "group": "ko",
+          "hash": "e30cec1dcbd6b2da27aa6c1fafd13477e1716877421757a8514eaae6477a5ac3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4101276838996007998-0",
+          "group": "ko",
+          "hash": "8b3455c4fb62337622e798150998876e6e9add42b642ec666913da204366ce35",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-148115504649351135-0",
+          "group": "ko",
+          "hash": "a21bb067eac10f8c8549cb1b51a6d42180322ce14aa202e3851ddb1f25c60763",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7766157635581715307-8",
+          "group": "ko",
+          "hash": "12123984480d5240abaf194e21655798fa77051aebdfdd24e3bf67a4a2a290bf",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--8028977936696142934-9",
+          "group": "ko",
+          "hash": "98cb78df2ad020698c713686ae941be01688c51b1a689fe00d1176409b079af6",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-1788659171682415216-4",
+          "group": "ko",
+          "hash": "9a562295a177c0c3b89e1a4cc778da11f3ac082ad50b003f88e0d5e44ac248d4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac401bb55429919431738f4",
+          "group": "bridge",
+          "hash": "5bcd2c054eea3f35bc9dbb5bcc09541e64917b8be7a18241deb6f52c56c4ed5d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a84be095542992a431d1a97",
+          "group": "comparison",
+          "hash": "3d3a05edff5c31681333a859f474f789147916b51feb0f6619f13c24e4fd20c4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8e3ea95542995a26add48d",
+          "group": "bridge",
+          "hash": "5a59ef2e40c5f89adb8c0c6ad0a8019b0e252fff530cf2ee822880eac13599c3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a888abc5542997e5c09a604",
+          "group": "comparison",
+          "hash": "9f8d429c9dfe866b6c70152f44c8452667ad7865f2be735a25ebc98d1e647734",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf8c375542995534e8c7dd",
+          "group": "bridge",
+          "hash": "f4f09e432ea210546df717c2e62f6485d4460f6eee566db92ca42f3f0aefc7d8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7e3a3f5542995ed0d166dd",
+          "group": "comparison",
+          "hash": "6d5e3d349c788b78a31642658f83ffb0e76298c21b992f2296ed79e12ef5032a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8c493e554299653c1aa020",
+          "group": "bridge",
+          "hash": "2f31438f72212c00b061a4b4ecdb9aaaad3cab8aa6eae1b1bb683e5881814385",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f68365542994857a7672e",
+          "group": "comparison",
+          "hash": "ffc0fee9028fd19ae126ddb3c20a46256b6f31ad4a01d39e182d61034918fcc3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8ae0ae55429950cd6afbc2",
+          "group": "bridge",
+          "hash": "6dcbc03af6de2cbc8bcd47ac10f422dcb736a7252371170655568961b971ee2f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a714dea5542994082a3e7a9",
+          "group": "comparison",
+          "hash": "795445857191846e748a45a856fb66cccfa4d951102d152d800ef355edd6412b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5add1aa65542990d50227de1",
+          "group": "bridge",
+          "hash": "13006739a8b55a3897d6a62303c1092bcc7d0f64545c31fe77cb601a3e28650f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8d8eb5554299068b959d3a",
+          "group": "comparison",
+          "hash": "190987e7c02f48b91221bc4914ee26eaec486dab371296a53a5e7e583cdfc663",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7c4a6455429907fabeef53",
+          "group": "bridge",
+          "hash": "ac310fdaedb0e15faf230df32cd8ee77546f82713aa71f1613d01e976e1dca3a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade74285542992fa25da78c",
+          "group": "comparison",
+          "hash": "07c41c6cd0476a2bf0a306491e9a14ee4cf1be4f97b7f78cbcc629130b695308",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8a57fe55429930ff3c0da0",
+          "group": "bridge",
+          "hash": "72d1b5da6eeaf1789df86487da50ad5e9dadb5ffaecb56b6de592aa286c9c1b8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adbe1b355429944faac23a0",
+          "group": "comparison",
+          "hash": "9c7ec3aabc15421ccd3c72b4bb11c9309f2ef86b520a35cde7fd1f0d5bf21ee0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7717635542994aec3b71e3",
+          "group": "bridge",
+          "hash": "0d3981b3ecda2c93d5a5a9699b67dd350c72841af3313df7e7a689fe6f3702af",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae249925542994d89d5b3c1",
+          "group": "comparison",
+          "hash": "9d7615452c8af1c8b642f9223cc5ff21371dc6aef37cd6b62a79b1556c8761e5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88a19a5542997e5c09a64b",
+          "group": "bridge",
+          "hash": "7c9dddbec5594376bce6af1dbb58c2d9a37a283bfe42c0d92abdac2d00796a19",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75a76b5542992db9473697",
+          "group": "comparison",
+          "hash": "846d6d6df1b1921cac5a0e384a4bb3422b3c6df370013ca1c8386558403748c2",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88401c5542994846c1ce60",
+          "group": "bridge",
+          "hash": "382131863c9857f7c65ab353b28d5f186f731840399fd01e6bcf786ec939dea8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a86ec9f55429960ec39b6d7",
+          "group": "comparison",
+          "hash": "9d4d0a9b4f2c197360ea52dc9a6113e2c121c8afdc594ab2d2d389ec1263d7dd",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7fb23f5542994857a767be",
+          "group": "bridge",
+          "hash": "bfec47f97df5780878ef3ad5faed4fe214567d8f5d89fa11e585626d03012d27",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac13a3d5542996f0d89cc75",
+          "group": "comparison",
+          "hash": "926b0c96f840f9042f64b1562f38705773810f26e770352e4764260fd7fb66d4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf0ae45542992d7e9f9286",
+          "group": "bridge",
+          "hash": "de1398a3dbcb7090151ba7ad9b9a6bd0d6eb268d1b9165333f5d732c7b99a6c7",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b76225542997c3ec9719c",
+          "group": "comparison",
+          "hash": "33e20dd4ad1d8942ec8069fe71a2faa77d8a499cfd61bf91ce7a8967a62e0f0e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae0ff95554299422ee995b0",
+          "group": "bridge",
+          "hash": "46010a3ace6e7bd1c2a4e81ff64d41ef703e25163d12a1d71f4d830c902da5b0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade2bce5542997c77aded96",
+          "group": "comparison",
+          "hash": "4c0f9e0366c9bde14f7f7e3c71718ba6f6c7bfb6ea92cf62cb412bf8f0479703",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a776a805542993735360269",
+          "group": "bridge",
+          "hash": "a068409a4f38d1ef699af51ea05caeff642b7bb30e8fc374ea4d32d385577d3b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfde655542997719eab6f2",
+          "group": "comparison",
+          "hash": "32094299ec13a9a894cd3ab9ba56d35b07b4e5372fa4e5ce584d48204bb29fe5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a838fcd5542992ef85e2305",
+          "group": "bridge",
+          "hash": "a7f0b0cc3fe61a9dcde152b986a3e8691da89d7230eaf68e180ffee8d0852754",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a72aec45542994cef4bc3d7",
+          "group": "comparison",
+          "hash": "c71f132b0213ef375ee9b45266eac31ecf763480ed0aec6fc16f556b1683adb0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75e60e55429976ec32bc88",
+          "group": "bridge",
+          "hash": "9ef9ccf4e26c9d24c1f84705811431d0aa4b49168db5c14598e88c1f3d68836c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adff4a555429925eb1afb91",
+          "group": "comparison",
+          "hash": "2184d2bb87ba2dfd85fafab2465b2bfca53ea165cd3808f0ed6c8e63ae5775a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab5c263554299488d4d9a18",
+          "group": "bridge",
+          "hash": "4bef16df1755bca99ff5f132ef91c6777ca4ceda51605626abff54c8adfd9026",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a89d3e15542992e4fca83d4",
+          "group": "comparison",
+          "hash": "bad7df0a08cf0dd4a659fcd66f080874b4385cadc9bc28818b4506a64ecd0b5c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adfa451554299025d62a319",
+          "group": "bridge",
+          "hash": "59f0549798c3cd693d9f4d564eb154f720daff38b76d351bb0a6d068828f57c0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ddfc55542995f4f4022e9",
+          "group": "comparison",
+          "hash": "fcd7922266f410e837d7301e48120c0a00c5bef2594ae0efb5fb7475d3854fb3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7331705542991f9a20c67a",
+          "group": "bridge",
+          "hash": "3831d05b162dc5690a67c911d3d6a1763cd5f286b0813a4c0847bdb2b3ad7ddc",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab871725542990e739ec8f8",
+          "group": "comparison",
+          "hash": "bd58d6258a461112dcce2e43729bbefccec7f1bf3820e4a5c4ec811b7acab96e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac2943a55429921a00aafce",
+          "group": "bridge",
+          "hash": "1a9e230794e19f2887e194fbd6add61251c5540261641aa71487469a9fdc62ef",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83108d55429966c78a6b1e",
+          "group": "comparison",
+          "hash": "0ff350ebf7420bb1c35950b8ba580b39580588468b1b2d76cf6db8a0b00ab1f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8634fe554299211dda2aac",
+          "group": "bridge",
+          "hash": "0603e8c1cbe028cea5ddd97405e72ef0750f04ba3674a4688fbd4829406d8abc",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab29486554299545a2cf9a4",
+          "group": "comparison",
+          "hash": "e0dac6f4930c1d61170360e29179eda46d64054995dde59ac0a002e27f111f37",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab92f52554299131ca422a9",
+          "group": "bridge",
+          "hash": "45f16144c18cb09894ec3e2410e50711f7edcd915b80bf7c7151701dda0ee98a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a793ea55542994bb9456fce",
+          "group": "comparison",
+          "hash": "5b19cd3d1167f0766aa095b783841d9028b1de124c274dc5c63b289189c16619",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab9535a5542996be202047e",
+          "group": "bridge",
+          "hash": "e4432baa90819aaef51d2a7f8e148bf7e679610f3173752fabb4dcb2d0f418d3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8637415542994775f60724",
+          "group": "comparison",
+          "hash": "51307bb071033e70e06cabd9478ce0f81583f2dd379cd00ba6a409f7f7c9f15b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a90580655429933b8a204ef",
+          "group": "bridge",
+          "hash": "11d2d4b5fb4b0badab43960702e371ff803d3c6dbd1ac40a96ce15a352b21702",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f7b3b5542992097ad2f81",
+          "group": "comparison",
+          "hash": "83d5405d8214677b233a4882db15e8904d59e5267396b4f5a148aa2806d90364",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a82930655429966c78a6a5e",
+          "group": "bridge",
+          "hash": "7d12ba56e9f8b3dc64f77c87318c4f37bc12cfbf1a37573cdf3e4fa683f20155",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae385df5542992f92d82305",
+          "group": "comparison",
+          "hash": "af209876ae5359924d3e7faef975b9c6d3e0073fe72b4256697b0ecc26f8a79c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a862b0b554299211dda2a98",
+          "group": "bridge",
+          "hash": "eab0c0d0c7d5b20396dc0d937640c9db0d47b3c7a19833e4f180dfe8a27e1f48",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7299e75542991f9a20c524",
+          "group": "comparison",
+          "hash": "6c68aa23ef6ba2bea785a0a26e183a66632ee46ce6a016726fb639b300a5b007",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a803ed45542996402f6a496",
+          "group": "bridge",
+          "hash": "2bdc08cbe4b8f470d5254d1215b1e5151773da970b75c52a697b95b29eb26545",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab96c93554299743d22eb63",
+          "group": "comparison",
+          "hash": "7661d7de97cac1e902c5302635874c1b7a235fea2f7ad31a06d29f3f48a3b9ca",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83438955429966c78a6b61",
+          "group": "bridge",
+          "hash": "9d2c7ded0d247b299b40074a1588d48200e3a03d93069cf3e0502f739cf752a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b66135542997c3ec97145",
+          "group": "comparison",
+          "hash": "77d7a628871ca9a223d23510e4b1b58fe7a86c4b3b297a08027ffc06ca781140",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75d9c05542992db94736f6",
+          "group": "bridge",
+          "hash": "8f5112909de91fcec465abce12ed799baaf7512e334ce50af427adf27b0b27a3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ec6f355429934daa2fc61",
+          "group": "comparison",
+          "hash": "3c56c62c6c9af659e8e69a5b81628758e7ac8556b1d1b8cedf4e04cb26843d50",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7613c15542994ccc9186bf",
+          "group": "bridge",
+          "hash": "b8a54a4f79459a3f4567fe28424a3727534b352a537a5a3f509709974a54f3fa",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfa0285542990832d3a171",
+          "group": "comparison",
+          "hash": "beb09a31252cc0e5993ebf33d4bd067a17768dc93e9aa3471b5fdfb19b483299",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8887a055429938390d3f72",
+          "group": "bridge",
+          "hash": "4c706e079b25db35cb40418feffb42eab302ef83cb014addbc5edf6946204222",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae1e9635542997f29b3c19e",
+          "group": "comparison",
+          "hash": "70994e39d2e300c1e3c47d869b88fa35cfce10888523e514bc8fa71327953f3c",
+          "exact": false,
+          "quoted": true
+        }
+      ],
+      "summary": {
+        "id": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 32
+        },
+        "ko": {
+          "count": 32,
+          "exact": 16,
+          "quoted": 30
+        },
+        "bridge": {
+          "count": 32,
+          "exact": 12,
+          "quoted": 32
+        },
+        "comparison": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 32
+        }
+      }
+    },
+    {
+      "engine": "spyrm",
+      "seed": 91,
+      "checkpoint": "f833eeaa0f02b5f5cfae5d9b808287e269a5d2c29c893f0bd00000ecc95156d0",
+      "cases": [
+        {
+          "id": "tydi-indonesian-6642048640433333226-1",
+          "group": "id",
+          "hash": "09db18c996155a599601756dbc84e05025da4ec4eb4c46d718992038031eb54b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--946152862847362246-5",
+          "group": "id",
+          "hash": "b4d1d593b240bacf068e96628b4aac992a6c44aca7dc4891ef8438f51f8ab844",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-2036433024400206392-0",
+          "group": "id",
+          "hash": "bea6287ecc2c5aa33c3ed088da04065dc1341958235e09a8de0ec11bad3b739e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3853087137648665184-0",
+          "group": "id",
+          "hash": "61e3234f0b2f6aee44bd518fa9aae67d687f6444bbc66b01f18d05d925f5c436",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8549766724318606626-0",
+          "group": "id",
+          "hash": "61697e084834fbb2cf9ceebd945b42bdb9cd7cee96e0eaeb3df2232ccc95a3f0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--904221691152630074-1",
+          "group": "id",
+          "hash": "f7851bcd4a7d788688b4c519804d46d1989f40ff0985cc2641aeb22d709387f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5493664379047958017-8",
+          "group": "id",
+          "hash": "8880e4a43c3111bf540bccc6cf483135faedd87b35fa43f3562408b80ad72d9d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1906590851264221380-1",
+          "group": "id",
+          "hash": "4ca76a587149090dbf127e7f960d5739b671575bad43d4a666fe72a7f30d8ff3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3683035370203180217-1",
+          "group": "id",
+          "hash": "77459b9b941bcb4714d0c121313c900ecf30541d158eb2b9b178cdb8eca6457e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5857681310548958575-0",
+          "group": "id",
+          "hash": "9b93e9b95cab4dde260adc1d8ddcd80087082c8055542f5784424c61483e425a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8187875428315456042-0",
+          "group": "id",
+          "hash": "52bb7cc738dbf5e5eee2c76754d87904e6750c63eda5e0a866197d2e16d9c142",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9008769043131219120-31",
+          "group": "id",
+          "hash": "146d8f786d26ff0f537464222c046c5c4bf061c064ede6bec88d4c5abd0dfdf9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3090441137268449671-1",
+          "group": "id",
+          "hash": "68722dedde84631c45b4aade9365a91aa6fd11c5766e66191ffbf07361204a4c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8422154359215375503-3",
+          "group": "id",
+          "hash": "619da0bfc8b636e3c94648a86db302b2ae26de94f4450673a55c56a33c68a08c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--1442664571146567437-0",
+          "group": "id",
+          "hash": "cd1e787dbcb00673e737f3b9fbd1ed13d27e2610f9b9bca860e6c95ccbf4eb2e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5504523980933763749-0",
+          "group": "id",
+          "hash": "b53a7292b38e011dbe6efc79c22d028ddd364da2e6b9aa182915572742330ea9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7848940388465270475-1",
+          "group": "id",
+          "hash": "f37f3f2b0dc57a86dee4ba6ff855283bb4d2f0dea1c5bd1b708853444c2ffcec",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7175633602522221765-0",
+          "group": "id",
+          "hash": "150fb44e2835bd111bc250c41860f5fa8e772ac5f0211895885bfa9fca339d92",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--2667991963230128795-0",
+          "group": "id",
+          "hash": "bcc7fffba0327d6911b1c056a241d448e6384d956532fa66f233b1df7b6cea50",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9117916853695338851-0",
+          "group": "id",
+          "hash": "fac9502c54f01b455720b3b346cd238cc911e605c54a7c084c59c31c4d5e77de",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5629393827601609865-0",
+          "group": "id",
+          "hash": "264705511825497cf4b8f94d940fa9240ac257959043ac115884f63721d64a30",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1196143324092985694-0",
+          "group": "id",
+          "hash": "088c8a32cd8ac18d72b3ec259c74ebd47ee2a6567c1ef9db1390977b32a40788",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3281642559770623309-1",
+          "group": "id",
+          "hash": "46c41286704e329b949cf29127fffe3986ef58d55e4fc71f64c9559857f11b10",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8380718726832560895-2",
+          "group": "id",
+          "hash": "c2387b339857d53d7700d9a024a4151ab94be911466371876f4a55d694c2e477",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--806401275785095864-3",
+          "group": "id",
+          "hash": "732e5b92503ced9a1f2510dd1f8e8ddee6164af894f21ae22b4de6dcde4dd896",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4083933607531793437-8",
+          "group": "id",
+          "hash": "218ee3dd2f8a060c673a87c1071510e13b0aae0e7f17e24bb5b9bbfde85e0931",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6042608857904435749-0",
+          "group": "id",
+          "hash": "ce8457d59078a699acb70416f88155a96a906b7b7aad43708402e3a3bcc8a4b4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--375135310713422495-0",
+          "group": "id",
+          "hash": "d2675c478d2ce4c97607e30cb39181e633d9b51caf7d3443180fae3911119297",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4924477778898764602-54",
+          "group": "id",
+          "hash": "5e81f4769f7de1b0bd96d61c9f0d3b3b0defd0f9e59459b3e8a133edf12bae33",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5167829171566207857-0",
+          "group": "id",
+          "hash": "2b5d2ba5803e6fe3a2bc08b5f3965f47a92918a9c44b8090618d5d5a2876cf8c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8908592808758908032-0",
+          "group": "id",
+          "hash": "8352dd9eb8b64669e0a8347fd37ae6e5cd67c817f2b4b1eec4475d466ab59eb7",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6961197999855194785-0",
+          "group": "id",
+          "hash": "36c531903b25493bd39a97b3db2784908b21ae09f6fa64f62b9f370ef65bd8a1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4731978889478766166-4",
+          "group": "ko",
+          "hash": "e4abfc8689bf79f4320da73937417949b15d67bfb3ddd2cc4a767e22296ed79b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6777526244104476356-0",
+          "group": "ko",
+          "hash": "d52c178a10556025e2c2c5560b93eb5d770fdf176092ef5279ea7ef31468159f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-959573971131310621-0",
+          "group": "ko",
+          "hash": "ece86274aea9f244aae90f6beb7afdad871e1001fbc19245e2485c9377af1e8b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2204178634196261834-3",
+          "group": "ko",
+          "hash": "9bad603404f521372d4e29fca18d8cf831785b635f6a1a8e6b86878e93ec92c2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3519785520722427209-11",
+          "group": "ko",
+          "hash": "b643e3812ccbd852ad117a030756026abbbb5492bda18da7a24dfc6ef80b8202",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--9020032657789962665-0",
+          "group": "ko",
+          "hash": "eb4f616ef1ef28156d0fb4afbee8cb95c000c44df63ad65a524a0763d136d756",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7611052840688982023-3",
+          "group": "ko",
+          "hash": "e1090312592df36055d84b1de10f5178037d6d93045c33e6ab1158d1fb95ec7b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-3854704352840109683-1",
+          "group": "ko",
+          "hash": "df98806ab8e1859e6dc22cc7980c438162e2ee72d64f0ec79721727063271af1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3501656389656719737-0",
+          "group": "ko",
+          "hash": "78120c866a4aa3db5dfe44a5696955ff0c894989f165df1e2a35b9fab2e5fa6f",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1390161183847139085-0",
+          "group": "ko",
+          "hash": "61d0a55a987e409669c418f2fe7ca9c430536cc2b56c89289c250b1cc3657f5a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7754957588988072895-0",
+          "group": "ko",
+          "hash": "a0a4206cc50bfc742f0f1d0b55a904e889164204db2508dfc9e472de36049f3f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--5358372969358799329-0",
+          "group": "ko",
+          "hash": "b0abb2d466a604673bc770b075176cf8307935dd7c405e69dc5d82340ad7a4c3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1469093818965592083-1",
+          "group": "ko",
+          "hash": "748e02f3e43e03187d70a5f6632634c00f64c8f3b4ae2dedb4e91efd2df30fbb",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-8123352165806628131-15",
+          "group": "ko",
+          "hash": "4025fc75a1d427081b9b0cd722b81e2edbe45f9557ada2a42396ca65ae28c07e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4223415776635299156-0",
+          "group": "ko",
+          "hash": "3c4ea731e93d07a082d171ba2f5afdd5dea53a21a013847be36e133ab53bef94",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-5340856725918751440-1",
+          "group": "ko",
+          "hash": "79a931eb59bf4fd5010feedcf114368fdcf0729094cf003d60f9cc44f0b28506",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2025350690056048064-7",
+          "group": "ko",
+          "hash": "679b3fe58ea4b7378c418d79dbe3e89efb352ae7ea58f293a356e6c38e20f1f1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3478520046868148420-20",
+          "group": "ko",
+          "hash": "eebe479469c62b099b8d6f59b707f28f15ea53b00c227b889fe101b52b1253d1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6466921484966449195-50",
+          "group": "ko",
+          "hash": "0b9f517284c3c399d01df1aa6fd6cdefcd7b7fa5b67f3a83931bf5451c1bcad1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1743220297777040002-22",
+          "group": "ko",
+          "hash": "d779f3d8da395c8a3721baaf9c6b509242c8a7c0db3870aeb34666f6c18c62b2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-2215558459299250288-84",
+          "group": "ko",
+          "hash": "e2d972595d6b7d0bd44ff5aa0baa72ef2ac76573ebefd0eec0c4dadde3934b37",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-6449945618705090520-0",
+          "group": "ko",
+          "hash": "beb286fbd02f8c9286c5ba93b11f6c4f2190dace94b347166a20110c08f4a280",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7274910267216840990-0",
+          "group": "ko",
+          "hash": "e31ae187d9f3869f9951077dc3cff9558b68a35758508b8017ec3afbea10b89e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4366615047335403822-0",
+          "group": "ko",
+          "hash": "82fc57911762417f97234405174dae75146f85571bb8f3f4d7af2b40d67b2493",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-143463125877409453-1",
+          "group": "ko",
+          "hash": "8e81e4c135427199e84eab669a66a4edee0d6c125523a358d99a339b74f51ed9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--239884639284418581-3",
+          "group": "ko",
+          "hash": "e6fb9b2ff67a3e13e184a381ca06a6e2b242493043b5d77b60bdac7fb2fbbe1c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-898676319063778010-0",
+          "group": "ko",
+          "hash": "e30cec1dcbd6b2da27aa6c1fafd13477e1716877421757a8514eaae6477a5ac3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4101276838996007998-0",
+          "group": "ko",
+          "hash": "060672b8531404f598515957df33d6387e0647cbc382d35ef286fa3466362384",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-148115504649351135-0",
+          "group": "ko",
+          "hash": "a21bb067eac10f8c8549cb1b51a6d42180322ce14aa202e3851ddb1f25c60763",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7766157635581715307-8",
+          "group": "ko",
+          "hash": "12123984480d5240abaf194e21655798fa77051aebdfdd24e3bf67a4a2a290bf",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--8028977936696142934-9",
+          "group": "ko",
+          "hash": "98cb78df2ad020698c713686ae941be01688c51b1a689fe00d1176409b079af6",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-1788659171682415216-4",
+          "group": "ko",
+          "hash": "9a562295a177c0c3b89e1a4cc778da11f3ac082ad50b003f88e0d5e44ac248d4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac401bb55429919431738f4",
+          "group": "bridge",
+          "hash": "5bcd2c054eea3f35bc9dbb5bcc09541e64917b8be7a18241deb6f52c56c4ed5d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a84be095542992a431d1a97",
+          "group": "comparison",
+          "hash": "3d3a05edff5c31681333a859f474f789147916b51feb0f6619f13c24e4fd20c4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8e3ea95542995a26add48d",
+          "group": "bridge",
+          "hash": "02769062c120c8f191f4b2f4018632247c4adaa2c3f630a89a07b703e9c151d5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a888abc5542997e5c09a604",
+          "group": "comparison",
+          "hash": "9f8d429c9dfe866b6c70152f44c8452667ad7865f2be735a25ebc98d1e647734",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf8c375542995534e8c7dd",
+          "group": "bridge",
+          "hash": "d7c7673ba8ca7b0f04b1af4df026cbea7fed5b8acf59b27d33ef988c60eff054",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7e3a3f5542995ed0d166dd",
+          "group": "comparison",
+          "hash": "6d5e3d349c788b78a31642658f83ffb0e76298c21b992f2296ed79e12ef5032a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8c493e554299653c1aa020",
+          "group": "bridge",
+          "hash": "2f31438f72212c00b061a4b4ecdb9aaaad3cab8aa6eae1b1bb683e5881814385",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f68365542994857a7672e",
+          "group": "comparison",
+          "hash": "6fe5c99e8f89a16d0718a07f5e3e28b1fd0c81a5a9f4c75355c8d6c06f3ccd21",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8ae0ae55429950cd6afbc2",
+          "group": "bridge",
+          "hash": "6dcbc03af6de2cbc8bcd47ac10f422dcb736a7252371170655568961b971ee2f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a714dea5542994082a3e7a9",
+          "group": "comparison",
+          "hash": "795445857191846e748a45a856fb66cccfa4d951102d152d800ef355edd6412b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5add1aa65542990d50227de1",
+          "group": "bridge",
+          "hash": "13006739a8b55a3897d6a62303c1092bcc7d0f64545c31fe77cb601a3e28650f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8d8eb5554299068b959d3a",
+          "group": "comparison",
+          "hash": "190987e7c02f48b91221bc4914ee26eaec486dab371296a53a5e7e583cdfc663",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7c4a6455429907fabeef53",
+          "group": "bridge",
+          "hash": "ac310fdaedb0e15faf230df32cd8ee77546f82713aa71f1613d01e976e1dca3a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade74285542992fa25da78c",
+          "group": "comparison",
+          "hash": "07c41c6cd0476a2bf0a306491e9a14ee4cf1be4f97b7f78cbcc629130b695308",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8a57fe55429930ff3c0da0",
+          "group": "bridge",
+          "hash": "72d1b5da6eeaf1789df86487da50ad5e9dadb5ffaecb56b6de592aa286c9c1b8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adbe1b355429944faac23a0",
+          "group": "comparison",
+          "hash": "9c7ec3aabc15421ccd3c72b4bb11c9309f2ef86b520a35cde7fd1f0d5bf21ee0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7717635542994aec3b71e3",
+          "group": "bridge",
+          "hash": "0d3981b3ecda2c93d5a5a9699b67dd350c72841af3313df7e7a689fe6f3702af",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae249925542994d89d5b3c1",
+          "group": "comparison",
+          "hash": "9d7615452c8af1c8b642f9223cc5ff21371dc6aef37cd6b62a79b1556c8761e5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88a19a5542997e5c09a64b",
+          "group": "bridge",
+          "hash": "19c3d6e4f5c8b0da71e2d0fb9a7db15b030db09a672f7d57705c278b2c0e4979",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75a76b5542992db9473697",
+          "group": "comparison",
+          "hash": "846d6d6df1b1921cac5a0e384a4bb3422b3c6df370013ca1c8386558403748c2",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88401c5542994846c1ce60",
+          "group": "bridge",
+          "hash": "d54123de468bd42ea00dafbd777f85fe5fa1ff6404d9838c007953c25c92a1c5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a86ec9f55429960ec39b6d7",
+          "group": "comparison",
+          "hash": "9d4d0a9b4f2c197360ea52dc9a6113e2c121c8afdc594ab2d2d389ec1263d7dd",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7fb23f5542994857a767be",
+          "group": "bridge",
+          "hash": "bfec47f97df5780878ef3ad5faed4fe214567d8f5d89fa11e585626d03012d27",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac13a3d5542996f0d89cc75",
+          "group": "comparison",
+          "hash": "926b0c96f840f9042f64b1562f38705773810f26e770352e4764260fd7fb66d4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf0ae45542992d7e9f9286",
+          "group": "bridge",
+          "hash": "de1398a3dbcb7090151ba7ad9b9a6bd0d6eb268d1b9165333f5d732c7b99a6c7",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b76225542997c3ec9719c",
+          "group": "comparison",
+          "hash": "33e20dd4ad1d8942ec8069fe71a2faa77d8a499cfd61bf91ce7a8967a62e0f0e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae0ff95554299422ee995b0",
+          "group": "bridge",
+          "hash": "46010a3ace6e7bd1c2a4e81ff64d41ef703e25163d12a1d71f4d830c902da5b0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade2bce5542997c77aded96",
+          "group": "comparison",
+          "hash": "4c0f9e0366c9bde14f7f7e3c71718ba6f6c7bfb6ea92cf62cb412bf8f0479703",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a776a805542993735360269",
+          "group": "bridge",
+          "hash": "a068409a4f38d1ef699af51ea05caeff642b7bb30e8fc374ea4d32d385577d3b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfde655542997719eab6f2",
+          "group": "comparison",
+          "hash": "32094299ec13a9a894cd3ab9ba56d35b07b4e5372fa4e5ce584d48204bb29fe5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a838fcd5542992ef85e2305",
+          "group": "bridge",
+          "hash": "a7f0b0cc3fe61a9dcde152b986a3e8691da89d7230eaf68e180ffee8d0852754",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a72aec45542994cef4bc3d7",
+          "group": "comparison",
+          "hash": "c71f132b0213ef375ee9b45266eac31ecf763480ed0aec6fc16f556b1683adb0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75e60e55429976ec32bc88",
+          "group": "bridge",
+          "hash": "9ef9ccf4e26c9d24c1f84705811431d0aa4b49168db5c14598e88c1f3d68836c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adff4a555429925eb1afb91",
+          "group": "comparison",
+          "hash": "2184d2bb87ba2dfd85fafab2465b2bfca53ea165cd3808f0ed6c8e63ae5775a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab5c263554299488d4d9a18",
+          "group": "bridge",
+          "hash": "988c8160b754c01d1a62b7def28a8b1bcafc842ce2e48f27f9447095d72967e6",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a89d3e15542992e4fca83d4",
+          "group": "comparison",
+          "hash": "e52cfc1d52ef66b72a03f8f56d8895d6a4148172c290f77b27fc1fbac2a34aab",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adfa451554299025d62a319",
+          "group": "bridge",
+          "hash": "59f0549798c3cd693d9f4d564eb154f720daff38b76d351bb0a6d068828f57c0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ddfc55542995f4f4022e9",
+          "group": "comparison",
+          "hash": "fcd7922266f410e837d7301e48120c0a00c5bef2594ae0efb5fb7475d3854fb3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7331705542991f9a20c67a",
+          "group": "bridge",
+          "hash": "3831d05b162dc5690a67c911d3d6a1763cd5f286b0813a4c0847bdb2b3ad7ddc",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab871725542990e739ec8f8",
+          "group": "comparison",
+          "hash": "bd58d6258a461112dcce2e43729bbefccec7f1bf3820e4a5c4ec811b7acab96e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac2943a55429921a00aafce",
+          "group": "bridge",
+          "hash": "1a9e230794e19f2887e194fbd6add61251c5540261641aa71487469a9fdc62ef",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83108d55429966c78a6b1e",
+          "group": "comparison",
+          "hash": "0ff350ebf7420bb1c35950b8ba580b39580588468b1b2d76cf6db8a0b00ab1f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8634fe554299211dda2aac",
+          "group": "bridge",
+          "hash": "0603e8c1cbe028cea5ddd97405e72ef0750f04ba3674a4688fbd4829406d8abc",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab29486554299545a2cf9a4",
+          "group": "comparison",
+          "hash": "e0dac6f4930c1d61170360e29179eda46d64054995dde59ac0a002e27f111f37",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab92f52554299131ca422a9",
+          "group": "bridge",
+          "hash": "45f16144c18cb09894ec3e2410e50711f7edcd915b80bf7c7151701dda0ee98a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a793ea55542994bb9456fce",
+          "group": "comparison",
+          "hash": "5b19cd3d1167f0766aa095b783841d9028b1de124c274dc5c63b289189c16619",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab9535a5542996be202047e",
+          "group": "bridge",
+          "hash": "e4432baa90819aaef51d2a7f8e148bf7e679610f3173752fabb4dcb2d0f418d3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8637415542994775f60724",
+          "group": "comparison",
+          "hash": "51307bb071033e70e06cabd9478ce0f81583f2dd379cd00ba6a409f7f7c9f15b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a90580655429933b8a204ef",
+          "group": "bridge",
+          "hash": "11d2d4b5fb4b0badab43960702e371ff803d3c6dbd1ac40a96ce15a352b21702",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f7b3b5542992097ad2f81",
+          "group": "comparison",
+          "hash": "83d5405d8214677b233a4882db15e8904d59e5267396b4f5a148aa2806d90364",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a82930655429966c78a6a5e",
+          "group": "bridge",
+          "hash": "7d12ba56e9f8b3dc64f77c87318c4f37bc12cfbf1a37573cdf3e4fa683f20155",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae385df5542992f92d82305",
+          "group": "comparison",
+          "hash": "af209876ae5359924d3e7faef975b9c6d3e0073fe72b4256697b0ecc26f8a79c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a862b0b554299211dda2a98",
+          "group": "bridge",
+          "hash": "4b9a7f50c0bb198c6f5414c5a8459f5d216d34ab521ea94c060ea35cac66f900",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7299e75542991f9a20c524",
+          "group": "comparison",
+          "hash": "6c68aa23ef6ba2bea785a0a26e183a66632ee46ce6a016726fb639b300a5b007",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a803ed45542996402f6a496",
+          "group": "bridge",
+          "hash": "72dd535753a407151f413c31e17a8858623ad9e319e87af041446105e6db7fd0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab96c93554299743d22eb63",
+          "group": "comparison",
+          "hash": "7661d7de97cac1e902c5302635874c1b7a235fea2f7ad31a06d29f3f48a3b9ca",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83438955429966c78a6b61",
+          "group": "bridge",
+          "hash": "9d2c7ded0d247b299b40074a1588d48200e3a03d93069cf3e0502f739cf752a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b66135542997c3ec97145",
+          "group": "comparison",
+          "hash": "77d7a628871ca9a223d23510e4b1b58fe7a86c4b3b297a08027ffc06ca781140",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75d9c05542992db94736f6",
+          "group": "bridge",
+          "hash": "8f5112909de91fcec465abce12ed799baaf7512e334ce50af427adf27b0b27a3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ec6f355429934daa2fc61",
+          "group": "comparison",
+          "hash": "3c56c62c6c9af659e8e69a5b81628758e7ac8556b1d1b8cedf4e04cb26843d50",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7613c15542994ccc9186bf",
+          "group": "bridge",
+          "hash": "b8a54a4f79459a3f4567fe28424a3727534b352a537a5a3f509709974a54f3fa",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfa0285542990832d3a171",
+          "group": "comparison",
+          "hash": "beb09a31252cc0e5993ebf33d4bd067a17768dc93e9aa3471b5fdfb19b483299",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8887a055429938390d3f72",
+          "group": "bridge",
+          "hash": "4c706e079b25db35cb40418feffb42eab302ef83cb014addbc5edf6946204222",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae1e9635542997f29b3c19e",
+          "group": "comparison",
+          "hash": "70994e39d2e300c1e3c47d869b88fa35cfce10888523e514bc8fa71327953f3c",
+          "exact": false,
+          "quoted": true
+        }
+      ],
+      "summary": {
+        "id": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 32
+        },
+        "ko": {
+          "count": 32,
+          "exact": 14,
+          "quoted": 31
+        },
+        "bridge": {
+          "count": 32,
+          "exact": 13,
+          "quoted": 32
+        },
+        "comparison": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 32
+        }
+      }
+    },
+    {
+      "engine": "pythia",
+      "seed": 91,
+      "checkpoint": "e47ef8e534a7da2f65bc997dd49ec658960fee9c8b1cb44233434bc52d8f6c91",
+      "cases": [
+        {
+          "id": "tydi-indonesian-6642048640433333226-1",
+          "group": "id",
+          "hash": "09db18c996155a599601756dbc84e05025da4ec4eb4c46d718992038031eb54b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--946152862847362246-5",
+          "group": "id",
+          "hash": "b4d1d593b240bacf068e96628b4aac992a6c44aca7dc4891ef8438f51f8ab844",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-2036433024400206392-0",
+          "group": "id",
+          "hash": "f19b3cdc3dd7462e3d177f95bd270fc3361e946ba0bb9d54167822893dca4c8c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3853087137648665184-0",
+          "group": "id",
+          "hash": "61e3234f0b2f6aee44bd518fa9aae67d687f6444bbc66b01f18d05d925f5c436",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8549766724318606626-0",
+          "group": "id",
+          "hash": "61697e084834fbb2cf9ceebd945b42bdb9cd7cee96e0eaeb3df2232ccc95a3f0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--904221691152630074-1",
+          "group": "id",
+          "hash": "f7851bcd4a7d788688b4c519804d46d1989f40ff0985cc2641aeb22d709387f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5493664379047958017-8",
+          "group": "id",
+          "hash": "8880e4a43c3111bf540bccc6cf483135faedd87b35fa43f3562408b80ad72d9d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1906590851264221380-1",
+          "group": "id",
+          "hash": "4ca76a587149090dbf127e7f960d5739b671575bad43d4a666fe72a7f30d8ff3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3683035370203180217-1",
+          "group": "id",
+          "hash": "77459b9b941bcb4714d0c121313c900ecf30541d158eb2b9b178cdb8eca6457e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5857681310548958575-0",
+          "group": "id",
+          "hash": "0bde17632192c9f4e22b8008d583a6064d0a5f1c314e0b7c817e202bad2eaf68",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8187875428315456042-0",
+          "group": "id",
+          "hash": "52bb7cc738dbf5e5eee2c76754d87904e6750c63eda5e0a866197d2e16d9c142",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9008769043131219120-31",
+          "group": "id",
+          "hash": "146d8f786d26ff0f537464222c046c5c4bf061c064ede6bec88d4c5abd0dfdf9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3090441137268449671-1",
+          "group": "id",
+          "hash": "68722dedde84631c45b4aade9365a91aa6fd11c5766e66191ffbf07361204a4c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8422154359215375503-3",
+          "group": "id",
+          "hash": "619da0bfc8b636e3c94648a86db302b2ae26de94f4450673a55c56a33c68a08c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--1442664571146567437-0",
+          "group": "id",
+          "hash": "e69ada401eb9f72b7b41d7a3ae68447ade3aafa18c3294dc94a5ce7e8913838c",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-indonesian-5504523980933763749-0",
+          "group": "id",
+          "hash": "b53a7292b38e011dbe6efc79c22d028ddd364da2e6b9aa182915572742330ea9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7848940388465270475-1",
+          "group": "id",
+          "hash": "f37f3f2b0dc57a86dee4ba6ff855283bb4d2f0dea1c5bd1b708853444c2ffcec",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-7175633602522221765-0",
+          "group": "id",
+          "hash": "150fb44e2835bd111bc250c41860f5fa8e772ac5f0211895885bfa9fca339d92",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--2667991963230128795-0",
+          "group": "id",
+          "hash": "bcc7fffba0327d6911b1c056a241d448e6384d956532fa66f233b1df7b6cea50",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--9117916853695338851-0",
+          "group": "id",
+          "hash": "fac9502c54f01b455720b3b346cd238cc911e605c54a7c084c59c31c4d5e77de",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--5629393827601609865-0",
+          "group": "id",
+          "hash": "307225e0208cf8e92b2bbff8a8839fd0267f5d5f3a20d7fbe966298a67cf0d4a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-1196143324092985694-0",
+          "group": "id",
+          "hash": "553b18b6683c9a4e8c81ad935a3f9612a2522b640b09bae7470c575924dd9fdf",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-3281642559770623309-1",
+          "group": "id",
+          "hash": "46c41286704e329b949cf29127fffe3986ef58d55e4fc71f64c9559857f11b10",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--8380718726832560895-2",
+          "group": "id",
+          "hash": "c2387b339857d53d7700d9a024a4151ab94be911466371876f4a55d694c2e477",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--806401275785095864-3",
+          "group": "id",
+          "hash": "732e5b92503ced9a1f2510dd1f8e8ddee6164af894f21ae22b4de6dcde4dd896",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4083933607531793437-8",
+          "group": "id",
+          "hash": "218ee3dd2f8a060c673a87c1071510e13b0aae0e7f17e24bb5b9bbfde85e0931",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6042608857904435749-0",
+          "group": "id",
+          "hash": "ce8457d59078a699acb70416f88155a96a906b7b7aad43708402e3a3bcc8a4b4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian--375135310713422495-0",
+          "group": "id",
+          "hash": "d2675c478d2ce4c97607e30cb39181e633d9b51caf7d3443180fae3911119297",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-4924477778898764602-54",
+          "group": "id",
+          "hash": "5e81f4769f7de1b0bd96d61c9f0d3b3b0defd0f9e59459b3e8a133edf12bae33",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-5167829171566207857-0",
+          "group": "id",
+          "hash": "2b5d2ba5803e6fe3a2bc08b5f3965f47a92918a9c44b8090618d5d5a2876cf8c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-8908592808758908032-0",
+          "group": "id",
+          "hash": "8352dd9eb8b64669e0a8347fd37ae6e5cd67c817f2b4b1eec4475d466ab59eb7",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-indonesian-6961197999855194785-0",
+          "group": "id",
+          "hash": "36c531903b25493bd39a97b3db2784908b21ae09f6fa64f62b9f370ef65bd8a1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4731978889478766166-4",
+          "group": "ko",
+          "hash": "e4abfc8689bf79f4320da73937417949b15d67bfb3ddd2cc4a767e22296ed79b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6777526244104476356-0",
+          "group": "ko",
+          "hash": "1b743a5bc3671629a7e94f61837666f47e8c172e1f29242f82963dca15673f9d",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-959573971131310621-0",
+          "group": "ko",
+          "hash": "ece86274aea9f244aae90f6beb7afdad871e1001fbc19245e2485c9377af1e8b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2204178634196261834-3",
+          "group": "ko",
+          "hash": "9bad603404f521372d4e29fca18d8cf831785b635f6a1a8e6b86878e93ec92c2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3519785520722427209-11",
+          "group": "ko",
+          "hash": "b643e3812ccbd852ad117a030756026abbbb5492bda18da7a24dfc6ef80b8202",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--9020032657789962665-0",
+          "group": "ko",
+          "hash": "eb4f616ef1ef28156d0fb4afbee8cb95c000c44df63ad65a524a0763d136d756",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7611052840688982023-3",
+          "group": "ko",
+          "hash": "e1090312592df36055d84b1de10f5178037d6d93045c33e6ab1158d1fb95ec7b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-3854704352840109683-1",
+          "group": "ko",
+          "hash": "df98806ab8e1859e6dc22cc7980c438162e2ee72d64f0ec79721727063271af1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3501656389656719737-0",
+          "group": "ko",
+          "hash": "78120c866a4aa3db5dfe44a5696955ff0c894989f165df1e2a35b9fab2e5fa6f",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1390161183847139085-0",
+          "group": "ko",
+          "hash": "61d0a55a987e409669c418f2fe7ca9c430536cc2b56c89289c250b1cc3657f5a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7754957588988072895-0",
+          "group": "ko",
+          "hash": "171d38f2d1da987ca40dcfbcd995e545422cf86fc6a3663720232a165fc692eb",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--5358372969358799329-0",
+          "group": "ko",
+          "hash": "b0abb2d466a604673bc770b075176cf8307935dd7c405e69dc5d82340ad7a4c3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1469093818965592083-1",
+          "group": "ko",
+          "hash": "748e02f3e43e03187d70a5f6632634c00f64c8f3b4ae2dedb4e91efd2df30fbb",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-8123352165806628131-15",
+          "group": "ko",
+          "hash": "4025fc75a1d427081b9b0cd722b81e2edbe45f9557ada2a42396ca65ae28c07e",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4223415776635299156-0",
+          "group": "ko",
+          "hash": "3c4ea731e93d07a082d171ba2f5afdd5dea53a21a013847be36e133ab53bef94",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-5340856725918751440-1",
+          "group": "ko",
+          "hash": "79a931eb59bf4fd5010feedcf114368fdcf0729094cf003d60f9cc44f0b28506",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--2025350690056048064-7",
+          "group": "ko",
+          "hash": "679b3fe58ea4b7378c418d79dbe3e89efb352ae7ea58f293a356e6c38e20f1f1",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--3478520046868148420-20",
+          "group": "ko",
+          "hash": "eebe479469c62b099b8d6f59b707f28f15ea53b00c227b889fe101b52b1253d1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--6466921484966449195-50",
+          "group": "ko",
+          "hash": "0b9f517284c3c399d01df1aa6fd6cdefcd7b7fa5b67f3a83931bf5451c1bcad1",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--1743220297777040002-22",
+          "group": "ko",
+          "hash": "d779f3d8da395c8a3721baaf9c6b509242c8a7c0db3870aeb34666f6c18c62b2",
+          "exact": false,
+          "quoted": false
+        },
+        {
+          "id": "tydi-korean-2215558459299250288-84",
+          "group": "ko",
+          "hash": "76df54a9a0c529aa89ce2ab0a7cf2f6e7579580b81a066564d1b524eae27d3bf",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-6449945618705090520-0",
+          "group": "ko",
+          "hash": "beb286fbd02f8c9286c5ba93b11f6c4f2190dace94b347166a20110c08f4a280",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-7274910267216840990-0",
+          "group": "ko",
+          "hash": "e31ae187d9f3869f9951077dc3cff9558b68a35758508b8017ec3afbea10b89e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4366615047335403822-0",
+          "group": "ko",
+          "hash": "82fc57911762417f97234405174dae75146f85571bb8f3f4d7af2b40d67b2493",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-143463125877409453-1",
+          "group": "ko",
+          "hash": "8e81e4c135427199e84eab669a66a4edee0d6c125523a358d99a339b74f51ed9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--239884639284418581-3",
+          "group": "ko",
+          "hash": "e6fb9b2ff67a3e13e184a381ca06a6e2b242493043b5d77b60bdac7fb2fbbe1c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-898676319063778010-0",
+          "group": "ko",
+          "hash": "e30cec1dcbd6b2da27aa6c1fafd13477e1716877421757a8514eaae6477a5ac3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-4101276838996007998-0",
+          "group": "ko",
+          "hash": "060672b8531404f598515957df33d6387e0647cbc382d35ef286fa3466362384",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-148115504649351135-0",
+          "group": "ko",
+          "hash": "a21bb067eac10f8c8549cb1b51a6d42180322ce14aa202e3851ddb1f25c60763",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--7766157635581715307-8",
+          "group": "ko",
+          "hash": "d434db22621cd0e91666d2d993edb8b5881a1c1af3fdb678f0faa0b0d28912e5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean--8028977936696142934-9",
+          "group": "ko",
+          "hash": "98cb78df2ad020698c713686ae941be01688c51b1a689fe00d1176409b079af6",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "tydi-korean-1788659171682415216-4",
+          "group": "ko",
+          "hash": "9a562295a177c0c3b89e1a4cc778da11f3ac082ad50b003f88e0d5e44ac248d4",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac401bb55429919431738f4",
+          "group": "bridge",
+          "hash": "5bcd2c054eea3f35bc9dbb5bcc09541e64917b8be7a18241deb6f52c56c4ed5d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a84be095542992a431d1a97",
+          "group": "comparison",
+          "hash": "3d3a05edff5c31681333a859f474f789147916b51feb0f6619f13c24e4fd20c4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8e3ea95542995a26add48d",
+          "group": "bridge",
+          "hash": "02769062c120c8f191f4b2f4018632247c4adaa2c3f630a89a07b703e9c151d5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a888abc5542997e5c09a604",
+          "group": "comparison",
+          "hash": "9f8d429c9dfe866b6c70152f44c8452667ad7865f2be735a25ebc98d1e647734",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf8c375542995534e8c7dd",
+          "group": "bridge",
+          "hash": "0a95adbf8581859ae0cc477127abeaf4ad89916405c41855af8fbc482e1634e8",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7e3a3f5542995ed0d166dd",
+          "group": "comparison",
+          "hash": "6d5e3d349c788b78a31642658f83ffb0e76298c21b992f2296ed79e12ef5032a",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8c493e554299653c1aa020",
+          "group": "bridge",
+          "hash": "2f31438f72212c00b061a4b4ecdb9aaaad3cab8aa6eae1b1bb683e5881814385",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f68365542994857a7672e",
+          "group": "comparison",
+          "hash": "ffc0fee9028fd19ae126ddb3c20a46256b6f31ad4a01d39e182d61034918fcc3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8ae0ae55429950cd6afbc2",
+          "group": "bridge",
+          "hash": "6dcbc03af6de2cbc8bcd47ac10f422dcb736a7252371170655568961b971ee2f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a714dea5542994082a3e7a9",
+          "group": "comparison",
+          "hash": "795445857191846e748a45a856fb66cccfa4d951102d152d800ef355edd6412b",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5add1aa65542990d50227de1",
+          "group": "bridge",
+          "hash": "13006739a8b55a3897d6a62303c1092bcc7d0f64545c31fe77cb601a3e28650f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8d8eb5554299068b959d3a",
+          "group": "comparison",
+          "hash": "190987e7c02f48b91221bc4914ee26eaec486dab371296a53a5e7e583cdfc663",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7c4a6455429907fabeef53",
+          "group": "bridge",
+          "hash": "ac310fdaedb0e15faf230df32cd8ee77546f82713aa71f1613d01e976e1dca3a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade74285542992fa25da78c",
+          "group": "comparison",
+          "hash": "07c41c6cd0476a2bf0a306491e9a14ee4cf1be4f97b7f78cbcc629130b695308",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8a57fe55429930ff3c0da0",
+          "group": "bridge",
+          "hash": "72d1b5da6eeaf1789df86487da50ad5e9dadb5ffaecb56b6de592aa286c9c1b8",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adbe1b355429944faac23a0",
+          "group": "comparison",
+          "hash": "9c7ec3aabc15421ccd3c72b4bb11c9309f2ef86b520a35cde7fd1f0d5bf21ee0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7717635542994aec3b71e3",
+          "group": "bridge",
+          "hash": "0d3981b3ecda2c93d5a5a9699b67dd350c72841af3313df7e7a689fe6f3702af",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae249925542994d89d5b3c1",
+          "group": "comparison",
+          "hash": "9d7615452c8af1c8b642f9223cc5ff21371dc6aef37cd6b62a79b1556c8761e5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88a19a5542997e5c09a64b",
+          "group": "bridge",
+          "hash": "19c3d6e4f5c8b0da71e2d0fb9a7db15b030db09a672f7d57705c278b2c0e4979",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75a76b5542992db9473697",
+          "group": "comparison",
+          "hash": "846d6d6df1b1921cac5a0e384a4bb3422b3c6df370013ca1c8386558403748c2",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a88401c5542994846c1ce60",
+          "group": "bridge",
+          "hash": "11d1ff4edd53407199c92b00cbc3abe8c9c5d5bed4414ad07b55c896b0e7a713",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a86ec9f55429960ec39b6d7",
+          "group": "comparison",
+          "hash": "9d4d0a9b4f2c197360ea52dc9a6113e2c121c8afdc594ab2d2d389ec1263d7dd",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7fb23f5542994857a767be",
+          "group": "bridge",
+          "hash": "bfec47f97df5780878ef3ad5faed4fe214567d8f5d89fa11e585626d03012d27",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac13a3d5542996f0d89cc75",
+          "group": "comparison",
+          "hash": "926b0c96f840f9042f64b1562f38705773810f26e770352e4764260fd7fb66d4",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adf0ae45542992d7e9f9286",
+          "group": "bridge",
+          "hash": "de1398a3dbcb7090151ba7ad9b9a6bd0d6eb268d1b9165333f5d732c7b99a6c7",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b76225542997c3ec9719c",
+          "group": "comparison",
+          "hash": "c069df59885114170698b49eb436a28fdbd90253bd59664df5c675c7cf072dd9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae0ff95554299422ee995b0",
+          "group": "bridge",
+          "hash": "cc3e546b4444936d54c26329d4ce71ae4c53031b382a647340e196479db2592f",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ade2bce5542997c77aded96",
+          "group": "comparison",
+          "hash": "4c0f9e0366c9bde14f7f7e3c71718ba6f6c7bfb6ea92cf62cb412bf8f0479703",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a776a805542993735360269",
+          "group": "bridge",
+          "hash": "a068409a4f38d1ef699af51ea05caeff642b7bb30e8fc374ea4d32d385577d3b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfde655542997719eab6f2",
+          "group": "comparison",
+          "hash": "32094299ec13a9a894cd3ab9ba56d35b07b4e5372fa4e5ce584d48204bb29fe5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a838fcd5542992ef85e2305",
+          "group": "bridge",
+          "hash": "be30beadca718398a6482602aa690dc2207460094df4f9482f8ceb3efab21d4d",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a72aec45542994cef4bc3d7",
+          "group": "comparison",
+          "hash": "c71f132b0213ef375ee9b45266eac31ecf763480ed0aec6fc16f556b1683adb0",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75e60e55429976ec32bc88",
+          "group": "bridge",
+          "hash": "9ef9ccf4e26c9d24c1f84705811431d0aa4b49168db5c14598e88c1f3d68836c",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adff4a555429925eb1afb91",
+          "group": "comparison",
+          "hash": "2184d2bb87ba2dfd85fafab2465b2bfca53ea165cd3808f0ed6c8e63ae5775a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab5c263554299488d4d9a18",
+          "group": "bridge",
+          "hash": "4bef16df1755bca99ff5f132ef91c6777ca4ceda51605626abff54c8adfd9026",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a89d3e15542992e4fca83d4",
+          "group": "comparison",
+          "hash": "bad7df0a08cf0dd4a659fcd66f080874b4385cadc9bc28818b4506a64ecd0b5c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5adfa451554299025d62a319",
+          "group": "bridge",
+          "hash": "59f0549798c3cd693d9f4d564eb154f720daff38b76d351bb0a6d068828f57c0",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ddfc55542995f4f4022e9",
+          "group": "comparison",
+          "hash": "fcd7922266f410e837d7301e48120c0a00c5bef2594ae0efb5fb7475d3854fb3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7331705542991f9a20c67a",
+          "group": "bridge",
+          "hash": "3831d05b162dc5690a67c911d3d6a1763cd5f286b0813a4c0847bdb2b3ad7ddc",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab871725542990e739ec8f8",
+          "group": "comparison",
+          "hash": "bd58d6258a461112dcce2e43729bbefccec7f1bf3820e4a5c4ec811b7acab96e",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ac2943a55429921a00aafce",
+          "group": "bridge",
+          "hash": "1a9e230794e19f2887e194fbd6add61251c5540261641aa71487469a9fdc62ef",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83108d55429966c78a6b1e",
+          "group": "comparison",
+          "hash": "0ff350ebf7420bb1c35950b8ba580b39580588468b1b2d76cf6db8a0b00ab1f2",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8634fe554299211dda2aac",
+          "group": "bridge",
+          "hash": "c6f12a865f3646d81fc6738b5dbc490b9edaae942b4e99353c62e82f8eda4823",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab29486554299545a2cf9a4",
+          "group": "comparison",
+          "hash": "dfd8ff645c59e3a1d4e7267e553b7cad7f44a19df2b22285a4fbb59eb8f2e3b5",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab92f52554299131ca422a9",
+          "group": "bridge",
+          "hash": "45f16144c18cb09894ec3e2410e50711f7edcd915b80bf7c7151701dda0ee98a",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a793ea55542994bb9456fce",
+          "group": "comparison",
+          "hash": "5b19cd3d1167f0766aa095b783841d9028b1de124c274dc5c63b289189c16619",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab9535a5542996be202047e",
+          "group": "bridge",
+          "hash": "e4432baa90819aaef51d2a7f8e148bf7e679610f3173752fabb4dcb2d0f418d3",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8637415542994775f60724",
+          "group": "comparison",
+          "hash": "51307bb071033e70e06cabd9478ce0f81583f2dd379cd00ba6a409f7f7c9f15b",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a90580655429933b8a204ef",
+          "group": "bridge",
+          "hash": "11d2d4b5fb4b0badab43960702e371ff803d3c6dbd1ac40a96ce15a352b21702",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7f7b3b5542992097ad2f81",
+          "group": "comparison",
+          "hash": "83d5405d8214677b233a4882db15e8904d59e5267396b4f5a148aa2806d90364",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a82930655429966c78a6a5e",
+          "group": "bridge",
+          "hash": "13753b19203cddf1fdc68ca79cf41164e029424413b3e83f74107cef0008461f",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae385df5542992f92d82305",
+          "group": "comparison",
+          "hash": "af209876ae5359924d3e7faef975b9c6d3e0073fe72b4256697b0ecc26f8a79c",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a862b0b554299211dda2a98",
+          "group": "bridge",
+          "hash": "4b9a7f50c0bb198c6f5414c5a8459f5d216d34ab521ea94c060ea35cac66f900",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7299e75542991f9a20c524",
+          "group": "comparison",
+          "hash": "6c68aa23ef6ba2bea785a0a26e183a66632ee46ce6a016726fb639b300a5b007",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a803ed45542996402f6a496",
+          "group": "bridge",
+          "hash": "2bdc08cbe4b8f470d5254d1215b1e5151773da970b75c52a697b95b29eb26545",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ab96c93554299743d22eb63",
+          "group": "comparison",
+          "hash": "7661d7de97cac1e902c5302635874c1b7a235fea2f7ad31a06d29f3f48a3b9ca",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a83438955429966c78a6b61",
+          "group": "bridge",
+          "hash": "9d2c7ded0d247b299b40074a1588d48200e3a03d93069cf3e0502f739cf752a9",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7b66135542997c3ec97145",
+          "group": "comparison",
+          "hash": "77d7a628871ca9a223d23510e4b1b58fe7a86c4b3b297a08027ffc06ca781140",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a75d9c05542992db94736f6",
+          "group": "bridge",
+          "hash": "8f5112909de91fcec465abce12ed799baaf7512e334ce50af427adf27b0b27a3",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7ec6f355429934daa2fc61",
+          "group": "comparison",
+          "hash": "3c56c62c6c9af659e8e69a5b81628758e7ac8556b1d1b8cedf4e04cb26843d50",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a7613c15542994ccc9186bf",
+          "group": "bridge",
+          "hash": "b8a54a4f79459a3f4567fe28424a3727534b352a537a5a3f509709974a54f3fa",
+          "exact": false,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5abfa0285542990832d3a171",
+          "group": "comparison",
+          "hash": "beb09a31252cc0e5993ebf33d4bd067a17768dc93e9aa3471b5fdfb19b483299",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5a8887a055429938390d3f72",
+          "group": "bridge",
+          "hash": "4c706e079b25db35cb40418feffb42eab302ef83cb014addbc5edf6946204222",
+          "exact": true,
+          "quoted": true
+        },
+        {
+          "id": "hotpot-5ae1e9635542997f29b3c19e",
+          "group": "comparison",
+          "hash": "70994e39d2e300c1e3c47d869b88fa35cfce10888523e514bc8fa71327953f3c",
+          "exact": false,
+          "quoted": true
+        }
+      ],
+      "summary": {
+        "id": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 31
+        },
+        "ko": {
+          "count": 32,
+          "exact": 14,
+          "quoted": 31
+        },
+        "bridge": {
+          "count": 32,
+          "exact": 17,
+          "quoted": 32
+        },
+        "comparison": {
+          "count": 32,
+          "exact": 19,
+          "quoted": 32
+        }
+      }
+    }
+  ],
+  "training": [
+    {
+      "engine": "spyrm",
+      "seed": 42,
+      "checkpoint": "184e761dc759097e0d738321bc578eb0fd9292a8e7564e9e4b4f6ce4bc7fca1e",
+      "initial": 0.6005287024575149,
+      "validation": 0.3623777788507846,
+      "selectedStep": 128,
+      "trainSeconds": 235.777
+    },
+    {
+      "engine": "pythia",
+      "seed": 42,
+      "checkpoint": "ba2fcb325168ed009a7c2780ceac6fc74951d8fcdefdc7f52f91a5a7cbb4df11",
+      "initial": 0.600528359413147,
+      "validation": 0.35112667083740234,
+      "selectedStep": 64,
+      "trainSeconds": 817.189
+    },
+    {
+      "engine": "spyrm",
+      "seed": 91,
+      "checkpoint": "f833eeaa0f02b5f5cfae5d9b808287e269a5d2c29c893f0bd00000ecc95156d0",
+      "initial": 0.6005287024575149,
+      "validation": 0.3405968450991682,
+      "selectedStep": 128,
+      "trainSeconds": 221.122
+    },
+    {
+      "engine": "pythia",
+      "seed": 91,
+      "checkpoint": "e47ef8e534a7da2f65bc997dd49ec658960fee9c8b1cb44233434bc52d8f6c91",
+      "initial": 0.600528359413147,
+      "validation": 0.3875381350517273,
+      "selectedStep": 64,
+      "trainSeconds": 907.964
+    }
+  ],
+  "differences": [
+    {
+      "task": "id",
+      "metric": "exact",
+      "n": 32,
+      "delta": -0.03125,
+      "low": -0.109375,
+      "high": 0.046875
+    },
+    {
+      "task": "ko",
+      "metric": "exact",
+      "n": 32,
+      "delta": -0.015625,
+      "low": -0.078125,
+      "high": 0.046875
+    },
+    {
+      "task": "bridge",
+      "metric": "exact",
+      "n": 32,
+      "delta": -0.03125,
+      "low": -0.109375,
+      "high": 0.046875
+    },
+    {
+      "task": "comparison",
+      "metric": "exact",
+      "n": 32,
+      "delta": -0.015625,
+      "low": -0.078125,
+      "high": 0.046875
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "https://huggingface.co/datasets/google-research-datasets/tydiqa/resolve/da78f23f9119363459acbaf46bf89426ff26c259/secondary_task/validation-00000-of-00001.parquet",
+  "sha256": "38760fbfc8fa4d0765026d56cfbb65a39231ad8cf5afef40f9c962a26bd3f94d",
+  "split": "evaluation",
+  "results": {
+    "arabic": {
+      "paragraphs": 842,
+      "questions": 616,
+      "first": 491,
+      "top4": 561,
+      "located": 563,
+      "blank": 4
+    },
+    "bengali": {
+      "paragraphs": 105,
+      "questions": 73,
+      "first": 48,
+      "top4": 65,
+      "located": 68,
+      "blank": 0
+    },
+    "english": {
+      "paragraphs": 429,
+      "questions": 302,
+      "first": 235,
+      "top4": 266,
+      "located": 271,
+      "blank": 7
+    },
+    "finnish": {
+      "paragraphs": 634,
+      "questions": 552,
+      "first": 411,
+      "top4": 499,
+      "located": 506,
+      "blank": 12
+    },
+    "indonesian": {
+      "paragraphs": 514,
+      "questions": 380,
+      "first": 278,
+      "top4": 330,
+      "located": 332,
+      "blank": 25
+    },
+    "korean": {
+      "paragraphs": 228,
+      "questions": 203,
+      "first": 145,
+      "top4": 183,
+      "located": 183,
+      "blank": 0
+    },
+    "russian": {
+      "paragraphs": 778,
+      "questions": 544,
+      "first": 362,
+      "top4": 411,
+      "located": 425,
+      "blank": 38
+    },
+    "swahili": {
+      "paragraphs": 357,
+      "questions": 344,
+      "first": 204,
+      "top4": 268,
+      "located": 268,
+      "blank": 22
+    },
+    "telugu": {
+      "paragraphs": 601,
+      "questions": 440,
+      "first": 308,
+      "top4": 352,
+      "located": 358,
+      "blank": 0
+    }
+  }
+}

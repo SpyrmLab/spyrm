@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<title>Echo Library · Spyrm</title>
+<meta name="description" content="Ask across your documents, inspect the original passages and run a language model on your own device.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/library.css">
+<script type="module" src="/library/interface.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" href="/" data-label="lab"><i data-ic="arrow"></i><span data-text="lab"></span></a>
+  <a href="/playground.html">Playground</a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+ <div class="lead">
+  <div>
+   <p class="local"><i data-ic="lock"></i><span id="privacy" data-text="byline"></span></p>
+   <h1>Echo Library<span aria-hidden="true">.</span></h1>
+   <p id="tagline" data-text="tagline"></p>
+  </div>
+  <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+ </div>
+ <div id="library-desk" hidden>
+  <div class="shelf-head">
+   <div class="page-list" role="group" aria-label="Echo Library">
+    <button data-page="chat" aria-pressed="true" aria-controls="pane-chat"><i data-ic="bubble"></i><span data-text="chat"></span></button>
+    <button data-page="models" aria-pressed="false" aria-controls="pane-models"><i data-ic="cube"></i><span data-text="models"></span></button>
+    <button data-page="share" aria-pressed="false" aria-controls="pane-share"><i data-ic="network"></i><span data-text="share"></span></button>
+   </div>
+   <div class="model-bar">
+    <label class="choice current-choice"><span class="pin"></span><span id="model-caption"></span><i data-ic="down"></i><select id="choices" data-label="choose"></select></label>
+    <button class="round" id="settings" data-label="choose"><i data-ic="tune"></i></button>
+   </div>
+  </div>
+  <div id="transfer" class="pending" hidden><p role="status"></p><progress max="1"></progress><button data-text="cancel"></button></div>
+  <section id="pane-chat" data-label="chat">
+   <aside id="shelf">
+    <div class="line"><h2 data-text="sources"></h2><small id="quota"></small></div>
+    <input type="file" id="documents" multiple hidden>
+    <button id="add-doc" class="action"><i data-ic="plus"></i><span data-text="add"></span></button>
+    <div class="file-drop" id="file-drop">
+     <p data-text="drop"></p>
+     <small>PDF · Word · Excel · EPUB · TXT</small>
+    </div>
+    <small id="import-notes" role="status"></small>
+    <div id="references"></div>
+    <div id="tools-table" hidden>
+      <div class="line">
+       <label class="choice"><span></span><i data-ic="down"></i><select id="tbl-op" data-label="tblAction"></select></label>
+       <label class="choice"><span></span><i data-ic="down"></i><select id="tbl-col" data-label="tblField"></select></label>
+      </div>
+      <button id="tbl-check" class="outline"><span data-text="tblRun"></span><i data-ic="arrow"></i></button>
+    </div>
+    <button id="remove-all" class="small-link" hidden><i data-ic="trash"></i><span data-text="forget"></span></button>
+    <div class="bottom-note"><small data-text="maxFiles"></small>
+     <details><summary data-text="formats"></summary><p id="format-list"></p><p data-text="pdfNote"></p></details>
+    </div>
+   </aside>
+   <div id="conversation">
+    <div class="line">
+     <div class="kind"><i data-ic="pulse"></i><span id="kind-title"></span></div>
+     <button class="small-link" id="reset-chat" disabled><i data-ic="reset"></i><span data-text="clear"></span></button>
+    </div>
+    <div id="transcript" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" data-label="chat" hidden></div>
+    <div id="welcome">
+     <div class="folds" aria-hidden="true"><span></span><span></span><span><i data-ic="book"></i></span></div>
+     <h2 id="begin"></h2><p id="how"></p>
+     <div class="actions"><button class="outline" id="example"><i data-ic="book"></i><span data-text="openGuide"></span></button><button class="outline" id="try-tables" data-text="tryTables"></button><button class="small-link" id="model-link"><span data-text="choose"></span><i data-ic="arrow"></i></button></div>
+    </div>
+    <div id="working" role="status" hidden><b></b><span></span></div>
+    <form id="ask" autocomplete="off">
+     <textarea rows="2" maxlength="1500" id="question" data-label="message" enterkeyhint="send" dir="auto"></textarea>
+     <div class="line">
+      <div id="budget"><span id="length-label"></span>
+       <label class="choice" id="token-setting"><span id="budget-label"></span><i data-ic="down"></i>
+        <select id="tokens" data-label="tokens"><option>128</option><option selected>256</option><option>512</option><option>768</option></select>
+       </label>
+      </div>
+      <button type="submit" class="primary-act" id="send" disabled><span data-text="ask"></span><i data-ic="up"></i></button>
+      <button type="button" class="outline" id="cancel-job" hidden><i data-ic="stop"></i><span data-text="stop"></span></button>
+     </div>
+    </form>
+    <p id="privacy-note" class="footnote"></p>
+   </div>
+  </section>
+  <section id="pane-models" class="interior" hidden data-label="models">
+   <div class="line section-head"><div><h2 data-text="choose"></h2><p data-text="localOnly"></p></div>
+    <button class="outline" id="back-chat"><i data-ic="bubble"></i><span data-text="chat"></span></button>
+   </div>
+   <div id="draft-ready" class="draft-ready" tabindex="-1" hidden>
+    <div><strong data-text="queued"></strong><p data-text="chooseAnswer"></p></div>
+    <button id="edit-draft" class="small-link" data-text="edit"></button>
+   </div>
+   <div class="system-row">
+    <div><span class="eyebrow" data-text="device"></span><p id="gpu-detected"></p><small id="metrics"></small></div>
+    <div class="actions">
+     <label class="choice outline"><i data-ic="cpu"></i><span id="device-label"></span><i data-ic="down"></i><select id="device" data-label="device"></select></label>
+     <button id="unload" class="small-link" data-text="unload" hidden></button>
+    </div>
+   </div>
+   <label id="pin-model" class="check" hidden><input type="checkbox" id="pin-choice" autocomplete="off"><span data-text="pin"></span></label>
+   <div class="section-head"><h3 data-text="here"></h3></div>
+   <div class="cards" id="installed"></div>
+   <div class="actions imports">
+    <input type="file" id="gguf" accept=".gguf" hidden><input type="file" id="lora" accept=".gguf,.zip" hidden>
+    <button class="outline" id="open-gguf"><i data-ic="upload"></i><span data-text="addGGUF"></span></button>
+    <button class="outline" id="open-lora" hidden><i data-ic="plus"></i><span data-text="lora"></span></button>
+    <button class="outline" id="open-router"><i data-ic="upload"></i><span data-text="addRouter"></span></button>
+    <a class="small-link" href="/generate.html" id="train-adapter" hidden>LoRA ↗</a>
+   </div>
+   <div id="attached" hidden>
+    <span id="adapter-status"></span>
+    <label class="check"><input type="checkbox" id="raw-prompt"><span data-text="rawPrompt"></span></label>
+    <button class="small-link" id="remove-adapter" data-text="remove"></button>
+   </div>
+   <p class="footnote" data-text="trust"></p>
+   <div class="section-head"><h3 data-text="catalog"></h3><p data-text="cache"></p></div>
+   <p class="footnote startup-note" data-text="startupHint"></p>
+   <details id="model-study">
+    <summary><span data-text="studyPick"></span><small>TyDi QA · WebGPU</small></summary>
+    <div class="study-body">
+     <p class="footnote" id="study-state" role="status" hidden></p>
+     <div id="study-results" hidden>
+      <div class="actions study-filters">
+       <label class="choice outline"><i data-ic="globe"></i><span id="study-language-text"></span><i data-ic="down"></i>
+        <select data-label="studyLanguage" id="study-language">
+         <option value="all" data-text="studyAll"></option><option lang="en" value="en">English</option>
+         <option lang="id" value="id">Bahasa Indonesia</option><option lang="ko" value="ko">한국어</option>
+        </select>
+       </label>
+       <label class="choice outline"><i data-ic="sliders"></i><span id="study-order-text"></span><i data-ic="down"></i>
+        <select data-label="studySort" id="study-order">
+         <option value="exact" data-text="studyBest"></option><option value="missing" data-text="studyCareful"></option>
+         <option value="speed" data-text="studyFast"></option><option value="size" data-text="studySmall"></option>
+        </select>
+       </label>
+      </div>
+      <table aria-describedby="study-guide study-timing" data-label="studyPick">
+       <thead><tr>
+        <th scope="col" data-text="studyModel"></th><th scope="col" class="study-hit" data-text="studyExact"></th>
+        <th scope="col" class="study-risk" data-text="studyMissing"></th><th scope="col" class="study-time" data-text="studyTime"></th>
+       </tr></thead>
+       <tbody id="study-rows"></tbody>
+      </table>
+      <p id="study-guide" data-text="studyGuide" class="footnote"></p>
+      <p id="study-timing" data-text="studyTiming" class="footnote"></p>
+      <a class="study-data" href="/model-study.json" download="spyrm-model-study.json"><i data-ic="down"></i><span data-text="studyData"></span> · JSON</a>
+     </div>
+    </div>
+   </details>
+   <div class="cards" id="catalog"></div>
+   <div id="published" hidden>
+    <div class="section-head"><h3 data-text="fromLab"></h3><p data-text="fromLabInfo"></p></div>
+    <div class="actions" id="champions"></div>
+   </div>
+  </section>
+  <section id="pane-share" class="interior" hidden data-label="share">
+   <div class="section-head"><h2 data-text="shareTitle"></h2><p data-text="shareSub"></p></div>
+   <div class="sharing">
+    <article>
+     <i data-ic="cube"></i><h3 data-text="portable"></h3><p data-text="cardHint"></p>
+     <input type="file" id="router" accept=".json,application/json" hidden>
+     <div class="actions">
+      <button class="outline" id="open-card"><i data-ic="upload"></i><span data-text="addRouter"></span></button>
+      <a class="small-link" href="/teach.html"><span data-text="teach"></span> ↗</a>
+     </div>
+     <div id="card-tools" hidden>
+      <div id="card-info"></div><p class="warn" data-text="cardRisk"></p>
+      <label class="check"><input type="checkbox" id="consent"><span data-text="consent"></span></label>
+      <div class="actions">
+       <button id="save-card" class="primary-act"><i data-ic="down"></i><span data-text="save"></span></button>
+       <button id="share-file" class="outline" data-text="shareFile" hidden></button>
+       <button id="card-url" class="outline" data-text="copyLink"></button>
+      </div>
+      <small id="card-help" hidden></small>
+     </div>
+     <div class="actions" id="no-card"><button id="starter-card" class="small-link" data-text="starter"></button></div>
+    </article>
+    <article>
+     <i data-ic="network"></i><h3 data-text="inviteTitle"></h3>
+     <p data-text="inviteHelp"></p>
+     <p id="room-state"></p><p class="warn" id="room-caution"></p>
+     <div class="actions"><button id="start-room" class="primary-act"><i data-ic="plus"></i><span data-text="invite"></span></button><button id="choose-room" class="outline" data-text="choose"></button></div>
+     <details id="list-preview" hidden>
+      <summary data-text="openHost"></summary>
+      <p class="warn" data-text="hostRisk"></p>
+      <label class="check"><input type="checkbox" id="list-consent" autocomplete="off"><span data-text="listConsent"></span></label>
+      <button type="button" class="outline" id="list-model" data-text="listNow" disabled></button>
+     </details>
+     <div id="room-tools" hidden>
+      <p class="eyebrow" id="countdown"></p>
+      <div class="actions">
+       <button class="outline" id="copy-room"><i data-ic="copy"></i><span data-text="copyLink"></span></button>
+       <button class="primary-act" id="approve" data-text="admit" hidden></button>
+       <button class="outline" id="stop-room" data-text="end"></button>
+      </div>
+      <div id="room-log" class="log" role="log" tabindex="0" data-label="chat"></div>
+     </div>
+    </article>
+   </div>
+   <div class="directory" id="directory" hidden>
+    <div class="line"><h3 data-text="directory"></h3><button id="get-list" class="outline" type="button"><i data-ic="reset"></i><span data-text="refresh"></span></button></div>
+    <p data-text="guestRisk"></p>
+    <div id="open-models" class="cards"></div>
+    <small id="list-count" role="status"></small>
+   </div>
+   <div class="system-row" id="checkpoints" hidden>
+    <div><h3 data-text="adapters"></h3><p data-text="adapterHint"></p></div>
+    <div><div id="saved-adapters" class="actions"></div><small data-text="adapterRisk"></small></div>
+   </div>
+  </section>
+ </div>
+ <section id="guest" class="interior" hidden>
+  <div class="line"><h2 data-text="guest"></h2><button id="leave" class="outline" data-text="end" hidden></button></div>
+  <p data-text="guestInfo"></p>
+  <p id="open-risk" class="warn" data-text="guestRisk" hidden></p>
+  <div class="line"><p class="warn" id="guest-state" role="status"></p><button class="small-link" data-text="clear" id="guest-clear"></button></div>
+  <div class="actions"><button class="primary-act" id="join" data-text="join"></button><a class="small-link" href="/library" data-text="exit"></a></div>
+  <div id="guest-log" class="log" role="log" data-label="chat" tabindex="0"></div>
+  <form id="guest-form" autocomplete="off" hidden>
+   <textarea id="guest-text" rows="2" data-label="message" data-hint="message" maxlength="512" dir="auto"></textarea>
+   <button class="primary-act" data-text="ask"></button>
+  </form>
+ </section>
+ <p id="notice-space" role="status"></p>
+ <footer><a href="/teach.html" data-text="teach"></a><a href="/download/">Spyrm Desktop ↗</a></footer>
+</main>
+<dialog id="compare-dialog" aria-labelledby="compare-heading">
+ <div class="line"><h2 id="compare-heading" data-text="compareReplies"></h2><button id="compare-close" class="round" data-label="close"><i data-ic="x"></i></button></div>
+ <p id="compare-question" dir="auto" tabindex="0"></p>
+ <p class="footnote" data-text="compareHelp" id="compare-help"></p>
+ <p class="footnote" data-text="holdoutHelp" id="holdout-help" hidden></p>
+ <div class="compare-switch">
+  <label class="choice outline"><span id="compare-title"></span><i data-ic="down"></i><select id="compare-model" data-label="compareWith"></select></label>
+  <button id="compare-run" class="primary-act" data-text="compareRun"></button>
+  <button id="compare-stop" class="outline" data-text="stop" hidden></button>
+ </div>
+ <p id="compare-disclosure" class="footnote"></p>
+ <div class="compare-grid">
+  <section id="compare-original"></section>
+  <section><p role="status" id="compare-status"></p><div id="compare-result" aria-live="polite"></div></section>
+ </div>
+</dialog>
+<dialog id="reader" aria-labelledby="source-name">
+ <div class="line"><h2 id="source-name"></h2><button id="close-source" class="round" data-label="close"><i data-ic="x"></i></button></div>
+ <p id="source-place"></p>
+ <div id="source-view" tabindex="0"></div>
+ <div class="line"><button id="previous" class="outline" data-text="previous"></button><button class="outline" id="next" data-text="next"></button></div>
+</dialog>
+<dialog id="clipboard" aria-labelledby="clipboard-head">
+ <div class="line"><h2 id="clipboard-head" data-text="copyLink"></h2><button id="close-copy" class="round" data-label="close"><i data-ic="x"></i></button></div>
+ <textarea id="clip-data" data-label="copyLink" readonly></textarea>
+</dialog>
+<noscript>Echo Library uses local workers and needs JavaScript.</noscript>
+</body>
+</html>

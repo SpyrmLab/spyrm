@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<title>Spyrm · Language lab</title>
+<meta name="description" content="Follow six agents through a local training cycle and inspect the evidence from a matched CPU benchmark.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/research.css">
+<script type="module" src="/research.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" href="/"><i data-ic="arrow"></i><span data-text="lab"></span></a>
+  <a href="/playground.html" data-text="title">Playground</a>
+  <a href="#benchmark" data-text="study"></a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+ <div class="lead">
+  <div>
+    <p class="local"><i data-ic="eye"></i><span data-text="read"></span> · MLX · LoRA</p>
+    <h1 data-text="research">Language lab</h1>
+    <p data-text="intro"></p>
+  </div>
+  <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+ </div>
+ <section id="trials" class="panel" aria-labelledby="live-title">
+   <div class="spread top">
+    <h2 id="live-title"><i data-ic="pulse"></i><span data-text="autoTitle"></span></h2>
+    <div id="health" role="status"></div>
+   </div>
+   <p class="muted" id="observed"></p>
+   <div id="working" hidden>
+     <div id="participants"></div>
+     <div id="progress" hidden>
+       <div class="spread"><strong id="current"></strong><span class="mono" id="current-values"></span></div>
+       <progress data-label="steps" id="step" max="1" value="0"></progress>
+     </div>
+     <div class="spread ledger">
+      <div class="ledger-heading">
+        <h3 id="ledger-title" aria-live="polite" data-text="outcomes"></h3>
+        <button hidden id="see-latest" type="button" data-text="backToLatest"></button>
+      </div>
+      <label id="which"><i data-ic="history"></i><span id="selected"></span><i data-ic="down"></i><select id="cycle" data-label="cycle"></select></label>
+     </div>
+     <div id="trial-output"></div>
+   </div>
+ </section>
+ <section id="samples" class="panel" aria-labelledby="samples-title" hidden>
+   <div class="spread">
+     <h2 id="samples-title"><i data-ic="feather"></i><span data-text="readbacks"></span></h2>
+     <a id="save-samples" class="link" download="spyrm-samples.json" href="/samples.json"><i data-ic="download"></i><span data-text="saveSamples"></span></a>
+   </div>
+   <div id="sample-notice" class="spread" hidden>
+     <p class="muted" id="sample-error" role="status"></p>
+     <button id="retry-samples" type="button" class="link"><i data-ic="reset"></i><span data-text="retry"></span></button>
+   </div>
+   <div id="sample-content">
+   <p class="muted" data-text="recordedOnly"></p>
+   <div id="by-agent" role="group" data-label="readbacks"></div>
+   <div class="spread">
+     <h3 id="sample-task"></h3><span class="mono" id="sample-id"></span>
+   </div>
+   <p id="sample-request" dir="auto"></p>
+   <aside id="sample-hint" hidden><span></span> <a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener noreferrer">NASA ↗</a></aside>
+   <div class="spread answers-tools">
+     <p class="muted" id="sample-state" role="status"></p>
+     <button id="read-all" type="button" aria-expanded="false" aria-controls="answers" hidden><span></span><i data-ic="down"></i></button>
+   </div>
+   <div id="answers" class="excerpts">
+     <article><h3 class="spread"><span data-text="baseline"></span><span class="mono"></span></h3><ul class="observations"></ul><p dir="auto"></p></article>
+     <article><h3 class="spread"><span id="sample-agent"></span><span class="mono"></span></h3><ul class="observations"></ul><p dir="auto"></p></article>
+   </div>
+   <details class="choices" id="coach-sample">
+     <summary><span data-text="secondRead"></span> · Qwen3.5</summary>
+     <div class="spread"><p class="muted" data-text="verifyCoach"></p><span class="mono"></span></div>
+     <p dir="auto"></p><ul class="observations"></ul>
+   </details>
+   <details class="choices" id="agent-exam" hidden>
+     <summary id="exam-summary"></summary>
+     <p class="muted" data-text="examScope"></p>
+     <div class="spread">
+       <div id="exam-switch" role="group" aria-labelledby="exam-summary">
+         <button type="button" data-measure="passed" data-text="passedCases" aria-pressed="true"></button>
+         <button type="button" data-measure="changed" data-text="examChanges" aria-pressed="false"></button>
+         <button type="button" data-measure="capped" data-text="capped" aria-pressed="false"></button>
+       </div>
+       <span id="exam-cycle" class="mono"></span>
+     </div>
+     <div id="exam-table"></div>
+     <p class="muted" id="exam-note"></p>
+     <a class="link" id="read-students" href="/read.html?match=school"><i data-ic="book"></i><span data-text="blindLink"></span></a>
+   </details>
+   </div>
+ </section>
+ <section id="benchmark" class="panel" aria-labelledby="bench-title">
+  <div class="spread">
+   <h2 id="bench-title"><i data-ic="switch"></i>Spyrm × Pythia</h2>
+   <div class="spread read-links">
+   <a href="/read.html" class="link"><i data-ic="book"></i><span data-text="blindLink"></span></a>
+   <a id="proof" class="link" download="spyrm-field-benchmark.json" href="/field-benchmark.json" hidden><i data-ic="download"></i><span data-text="proof"></span></a>
+   </div>
+  </div>
+  <div class="spread editions">
+   <p id="model" class="mono">Qwen2.5–0.5B · CPU · LoRA 8 · Pythia 1.3.1</p>
+   <label id="edition"><i data-ic="history"></i><span id="edition-name"></span><i data-ic="down"></i>
+    <select id="study" data-label="study">
+     <option value="transfer" data-text="newStudy"></option>
+     <option selected value="field" data-text="firstStudy"></option>
+     <option value="lists" data-text="listStudy"></option>
+     <option value="passages" data-text="passageStudy"></option>
+     <option value="members" data-text="memberStudy"></option>
+     <option value="steps" data-text="stepsStudy"></option>
+     <option value="languages" data-text="languagesStudy"></option>
+     <option value="notebooks" data-text="notebooksStudy"></option>
+    </select>
+   </label>
+  </div>
+  <p class="muted" data-text="engines"></p>
+  <div class="spread">
+    <p role="status" id="bench-status" data-text="loading"></p>
+    <button id="retry-study" class="link" type="button" hidden><i data-ic="reset"></i><span data-text="retry"></span></button>
+  </div>
+  <div id="comparison" hidden>
+    <div id="choose" role="group" data-label="study"></div>
+    <div id="mixes" role="group" data-label="memberStudy" hidden>
+      <button type="button" data-text="allMixes" data-mix="" aria-pressed="true"></button>
+    </div>
+    <div class="spread">
+      <strong id="test-name"></strong>
+      <div id="seeds" role="group" aria-label="Seed"><button data-seed="0" aria-pressed="true" data-text="both"></button><button data-seed="42" aria-pressed="false">42</button><button data-seed="91" aria-pressed="false">91</button></div>
+    </div>
+    <details class="choices" id="retest" hidden>
+      <summary id="version-title"><span data-text="compareVersions"></span> · Pythia 1.5.0</summary>
+      <p id="version-note" class="muted"></p>
+      <p role="status" id="version-message"></p>
+      <button type="button" id="version-retry" class="link" hidden><i data-ic="reset"></i><span data-text="retry"></span></button>
+      <div id="version-data" hidden>
+        <div id="version-controls" role="group" hidden></div>
+        <table class="skill-review" aria-describedby="penalty-note">
+          <caption id="version-measure"></caption>
+          <thead><tr><th scope="col" data-text="versionName"></th><th scope="col" data-label="repeatScale"><span class="penalty-full" data-text="repeatScale"></span><span class="penalty-small" data-text="penaltyShort"></span></th><th scope="col" data-text="before"></th><th scope="col" data-text="after"></th></tr></thead>
+          <tbody id="version-scores"></tbody>
+        </table>
+        <p id="version-interval"></p>
+        <p id="penalty-note" class="muted" data-text="repeatNote"></p>
+        <p id="version-prose" class="muted" data-text="retestProse" hidden></p>
+        <a class="link" id="version-download" href="/retest.json" download="spyrm-pythia-1.5.0.json"><i data-ic="download"></i><span data-text="proof"></span> · 1.5.0</a>
+      </div>
+    </details>
+    <h3 id="first-version" hidden>Spyrm × Pythia 1.3.1</h3>
+    <p id="measure" class="mono"></p>
+    <p class="muted" id="scope"></p>
+    <div id="chart" role="group" aria-labelledby="test-name" aria-describedby="measure scope"></div>
+    <details id="paired" class="choices">
+      <summary data-text="shiftTitle"></summary>
+      <p class="muted" data-text="shiftNote" id="paired-help"></p>
+      <table aria-describedby="paired-help">
+        <thead>
+          <tr><th scope="col" id="paired-kind"></th><th scope="col">Spyrm</th><th scope="col">Pythia</th></tr>
+        </thead>
+        <tbody id="paired-body"></tbody>
+      </table>
+    </details>
+    <div id="secondary" role="table" aria-labelledby="test-name" aria-describedby="measure"></div>
+    <div id="gap" hidden>
+      <span data-text="difference"></span>
+      <strong id="gap-size"></strong>
+      <span class="mono" id="interval"></span>
+    </div>
+    <p class="muted" id="sample-note"></p>
+    <details id="decode" class="choices" hidden>
+      <summary><span data-text="sameSampler"></span> <span id="decoder-device"></span></summary>
+      <p class="muted" data-text="samplerNote" id="decoder-hint"></p>
+      <table aria-describedby="decoder-hint">
+        <thead><tr><th data-text="tokens" scope="col"></th><th data-text="baseline" scope="col"></th><th scope="col">Spyrm</th><th scope="col">Pythia</th></tr></thead>
+        <tbody id="decoder-table"></tbody>
+      </table>
+    </details>
+  </div>
+ </section>
+ <div class="foot spread">
+  <a class="link" href="/playground.html"><i data-ic="play"></i><span data-text="title">Playground</span></a>
+  <a class="link" download="spyrm-source.zip" href="/spyrm-source.zip"><i data-ic="code"></i>MIT · <span data-text="source"></span></a>
+ </div>
+</main>
+</body></html>

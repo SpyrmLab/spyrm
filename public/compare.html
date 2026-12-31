@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<title>Spyrm · Compare training</title>
+<meta name="description" content="Compare two private checkpoints on the same request.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/pair.css">
+<script type="module" src="/pair-view.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" href="/compose.html" aria-label="Echo Studio"><i data-ic="arrow"></i><span>Echo Studio</span></a>
+
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+  <div class="lead">
+    <div>
+      <p class="local"><i data-ic="lock"></i><span data-text="privateLab"></span></p>
+      <h1 data-text="pairTitle"></h1>
+      <p data-text="intro"></p>
+    </div>
+    <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+  </div>
+  <div id="start-message">
+    <span role="status" id="roster-status" data-text="loading"></span>
+    <button type="button" id="retry-load" hidden><i data-ic="reset"></i><span data-text="refreshPairs"></span></button>
+  </div>
+  <div id="bench" hidden>
+    <form id="both" autocomplete="off">
+      <fieldset id="inputs">
+        <div class="choices">
+          <label><span data-text="agentName"></span><select id="agent" data-label="agentName"></select></label>
+          <label><span data-text="lesson"></span><select id="lesson" data-label="lesson"></select></label>
+          <label><span data-text="decoding"></span><select id="mode" data-label="decoding">
+            <option value="prose" data-text="prose"></option><option value="greedy" data-text="greedy"></option>
+          </select></label>
+          <label><span data-text="limit"></span><select id="limit" data-label="limit">
+            <option>8</option><option>40</option><option>128</option><option>256</option><option>384</option><option>512</option><option>896</option><option>1024</option>
+          </select></label>
+        </div>
+        <div class="request">
+          <label for="prompt" data-text="prompt"></label>
+          <div>
+            <button id="example" type="button"><i data-ic="feather"></i><span data-text="tryExample"></span></button>
+            <button id="clear" type="button" data-text="clear" hidden></button>
+          </div>
+        </div>
+        <textarea id="prompt" required maxlength="3000" rows="4" data-hint="placeholder" dir="auto" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
+      </fieldset>
+      <div class="command">
+        <span id="counter"></span>
+        <span id="stage" role="status"></span>
+        <button id="go" type="submit" disabled><i data-ic="play"></i><span data-text="pairGo"></span></button>
+        <button id="stop" type="button" data-text="stop" hidden></button>
+      </div>
+    </form>
+    <div id="record" hidden>
+      <div class="review-tools">
+        <details id="used">
+          <summary><span data-text="lastRequest"></span><span id="used-what"></span></summary>
+          <p id="used-text" dir="auto"></p>
+        </details>
+        <label id="mark-control" hidden><input id="mark-mode" type="checkbox" aria-controls="before-draft after-draft"><span data-text="showMarks"></span></label>
+      </div>
+      <details id="compare-checks" hidden>
+        <summary id="check-label" data-text="checkBoth"></summary>
+        <p data-text="checkPairNote"></p>
+        <table id="check-grid" aria-labelledby="check-label">
+          <thead>
+            <tr>
+              <th scope="col" data-text="pairRule"></th>
+              <th scope="col"><span data-text="beforeLesson"></span><small id="before-words"></small></th>
+              <th scope="col"><span data-text="afterLesson"></span><small id="after-words"></small></th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <th scope="row"><label for="c-min"><span data-text="min"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-min" name="min" inputmode="numeric" maxlength="3" placeholder="1–800"></label></th>
+                <td id="check-min-before"></td><td id="check-min-after"></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="c-max"><span data-text="max"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-max" name="max" inputmode="numeric" maxlength="3" placeholder="1–800"></label></th>
+                <td id="check-max-before"></td><td id="check-max-after"></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="c-paragraphs"><span data-text="paragraphs"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-paragraphs" name="paragraphs" inputmode="numeric" maxlength="3" placeholder="1–32"></label></th>
+                <td id="check-paragraphs-before"></td><td id="check-paragraphs-after"></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="c-bullets"><span data-text="bullets"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-bullets" name="bullets" inputmode="numeric" maxlength="3" placeholder="1–32"></label></th>
+                <td id="check-bullets-before"></td><td id="check-bullets-after"></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="c-must"><span data-text="must"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-must" name="must" dir="auto" maxlength="48"></label></th>
+                <td id="check-must-before"></td><td id="check-must-after"></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="c-avoid"><span data-text="avoid"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-avoid" name="avoid" dir="auto" maxlength="48"></label></th>
+                <td id="check-avoid-before"></td><td id="check-avoid-after"></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="c-start"><span data-text="start"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-start" name="start" dir="auto" maxlength="96"></label></th>
+                <td id="check-start-before"></td><td id="check-start-after"></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="c-end"><span data-text="end"></span><input autocapitalize="off" autocomplete="off" spellcheck="false" id="c-end" name="end" dir="auto" maxlength="96"></label></th>
+                <td id="check-end-before"></td><td id="check-end-after"></td>
+              </tr>
+          </tbody>
+        </table>
+        <div class="rule-feedback"><div id="check-status" role="status" aria-atomic="true"></div>
+          <button type="button" id="empty-checks" data-text="clear"></button>
+        </div>
+      </details>
+      <div class="sides">
+        <section id="before" aria-labelledby="before-title">
+          <h2 id="before-title"><span data-text="beforeLesson"></span><small id="before-weight"></small></h2>
+          <p class="output" dir="auto" id="before-draft" tabindex="0"></p>
+          <div class="measure"><span id="before-stat"></span><span class="warning" id="before-warn"></span></div>
+        </section>
+        <section id="after" aria-labelledby="after-title">
+          <h2 id="after-title"><span data-text="afterLesson"></span><small id="after-weight"></small></h2>
+          <p class="output" dir="auto" id="after-draft" tabindex="0"></p>
+          <div class="measure"><span id="after-stat"></span><span class="warning" id="after-warn"></span></div>
+        </section>
+      </div>
+      <div id="verdict-bar" hidden>
+        <span id="change"></span>
+        <button id="save" type="button"><i data-ic="download"></i><span data-text="savePair"></span></button>
+      </div>
+    </div>
+    <footer>
+      <p data-text="aNote"></p>
+      <p><span data-text="only"></span> · Qwen2.5 0.5B</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

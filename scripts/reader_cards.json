@@ -1,0 +1,74 @@
+{
+  "Echo": {
+    "task": "writing",
+    "en": "In four sentences, tell a first-person story in English about the last train leaving an underwater station. End with a sound.",
+    "es": "En cuatro frases, cuenta en español y en primera persona una historia sobre el último tren que sale de una estación submarina. Termina con un sonido.",
+    "fr": "En quatre phrases, raconte en français et à la première personne le départ du dernier train d’une gare sous-marine. Termine par un bruit.",
+    "de": "Erzähle auf Deutsch in vier Sätzen aus der Ich-Perspektive, wie der letzte Zug einen Unterwasserbahnhof verlässt. Lass die Geschichte mit einem Geräusch enden.",
+    "pt": "Em quatro frases, conte em português e em primeira pessoa uma história sobre o último trem que sai de uma estação submarina. Termine com um som.",
+    "ja": "海底の駅から最終列車が出ていく物語を、日本語の一人称で4文で書いてください。最後は音で締めくくってください。",
+    "ko": "해저 역에서 마지막 열차가 떠나는 이야기를 한국어로 네 문장으로 써 주세요. 1인칭 시점으로 쓰고 소리로 마무리해 주세요.",
+    "zh": "请用中文以第一人称写一个末班列车驶离海底车站的故事。只写四句话，最后以一个声音收尾。",
+    "id": "Tulis cerita empat kalimat dalam bahasa Indonesia tentang kereta terakhir yang berangkat dari stasiun bawah laut. Gunakan sudut pandang aku. Akhiri dengan sebuah bunyi."
+  },
+  "Pip": {
+    "task": "lists",
+    "en": "Lio has 2 shells, Mio has 5 stones, Una has 3 shells, Teo has 1 shell and Ima has 4 shells. Who has more than one shell? Give only the names, separated by commas, from fewest to most shells.",
+    "es": "Lio tiene 2 conchas, Mio tiene 5 piedras, Una tiene 3 conchas, Teo tiene 1 concha e Ima tiene 4 conchas. ¿Quiénes tienen más de una concha? Escribe solo los nombres, separados por comas, de menor a mayor cantidad de conchas.",
+    "fr": "Lio a 2 coquillages, Mio a 5 cailloux, Una a 3 coquillages, Teo a 1 coquillage et Ima a 4 coquillages. Qui a plus d’un coquillage ? Donne uniquement les noms, séparés par des virgules, par nombre croissant de coquillages.",
+    "de": "Lio hat 2 Muscheln, Mio hat 5 Steine, Una hat 3 Muscheln, Teo hat 1 Muschel und Ima hat 4 Muscheln. Wer hat mehr als eine Muschel? Nenne nur die Namen, durch Kommas getrennt, in aufsteigender Reihenfolge der Muschelanzahl.",
+    "pt": "Lio tem 2 conchas, Mio tem 5 pedras, Una tem 3 conchas, Teo tem 1 concha e Ima tem 4 conchas. Quem tem mais de uma concha? Escreva apenas os nomes separados por vírgulas, em ordem crescente de quantidade de conchas.",
+    "ja": "Lio は貝殻を2個、Mio は石を5個、Una は貝殻を3個、Teo は貝殻を1個、Ima は貝殻を4個持っています。貝殻を2個以上持っている人は誰ですか。貝殻の少ない順に、名前だけをコンマで区切って書いてください。",
+    "ko": "Lio는 조개껍데기 2개, Mio는 돌 5개, Una는 조개껍데기 3개, Teo는 조개껍데기 1개, Ima는 조개껍데기 4개를 가지고 있습니다. 조개껍데기를 2개 이상 가진 사람의 이름만, 가진 조개껍데기가 적은 순서대로 쉼표로 구분해 주세요.",
+    "zh": "Lio 有 2 枚贝壳，Mio 有 5 颗石子，Una 有 3 枚贝壳，Teo 有 1 枚贝壳，Ima 有 4 枚贝壳。谁拥有不止一枚贝壳？请按贝壳数量从少到多排列，只写名字，用逗号分隔。",
+    "id": "Lio punya 2 kerang, Mio punya 5 batu, Una punya 3 kerang, Teo punya 1 kerang, dan Ima punya 4 kerang. Siapa yang punya lebih dari satu kerang? Tulis namanya saja, pisahkan dengan koma dan urutkan dari jumlah kerang paling sedikit ke paling banyak."
+  },
+  "Mist": {
+    "task": "brief",
+    "en": "The museum acquired Sora in 2011. The work was made in 2007 and has 4 panels. Return only a JSON object with two integer fields in order. Use \"parts\" for the number of panels and \"year\" for the year of creation.",
+    "es": "El museo adquirió Sora en 2011. La obra se creó en 2007 y consta de 4 paneles. Devuelve solo un objeto JSON con dos campos enteros en este orden. Usa \"parts\" para el número de paneles y \"year\" para el año de creación.",
+    "fr": "Le musée a acquis Sora en 2011. L’œuvre date de 2007 et comporte 4 panneaux. Renvoie uniquement un objet JSON avec deux champs entiers dans cet ordre. Utilise \"parts\" pour le nombre de panneaux et \"year\" pour l’année de création.",
+    "de": "Das Museum erwarb Sora 2011. Das Werk entstand 2007 und besteht aus 4 Tafeln. Gib nur ein JSON-Objekt mit zwei ganzzahligen Feldern in dieser Reihenfolge aus. Verwende \"parts\" für die Anzahl der Tafeln und \"year\" für das Entstehungsjahr.",
+    "pt": "O museu adquiriu Sora em 2011. A obra foi criada em 2007 e tem 4 painéis. Retorne apenas um objeto JSON com dois campos inteiros nesta ordem. Use \"parts\" para o número de painéis e \"year\" para o ano de criação.",
+    "ja": "美術館は2011年に「Sora」を購入しました。この作品は2007年に制作され、4枚のパネルからなります。整数のフィールドが2つあるJSONオブジェクトだけを返してください。最初にパネルの枚数を \"parts\"、次に制作年を \"year\" としてください。",
+    "ko": "미술관은 2011년에 Sora를 구입했습니다. 이 작품은 2007년에 제작되었고 4개의 패널로 구성되어 있습니다. 두 개의 정수 필드가 있는 JSON 객체만 반환해 주세요. 먼저 패널 수를 \"parts\"로, 다음에 제작 연도를 \"year\"로 표시하세요.",
+    "zh": "博物馆于 2011 年购入《Sora》。作品创作于 2007 年，由 4 块画板组成。只返回一个含两个整数字段的 JSON 对象。先用 \"parts\" 表示画板数量，再用 \"year\" 表示创作年份。",
+    "id": "Museum membeli Sora pada 2011. Karya ini dibuat pada 2007 dan terdiri dari 4 panel. Kembalikan hanya satu objek JSON dengan dua kolom bernilai bilangan bulat. Gunakan \"parts\" untuk jumlah panel, lalu \"year\" untuk tahun pembuatan."
+  },
+  "Zip": {
+    "task": "math",
+    "en": "Mira has 6 trays with 8 seedlings each. She gives a quarter of all her seedlings to a school, then 5 seedlings to each of 3 neighbors. How many seedlings does she have left? Show your calculations.",
+    "es": "Mira tiene 6 bandejas de 8 plantas cada una. Regala un cuarto del total de plantas a una escuela y después da 5 plantas a cada uno de sus 3 vecinos. ¿Cuántas plantas le quedan? Muestra las operaciones.",
+    "fr": "Mira a 6 plateaux de 8 plants chacun. Elle donne un quart de tous ses plants à une école, puis 5 plants à chacun de ses 3 voisins. Combien de plants lui reste-t-il ? Montre tes calculs.",
+    "de": "Mira hat 6 Schalen mit je 8 Setzlingen. Sie schenkt einer Schule ein Viertel aller Setzlinge und danach 3 Nachbarn jeweils 5 Setzlinge. Wie viele Setzlinge hat sie noch? Zeige deinen Rechenweg.",
+    "pt": "Mira tem 6 bandejas com 8 mudas em cada uma. Ela dá um quarto de todas as mudas para uma escola e depois dá 5 mudas para cada um dos 3 vizinhos. Quantas mudas sobram? Mostre os cálculos.",
+    "ja": "ミラは苗が8本ずつ入ったトレーを6枚持っています。苗全体の4分の1を学校に寄付し、そのあと近所の3人に苗を5本ずつ渡しました。苗は何本残りましたか。計算式も示してください。",
+    "ko": "미라에게는 모종이 8개씩 들어 있는 쟁반이 6개 있습니다. 전체 모종의 4분의 1을 학교에 주고 나서 이웃 3명에게 각각 5개씩 줍니다. 남은 모종은 몇 개일까요? 계산 과정을 보여 주세요.",
+    "zh": "米拉有 6 盘树苗，每盘 8 棵。她把全部树苗的四分之一送给一所学校，又送给 3 位邻居每人 5 棵。她还剩多少棵树苗？请列出计算过程。",
+    "id": "Mira punya 6 baki berisi masing-masing 8 bibit. Dia menyumbangkan seperempat dari seluruh bibitnya ke sekolah, lalu memberi 5 bibit kepada masing-masing dari 3 tetangga. Berapa bibit yang tersisa? Tunjukkan perhitungannya."
+  },
+  "Drift": {
+    "task": "writing",
+    "en": "In English, write a three-sentence note from a lighthouse keeper to a migrating bird. Start with an apology for the fog. Use the word “compass” exactly once. End with a question.",
+    "es": "Escribe en español una nota de tres frases de un farero a un ave migratoria. Empieza pidiendo disculpas por la niebla. Usa la palabra «brújula» una sola vez. Termina con una pregunta.",
+    "fr": "Écris en français un mot de trois phrases adressé par un gardien de phare à un oiseau migrateur. Commence par t’excuser pour le brouillard. Emploie le mot « boussole » une seule fois. Termine par une question.",
+    "de": "Schreibe auf Deutsch eine Nachricht in drei Sätzen von einem Leuchtturmwärter an einen Zugvogel. Entschuldige dich zuerst für den Nebel. Verwende das Wort „Kompass“ genau einmal. Schließe mit einer Frage.",
+    "pt": "Escreva em português um bilhete de três frases de um faroleiro para uma ave migratória. Comece pedindo desculpas pela neblina. Use a palavra “bússola” apenas uma vez. Termine com uma pergunta.",
+    "ja": "灯台守から渡り鳥への短い手紙を、日本語で3文で書いてください。最初に霧のことを謝り、「方位磁針」という言葉をちょうど1回使ってください。最後は質問で締めくくってください。",
+    "ko": "등대지기가 철새에게 보내는 쪽지를 한국어로 세 문장으로 써 주세요. 안개에 대해 사과하는 말로 시작하세요. ‘나침반’이라는 단어를 딱 한 번만 쓰고 질문으로 끝내세요.",
+    "zh": "请用中文写一封灯塔看守人给候鸟的短信，只写三句话。开头先为大雾道歉。“指南针”这个词只用一次。结尾要提出一个问题。",
+    "id": "Tulis pesan tiga kalimat dalam bahasa Indonesia dari penjaga mercusuar untuk burung yang sedang bermigrasi. Awali dengan permintaan maaf karena kabut. Gunakan kata “kompas” tepat sekali. Akhiri dengan pertanyaan."
+  },
+  "Kip": {
+    "task": "dialogue",
+    "en": "Nila arrived before Ryo. Ryo arrived after Uma but before Sam. Can we tell who arrived first between Nila and Uma? Explain in one English sentence without guessing.",
+    "es": "Nila llegó antes que Ryo. Ryo llegó después de Uma, pero antes que Sam. ¿Podemos saber quién llegó primero entre Nila y Uma? Explícalo en una sola frase en español sin hacer suposiciones.",
+    "fr": "Nila est arrivée avant Ryo. Ryo est arrivé après Uma mais avant Sam. Peut-on savoir qui de Nila ou d’Uma est arrivée la première ? Explique-le en une seule phrase en français, sans faire de suppositions.",
+    "de": "Nila kam vor Ryo an. Ryo kam nach Uma, aber vor Sam an. Können wir sagen, wer von Nila und Uma zuerst da war? Erkläre es ohne zu raten in einem einzigen deutschen Satz.",
+    "pt": "Nila chegou antes de Ryo. Ryo chegou depois de Uma, mas antes de Sam. É possível saber quem chegou primeiro entre Nila e Uma? Explique em uma frase em português, sem adivinhar.",
+    "ja": "ニラはリョウより先に着きました。リョウはウマより後、サムより先に着きました。ニラとウマのどちらが先に着いたか分かりますか。推測せずに、日本語で一文で説明してください。",
+    "ko": "닐라는 료보다 먼저 도착했습니다. 료는 우마보다 늦게, 샘보다 일찍 도착했습니다. 닐라와 우마 중 누가 먼저 도착했는지 알 수 있나요? 추측하지 말고 한국어 한 문장으로 설명해 주세요.",
+    "zh": "妮拉比亮先到。亮比乌玛晚到，但比山姆早到。能确定妮拉和乌玛谁先到吗？请用一句中文解释，不要猜测。",
+    "id": "Nila tiba sebelum Ryo. Ryo tiba setelah Uma, tetapi sebelum Sam. Bisakah kita menentukan siapa yang datang lebih dulu antara Nila dan Uma? Jelaskan dalam satu kalimat bahasa Indonesia tanpa menebak."
+  }
+}

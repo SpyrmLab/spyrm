@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#95fdff"/>
+      <stop offset=".36" stop-color="#0da4c9" stop-opacity=".2"/>
+      <stop offset=".61" stop-color="#33bdfd" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#6bf7ff"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2=".26">
+      <stop stop-color="#68e6ff" stop-opacity=".15"/>
+      <stop offset=".4" stop-color="#b2f9ff"/>
+      <stop offset="1" stop-color="#47daff" stop-opacity=".32"/>
+    </linearGradient>
+    <radialGradient id="sphere">
+      <stop stop-color="#042752" stop-opacity=".11"/>
+      <stop offset=".69" stop-color="#002346" stop-opacity=".07"/>
+      <stop offset=".95" stop-color="#20befd" stop-opacity=".06"/>
+      <stop offset=".987" stop-color="#4fceff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#66cfff" stop-opacity=".0"/>
+    </radialGradient>
+    <g id="guide">
+      <path d="M196 13h8l-4 4z" fill="#8efaff"/>
+      <path d="M193 26h14m-7-4v8" stroke="#a2f9ff" opacity=".6" stroke-width=".8"/>
+      <path d="M60 72V60h12" stroke="#79deed" opacity=".64"/>
+      <path d="M56 68V56h12" stroke="#79deed" opacity=".28"/>
+      <circle cx="200" cy="200" r="194" stroke="url(#b)" stroke-dasharray="66 1220" stroke-dashoffset="30" transform="rotate(-47 200 200)" stroke-width="2"/>
+      <circle cx="200" cy="200" r="189" stroke="#9ffaff" stroke-dasharray="2 4 2 4 2 4 2 4 2 1200" transform="rotate(-54 200 200)" stroke-width="2" opacity=".45"/>
+    </g>
+  </defs>
+  <circle cx="200" cy="200" r="180" fill="url(#sphere)"/>
+  <circle cx="200" cy="200" r="179" stroke="url(#a)" stroke-width="1.1" opacity=".77"/>
+  <circle cx="200" cy="200" r="183" stroke="#60e7ff" stroke-width=".55" opacity=".28"/>
+  <circle cx="200" cy="200" r="194" stroke="url(#a)" stroke-width=".8" opacity=".45"/>
+  <circle cx="200" cy="200" r="158" stroke="#b6faff" stroke-width=".6" opacity=".17" stroke-dasharray="1 5"/>
+  <use href="#guide"/>
+  <use href="#guide" transform="rotate(90 200 200)"/>
+  <use href="#guide" transform="rotate(180 200 200)"/>
+  <use href="#guide" transform="rotate(270 200 200)"/>
+</svg>

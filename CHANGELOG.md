@@ -1,0 +1,65 @@
+# Changes
+
+## 0.28.0 · release candidate
+
+### Evidence in Echo Library
+
+- [Compare spreadsheets](docs/library.md#compare-spreadsheets) on this device. Trace a change to individual rows even when their order changes. Sum, average, count, take a minimum or maximum, and filter by a column value. The built-in example opens two CSV files.
+- [Test evidence](docs/library.md#test-evidence) with a cited answer. Ask again after hiding the source and exact repeats of the answer. See which passages remain. The original conversation stays intact.
+- [Find a phrase](docs/library.md#read-a-phrase-locally) with an optional pinned mDeBERTa model on the private lab CPU. The reader can decline to answer. The [document study](docs/document-check.md) pairs 72 questions with 72 controls.
+- Search ranking improved on [3,454 multilingual questions](docs/retrieval.md). An annotated answer appeared in the top four excerpts from the correct paragraph 2,935 times, up from 2,824.
+
+### Training and review
+
+- Train the supported MLX adapters with packed frozen projections, smaller CPU batches and bounded reuse of frozen activations. The [comparison](docs/training-speed.md) includes the earlier release and an optional numerical check against mlx-lm.
+- Inspect each seed on the Download page. [CPU](docs/short-answers.md) runs compare Spyrm with Pythia 1.9.0. [Metal](docs/accelerators.md#measured-metal-results) compares MLX and PyTorch MPS on one Mac. The Pythia Metal trial failed before training, so it has no GPU score.
+
+## 0.27.0 · earlier candidate
+
+### Echo Library
+
+- Ask across local text, PDF, spreadsheet, presentation and ebook sources. Open a numbered excerpt to read its original context. Use source search without weights or choose a local model.
+- Compare six optional GGUF downloads, bring your own compatible file and attach a supported LoRA. Check SHA-256, resume supported downloads, remove stored weights and pick a default. The desktop catalog survives a restart, including partial downloads.
+- Check each download on the same 72 reading questions before installing it. Sort the [recorded comparisons](docs/reader-lesson.md#six-browser-models) by exact answers, replies after removing evidence, download size or median time.
+- Compare a reply to another installed model or the same GGUF without its adapter. Inspect both sets of citations. Recreate the [reading lesson](docs/reader-lesson.md) from public data.
+- Reuse one private model for up to 45 seconds. Release it from Models, or disable reuse with `SPYRM_CHAT_CACHE=0`. Local MLX and PyTorch Library questions go through a pipe without a prompt file.
+- Export classifiers as portable files or short links when space permits. Try a private guest invitation on an enabled server. A separate, optional directory lists offers only after host consent. Hosts approve and revoke access.
+
+### Training and results
+
+- Train a browser classifier on CPU or WebGPU, including from a single offline file. In the source lab, choose a PyTorch backend or Apple MLX for supported manual text adapters.
+- Compare [432 CPU predictions](docs/short-answers.md) with Pythia 1.6.0 and [432 Metal predictions](docs/accelerators.md) across two Spyrm backends. Inspect the [multilingual passage test](docs/retrieval.md).
+- Apple silicon has local test results. CUDA, ROCm and XPU still need physical device checks. Desktop builds remain previews. Guest sessions are disabled by default.
+
+## 0.26.0 · release candidate
+
+### Downloads
+
+- Train a classifier in one offline HTML file. Edit examples, test predictions and save an independent HTML tool or JSON weights.
+- Open the CPU lab in a native macOS window or use a bundled local browser launcher on Windows and Linux. Each platform has a separate ARM64 and x86-64 package.
+- Use the **Download** link to see the available files, their sizes and SHA-256 digests. Desktop archives support interrupted transfers. The visitor process checks the source, offline file and package metadata before advertising packages.
+
+### Evaluation
+
+- Repeated the three short CPU tasks against Pythia 1.6.0. Inspect [432 predictions](docs/short-answers.md) by task and seed, including errors from both engines. Historical comparisons remain separate.
+
+### Distribution and privacy
+
+- Start the desktop lab on a random loopback port with a one-time launch link, a session cookie and a separate workspace. The source server retains its documented single-user interface.
+- Read quick starts in nine languages, third-party notices, the release checklist and the private reporting guide.
+- Check the [desktop preview limits](docs/desktop.md) before downloading. Language-model weights and the optional request service remain separate.
+
+### Upgrading
+
+Back up a stopped workspace before changing versions. Desktop uses its own directory. It leaves the source lab and operator data alone. The visitor site can serve the offline trainer and source without mounting desktop files. See [release instructions](docs/releases.md).
+
+## Earlier development milestones
+
+The entries below describe work in earlier source snapshots. Public tags and hosted services are independent of this list.
+
+- **0.25** · Added a recorded [Lab Pass experiment](docs/lab-pass.md). It failed the selection rule. The optional request service ships disabled.
+- **Language lab** · Added six individual training histories, paired checkpoints, blind reading and [eight CPU studies](docs/results.md). The public view reads filtered measurements.
+- **0.21** · Added manual generative adapter training and [controlled CPU experiments](docs/benchmark.md).
+- **0.20** · Introduced in-browser training, reusable HTML classifiers, fresh field tests and weekly notes.
+- **0.19** · Added reviewed dataset discovery, the read-only observatory and model comparisons.
+- **0.18** · Introduced autonomous CPU work with a shared local instructor and six roles.

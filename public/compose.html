@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<title>Spyrm · Echo Studio</title>
+<meta name="description" content="Write with a local model and test your draft against custom rules.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/compose.css">
+<script type="module" src="/compose.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" href="/"><i data-ic="arrow"></i><span data-text="lab"></span></a>
+  <a href="/generate.html" data-text="training"></a>
+  <a href="/library" class="book-entry" aria-label="Echo Library" title="Echo Library"><i data-ic="book"></i><span>Library</span></a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+  <div class="lead">
+    <div>
+      <p class="local"><i data-ic="lock"></i><span data-text="privateLab"></span></p>
+      <h1>Echo Studio</h1>
+      <p data-text="sub"></p>
+      <a id="training-pair" hidden href="/compare.html"><i data-ic="history"></i><span data-text="pairTitle"></span></a>
+      <button id="my-copies" type="button" hidden aria-haspopup="dialog" aria-controls="edit-dialog"><i data-ic="feather"></i><span data-text="myCopies"></span><span id="copy-number"></span></button>
+    </div>
+    <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+  </div>
+  <div id="workbench">
+    <div class="topline">
+      <div id="tasks" role="group" data-label="prompt">
+        <button data-task="writing" aria-pressed="true"><i data-ic="feather"></i><span data-text="writing"></span></button>
+        <button data-task="brief" aria-pressed="false"><i data-ic="code"></i><span data-text="brief"></span></button>
+        <button data-task="math" aria-pressed="false"><i data-ic="math"></i><span data-text="math"></span></button>
+        <button data-task="dialogue" aria-pressed="false"><i data-ic="bubble"></i><span data-text="dialogue"></span></button>
+        <button data-task="lists" aria-pressed="false"><i data-ic="list"></i><span data-text="lists"></span></button>
+        <button data-task="reading" aria-pressed="false"><i data-ic="book"></i><span data-text="reading"></span></button>
+      </div>
+      <label class="device"><i data-ic="cpu"></i><span id="model-name"></span><i data-ic="down"></i><select id="mode" data-label="model" disabled></select></label>
+    </div>
+    <div class="desk">
+      <section aria-labelledby="prompt-title" class="inputs">
+        <form id="compose" autocomplete="off">
+          <fieldset id="controls">
+            <div class="row"><h2 id="prompt-title"><label for="prompt" data-text="prompt"></label></h2>
+              <label id="style-wrap" class="ink-style">
+                <select id="style" data-label="style">
+                  <option value="auto" data-text="styleAuto"></option>
+                  <option value="fiction" data-text="styleFiction"></option>
+                  <option value="letter" data-text="styleLetter"></option>
+                  <option value="notes" data-text="styleNotes"></option>
+                </select>
+                <i data-ic="down"></i>
+              </label>
+              <button id="example" type="button"><i data-ic="wave"></i><span data-text="tryExample"></span></button>
+            </div>
+            <div id="passage-wrap" hidden>
+              <div class="spread"><label for="passage" data-text="passage"></label><span id="passage-length"></span></div>
+              <div class="input"><textarea id="passage" dir="auto" rows="5" data-hint="pasteSource" maxlength="2200" autocomplete="off" spellcheck="false"></textarea></div>
+              <label for="prompt" id="read-question" data-text="questionInput"></label>
+            </div>
+            <div class="input">
+              <textarea data-hint="placeholder" id="prompt" dir="auto" rows="6" maxlength="3000" required spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+              <div class="tools">
+                <button type="button" id="clear" data-text="clear"></button>
+                <button type="button" id="suggest" hidden><i data-ic="eye"></i><span data-text="suggest"></span></button>
+                <button type="button" id="source-check" hidden><i data-ic="eye"></i><span data-text="checkSource"></span></button>
+                <span id="length">0 / 3000</span>
+              </div>
+            </div>
+            <p id="source-assessment" role="status" class="aside" hidden></p>
+            <div class="language-choice">
+              <label for="answer-language"><i data-ic="globe"></i><span data-text="answerIn"></span></label>
+              <div class="ink-style">
+                <select id="answer-language" data-label="answerIn">
+                  <option value="auto" data-text="autoLang"></option>
+                  <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+                  <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+                  <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+                  <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+                  <option value="id" lang="id">Bahasa Indonesia</option>
+                  <option value="prompt" data-text="onlyPrompt"></option>
+                </select>
+                <i data-ic="down"></i>
+              </div>
+            </div>
+            <div id="offers" hidden>
+              <p class="aside" id="plan-state" role="status"></p>
+              <dl id="proposals"></dl>
+              <div>
+                <button type="button" id="apply-rules" data-text="applyRules"></button>
+                <button type="button" id="dismiss-rules" data-text="dismissRules"></button>
+              </div>
+            </div>
+            <details id="options">
+              <summary><i data-ic="sliders"></i><span data-text="controls"></span><small id="rule-count"></small><i data-ic="down"></i></summary>
+              <div class="nums">
+                <label><span data-text="min"></span><input id="min" placeholder="—" inputmode="numeric" type="number" min="1" max="800"></label>
+                <label><span data-text="max"></span><input id="max" placeholder="—" inputmode="numeric" type="number" min="1" max="800"></label>
+                <label><span data-text="paragraphs"></span><input id="paragraphs" placeholder="—" inputmode="numeric" type="number" min="1" max="32"></label>
+                <label><span data-text="bullets"></span><input id="bullets" placeholder="—" inputmode="numeric" type="number" min="1" max="32"></label>
+              </div>
+              <div class="phrases">
+                <label><span data-text="must"></span><input id="must" dir="auto" data-hint="optional" maxlength="300"></label>
+                <label><span data-text="avoid"></span><input id="avoid" dir="auto" data-hint="optional" maxlength="300"></label>
+              </div>
+              <p data-text="details" class="aside"></p>
+              <div class="phrases" id="boundaries">
+                <label><span data-text="start"></span><input id="start" dir="auto" data-hint="optional" maxlength="96"></label>
+                <label><span data-text="end"></span><input id="end" dir="auto" data-hint="optional" maxlength="96"></label>
+              </div>
+              <div class="phrases" id="placement">
+                <label><span data-text="place"></span><input id="place" dir="auto" maxlength="96" placeholder="—"></label>
+                <label><span data-text="at"></span><input id="at" placeholder="—" inputmode="numeric" type="number" min="1" max="32"></label>
+              </div>
+              <details id="precision">
+                <summary><span data-text="precision"></span><i data-ic="down"></i></summary>
+                <div class="phrases expression">
+                  <label><span data-text="term"></span><input id="term" dir="auto" maxlength="64" placeholder="—"></label>
+                </div>
+                <div class="phrases">
+                  <label><span data-text="termMode"></span><select id="termMode">
+                    <option value="" data-text="exact"></option>
+                    <option value="min" data-text="atLeast"></option>
+                    <option value="max" data-text="atMost"></option>
+                  </select></label>
+                  <label><span data-text="uses"></span><input id="uses" type="number" min="1" max="32" placeholder="—" inputmode="numeric"></label>
+                </div>
+                <div class="phrases">
+                  <label><span data-text="letterCase"></span><select id="letterCase">
+                    <option value="" data-text="naturalCase"></option>
+                    <option value="upper" data-text="upper"></option>
+                    <option value="lower" data-text="lower"></option>
+                  </select></label>
+                  <label class="tick"><input type="checkbox" id="noComma"><span data-text="noComma"></span></label>
+                </div>
+              </details>
+              <details id="formatRules">
+                <summary><span data-text="presentation"></span><i data-ic="down"></i></summary>
+                <div class="phrases">
+                  <label><span data-text="heading"></span><select id="heading">
+                    <option value="">—</option><option value="markdown"># …</option><option value="angle">&lt;&lt; … &gt;&gt;</option>
+                  </select></label>
+                  <label><span data-text="postscript"></span><select id="postscript">
+                    <option value="">—</option><option>P.S.</option><option>P.P.S.</option>
+                  </select></label>
+                </div>
+                <div class="phrases">
+                  <label><span data-text="blanks"></span><input id="blanks" type="number" inputmode="numeric" min="1" max="32" placeholder="—"></label>
+                  <label><span data-text="highlights"></span><input id="highlights" type="number" inputmode="numeric" min="1" max="32" placeholder="—"></label>
+                </div>
+                <p class="aside" data-text="formatGuide"></p>
+                <label class="tick"><input type="checkbox" id="quoted"><span data-text="quoted"></span></label>
+              </details>
+              <label class="tick"><input type="checkbox" id="json"><span data-text="json"></span></label>
+              <label id="key-row" hidden><span data-text="keys"></span><input id="keys" dir="auto" maxlength="300" placeholder="year, work"></label>
+              <label id="source-row" hidden><span data-text="sourceFields"></span><input id="from" dir="auto" maxlength="300" placeholder="Date, Title"></label>
+              <label id="numbers-row" hidden><span data-text="numbers"></span><input id="numbers" dir="auto" maxlength="300" placeholder="year"></label>
+              <button type="button" id="clear-rules" data-text="clearRules" hidden></button>
+              <label class="tick" id="auto-edit"><input type="checkbox" id="repair"><span data-text="repair"></span></label>
+            </details>
+          </fieldset>
+          <div id="rule-note" hidden>
+            <p id="rule-message" role="status"></p>
+            <div id="rule-fields"></div>
+          </div>
+          <div class="actions">
+            <label class="quota"><span id="amount">1024</span> <span data-text="tokens"></span><i data-ic="down"></i><select id="limit" data-label="limit"><option>128</option><option>256</option><option>384</option><option>512</option><option>768</option><option selected>1024</option></select></label>
+            <button id="create" class="primary" disabled><span data-text="compose"></span><i data-ic="arrow"></i></button>
+            <button id="wait-draft" class="primary" type="submit" aria-describedby="notice-draft" hidden><span data-text="waitDraft"></span><i data-ic="arrow"></i></button>
+            <button id="stop" class="primary" type="button" hidden><i data-ic="stop"></i><span data-text="stop"></span></button>
+          </div>
+          <p id="notice-draft" class="aside" role="status" hidden></p>
+          <p id="issue" role="alert" hidden></p>
+        </form>
+      </section>
+      <section id="result" aria-labelledby="draft-title">
+       <div class="sheet-content">
+        <div class="row">
+          <h2 id="draft-title" data-text="draft"></h2>
+          <span id="state" role="status"></span>
+          <div id="exports" hidden>
+            <button type="button" id="reader" aria-pressed="false" aria-controls="draft" hidden><i data-ic="book"></i><span data-text="readerMode"></span></button>
+            <button type="button" id="copy"><i data-ic="copy"></i><span id="copy-label" data-text="copy"></span></button>
+            <button type="button" id="save" data-label="download"><i data-ic="download"></i></button>
+          </div>
+        </div>
+        <div id="switches" hidden>
+          <button id="first" aria-pressed="true" data-text="first"></button>
+          <button id="coach" aria-pressed="false" data-text="secondRead" hidden></button>
+          <button id="revision" aria-pressed="false" data-text="revision"></button>
+          <button type="button" id="compare" aria-haspopup="dialog" aria-controls="compare-drafts" hidden><i data-ic="book"></i><span data-text="compareDraft"></span></button>
+        </div>
+        <p class="aside" id="draft-caution" data-text="checkAdvice" hidden></p>
+        <p class="aside" id="raw-copy" data-text="rawCopy" hidden></p>
+        <div id="promises" hidden>
+          <button type="button" id="highlight" aria-controls="draft" aria-pressed="true"><i data-ic="eye"></i><span data-text="checkPromises"></span><span id="promise-count"></span></button>
+          <p class="aside" data-text="promiseNote"></p>
+        </div>
+        <p id="review-greeting" class="aside role-hint" hidden></p>
+        <p class="aside" id="repetition" data-text="loopNote" role="status" hidden></p>
+        <div class="page">
+          <div id="empty"><img src="/art/eyes.svg" width="42" height="36" alt=""><strong data-text="draftEmpty"></strong><p data-text="emptyHint"></p></div>
+          <div id="draft" tabindex="0" dir="auto" hidden></div>
+        </div>
+        <div id="receipt" hidden>
+          <p id="origin"></p>
+          <h3 id="summary" aria-live="polite" aria-atomic="true"></h3>
+          <div id="checks"></div>
+          <details id="source-record" hidden>
+            <summary><span id="mapped-label" data-text="mappedJSON"></span><i data-ic="down"></i></summary>
+            <p class="aside" id="mapped-note" data-text="mappedNote"></p>
+            <pre id="mapped-values" dir="ltr" role="region" aria-labelledby="mapped-label" tabindex="0"></pre>
+            <button id="save-mapped" type="button" aria-describedby="mapped-note"><i data-ic="download"></i><span data-text="saveMapped"></span></button>
+          </details>
+          <p id="letter-count" class="aside" hidden></p>
+          <p id="unchecked" class="aside" hidden></p>
+          <div id="evidence" hidden><h3 data-text="passage"></h3><blockquote dir="auto" id="excerpt"></blockquote></div>
+          <details id="rejected" hidden>
+            <summary><span data-text="proposalTitle"></span><i data-ic="down"></i></summary>
+            <blockquote dir="auto" id="proposal"></blockquote>
+          </details>
+          <details id="cuts" hidden>
+            <summary><span data-text="cutTitle"></span> <span id="cut-n"></span><i data-ic="down"></i></summary>
+            <ol id="cut-list"></ol>
+            <p class="aside" data-text="verifyEdit"></p>
+          </details>
+          <div id="independent" hidden role="status">
+            <strong></strong>
+            <p class="aside"></p>
+          </div>
+          <section id="compare-steps" aria-labelledby="step-caption" hidden>
+            <h3 id="step-caption"></h3>
+            <div><button type="button" data-view="first" aria-controls="draft"></button><button type="button" data-view="coach" aria-controls="draft"></button></div>
+          </section>
+          <p id="note" class="aside"></p>
+          <div id="followups">
+          <button id="edit-copy" type="button" aria-haspopup="dialog" aria-controls="edit-dialog" hidden><i data-ic="feather"></i><span data-text="editCopy"></span></button>
+          <button id="review-draft" type="button" hidden><i data-ic="eye"></i><span data-text="askReview"></span></button>
+          <button id="continue" type="button" hidden><span data-text="continueText"></span><i data-ic="arrow"></i></button>
+          </div>
+          <p id="changed" class="aside" data-text="changedDraft" hidden></p>
+        </div>
+       </div>
+      </section>
+    </div>
+    <footer><i data-ic="lock"></i><span data-text="only"></span><a href="/generate.html" id="train-link"><span data-text="training"></span><i data-ic="arrow"></i></a></footer>
+  </div>
+</main>
+<dialog id="edit-dialog" aria-labelledby="edit-title" aria-describedby="edit-privacy">
+  <div class="pair-heading">
+    <h2 id="edit-title" data-text="myCopies"></h2>
+    <button id="edit-close" type="button" data-label="closePair" autofocus><i data-ic="x"></i></button>
+  </div>
+  <div class="edit-head">
+    <select id="edit-choose" data-label="myCopies" hidden></select>
+    <p id="edit-privacy" class="aside" data-text="copyMemory"></p>
+  </div>
+  <div class="edit-body">
+    <div class="edit-paper">
+      <div class="edit-top">
+        <label for="edit-text" data-text="copyChanged"></label>
+        <span id="edit-count"></span>
+      </div>
+      <textarea id="edit-text" maxlength="32000" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" translate="no" dir="auto" aria-describedby="edit-privacy edit-limit"></textarea>
+      <p class="aside" id="edit-limit" data-text="editRange" hidden></p>
+      <div class="edit-actions">
+        <button id="edit-save" class="primary" type="button"><i data-ic="download"></i><span data-text="download"></span></button>
+        <button id="edit-clipboard" type="button"><i data-ic="copy"></i><span data-text="copy"></span></button>
+        <button id="edit-drop" type="button" hidden data-text="removeCopy"></button>
+      </div>
+      <div id="confirm-drop" hidden>
+        <p data-text="removeQuestion" id="drop-question"></p>
+        <button type="button" id="edit-keep" data-text="keepCopy"></button>
+        <button type="button" id="edit-remove" aria-describedby="drop-question" data-text="removeCopy"></button>
+      </div>
+      <p class="aside" id="edit-notice" role="status"></p>
+    </div>
+    <div class="edit-side">
+      <h3 id="edit-outcome" aria-live="polite" aria-atomic="true"></h3>
+      <p id="edit-greeting" class="aside role-hint" hidden></p>
+      <div id="edit-rules" aria-labelledby="edit-outcome" role="group"></div>
+      <p class="aside" id="edit-method" data-text="countMethod" hidden></p>
+      <p class="aside" data-text="formatOnly"></p>
+      <details id="edit-languages" hidden>
+        <summary><span data-text="languageChanges"></span><span id="switch-count"></span><i data-ic="down"></i></summary>
+        <p class="aside" data-text="languageHint"></p>
+        <div id="language-changes"></div>
+      </details>
+      <details id="edit-request"><summary><span data-text="prompt"></span><i data-ic="down"></i></summary><p tabindex="0" dir="auto" translate="no"></p></details>
+      <details id="edit-before"><summary><span data-text="editOriginal"></span><i data-ic="down"></i></summary><p tabindex="0" dir="auto" translate="no"></p></details>
+    </div>
+  </div>
+</dialog>
+<dialog id="compare-drafts" aria-labelledby="pair-title" aria-describedby="pair-message">
+  <div class="pair-heading">
+    <h2 id="pair-title" data-text="draftPair"></h2>
+    <button type="button" id="pair-close" data-label="closePair" autofocus><i data-ic="x"></i></button>
+  </div>
+  <select id="pair-choice" data-label="draftPair" hidden></select>
+  <div class="pair-nav">
+    <p id="pair-message" role="status"></p>
+    <div id="change-jumps" hidden>
+      <button type="button" id="change-prev" data-label="prevEdit"><i data-ic="right"></i></button>
+      <span id="pair-index" role="status"></span>
+      <button type="button" id="change-next" data-label="nextEdit"><i data-ic="right"></i></button>
+    </div>
+  </div>
+  <div id="pair-pages">
+    <div>
+      <h3 id="left-name"></h3>
+      <p id="left-info"></p>
+      <div id="left-draft" class="pair-text" dir="auto" tabindex="0" role="region" aria-labelledby="left-name" aria-describedby="left-info"></div>
+      <button type="button" id="left-open" aria-describedby="left-name"><span data-text="openDraft"></span><i data-ic="arrow"></i></button>
+    </div>
+    <div>
+      <h3 id="right-name"></h3>
+      <p id="right-info"></p>
+      <div id="right-draft" class="pair-text" dir="auto" tabindex="0" role="region" aria-labelledby="right-name" aria-describedby="right-info"></div>
+      <button type="button" id="right-open" aria-describedby="right-name"><span data-text="openDraft"></span><i data-ic="arrow"></i></button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

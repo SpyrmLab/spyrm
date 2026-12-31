@@ -1,0 +1,4 @@
+# Install the PyTorch build for the target GPU separately. See docs/accelerators.md.
+transformers==5.27.1
+safetensors==0.8.0
+tokenizers==0.23.3

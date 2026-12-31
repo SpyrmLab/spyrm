@@ -1,0 +1,296 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Spyrm · Blind review</title>
+<style>
+@font-face{font-family:Tasa;src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-weight:100 900}
+:root{color-scheme:dark;--line:#254359;--ink:#effaff;--dim:#a4bece;--sea:#54e6fb;--ok:#baff37;--paper:#031323}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -90px,#08425966,transparent 37rem),var(--paper);color:var(--ink);font:500 16px/1.5 Tasa,system-ui,sans-serif}
+main{max-width:1180px;width:92%;margin:auto;padding:21px 0 64px}
+header,.row,.buttons,.side,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px 13px}
+header,.row,.side{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+button,select,label{border:1px solid var(--line);background:#0a2133;border-radius:9px;color:inherit;font:600 14px Tasa,system-ui;padding:10px 14px;cursor:pointer;max-width:100%;min-height:42px}
+select{padding-right:10px}
+button:enabled:hover,label:hover,select:hover{color:var(--sea);border-color:var(--sea)}
+button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ok);border-color:var(--ok);color:#071322}
+:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(31px,3.5vw,50px);letter-spacing:-.047em;line-height:1.12;margin:29px 0 11px}
+#lede,footer,details,aside,.sub{font-size:14px;color:var(--dim)}
+#lede{max-width:82ch;line-height:1.6}
+#track{gap:7px;min-width:min(240px,100%)}
+progress{height:6px;accent-color:var(--ok);width:min(200px,38vw);border:0}
+progress::-webkit-progress-bar{background:#16324a;border-radius:10px}
+progress::-webkit-progress-value{background:var(--ok);border-radius:10px}
+#prompt{margin:13px 0 20px;font-size:clamp(18px,1.8vw,23px);font-weight:625;line-height:1.45;letter-spacing:-.012em}
+#meta,#position,#count,.identifier{font:13px/1.5 ui-monospace,monospace;color:var(--sea)}
+#nav{margin:22px 0 16px;padding-top:18px;border-top:1px solid var(--line)}
+#sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{border:1px solid var(--line);border-radius:17px;min-width:0;background:#061e30;padding:20px 24px}
+article.selected{border-color:var(--ok)}
+.side{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.025em}
+h2 span{font:14px ui-monospace,monospace;color:var(--ok)}
+.output,#prompt{white-space:pre-wrap;overflow-wrap:anywhere}
+.output{font:17px/1.69 Georgia,serif}
+#ratings{justify-content:center;gap:8px;padding:19px 0}
+#ratings button{min-width:120px}
+#skip{background:transparent}
+#scores{border-left:3px solid var(--ok);margin:22px 0;padding:8px 19px;background:#07304375}
+#scores b{display:block;margin:5px 0;font-size:16px}
+#help{margin-top:4px;color:var(--dim);font-size:14px}
+footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px}
+footer p{flex:1 0 280px}
+#alert{color:var(--sea);margin:10px 0}
+details{margin-top:12px}
+summary{cursor:pointer}
+details pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--sea)}
+[hidden]{display:none!important}
+@media(max-width:740px){
+ main{padding-top:14px}
+ h1{margin-top:23px}
+ #sides{grid-template-columns:1fr;gap:13px}
+ .output{font-size:16px}
+ article{padding:16px 17px}
+ header img{width:98px}#track{min-width:0}#track progress{width:90px}
+ #tools{width:100%}
+ #ratings{display:grid;grid-template-columns:1fr 1fr}
+ #ratings button{min-width:0}
+ #nav{margin-top:15px}
+ button,select,label{padding:8px 11px}
+ footer p{flex-basis:100%}
+}
+</style></head>
+<body>
+<main>
+<header>
+  <img alt="spyrm" width="121" src="data:image/svg+xml;base64,@@LOGO@@">
+  <div class="buttons" id="track"><span id="count"></span><progress id="progress"></progress></div>
+  <div class="buttons" id="tools">
+    <select aria-label="Language" id="language"><option value="id">Indonesia</option><option value="en">English</option></select>
+    <button id="save" data-en="Save votes">Simpan nilai</button>
+    <button id="load" data-en="Resume">Lanjut dari file</button>
+    <input type="file" accept=".json" id="file" hidden>
+  </div>
+</header>
+<div class="row">
+ <h1 data-en="Which answer fits the brief?">Mana yang lebih sesuai?</h1>
+ <button id="reveal" data-en="Reveal results" disabled>Lihat hasil</button>
+</div>
+<p id="lede" data-en="Judge accuracy, the requested voice, constraints and the ending. Both answers used the same 256-token limit. Some stop mid-sentence. Mark an answer only after reading both.">Periksa ketepatan isi, gaya bahasa, syarat instruksi, dan akhir tulisan. Batas kedua jawaban sama, 256 token. Beberapa terpotong di tengah kalimat. Baca kedua versi sebelum memilih.</p>
+<p id="help"></p>
+<section id="scores" hidden aria-live="polite"></section>
+<div class="row" id="nav">
+ <div class="buttons">
+  <button id="back" aria-label="Previous">←</button><span id="position"></span><button id="forward" aria-label="Next">→</button>
+  <button id="skip" data-en="Next unrated">Belum dinilai</button>
+ </div>
+ <select aria-label="Filter" id="filter">
+  <option value="all" data-en="All tasks">Semua tugas</option>
+  <option value="writing" data-en="Free writing">Tulisan bebas</option>
+  <option value="dialogue" data-en="Multilingual">Multibahasa</option>
+ </select>
+</div>
+<div id="meta" aria-live="polite"></div>
+<p dir="auto" id="prompt"></p>
+<div id="sides">
+ <article id="panelA"><div class="side"><h2>A <span></span></h2><span class="sub"></span></div><p dir="auto" class="output"></p></article>
+ <article id="panelB"><div class="side"><h2>B <span></span></h2><span class="sub"></span></div><p dir="auto" class="output"></p></article>
+</div>
+<div class="buttons" id="ratings" role="group" aria-label="Preference">
+ <button data-rating="A" data-en="Prefer A">Pilih A</button>
+ <button data-rating="B" data-en="Prefer B">Pilih B</button>
+ <button data-rating="tie" data-en="Equal">Setara</button>
+ <button data-rating="weak" data-en="Both poor">Keduanya lemah</button>
+</div>
+<div id="alert" role="status"></div>
+<footer>
+ <p data-en="Private and offline. Save your votes before closing. Only votes and opaque IDs are exported. Votes lock when all pairs are rated and you reveal results.">Privat dan offline. Simpan nilai sebelum menutup halaman. File hanya memuat pilihan dan ID. Setelah semua pasangan dinilai, membuka hasil akan mengunci penilaian.</p>
+ <span class="identifier" id="id"></span>
+</footer>
+<details><summary data-en="Method and credits">Cara penilaian dan sumber</summary>
+ <p id="method" data-en="Spyrm and Pythia 1.3.1 used the same base model. The order varies per pair. Output whitespace was trimmed. Text is model-generated and may be incorrect. The offline file hides names during review. Its source code contains the key.">Spyrm dan Pythia 1.3.1 memakai model dasar yang sama. Urutan jawaban berubah per pasangan. Spasi luar dibuang. Jawaban model bisa keliru. Nama mesin disembunyikan saat menilai, kunci tetap ada dalam kode file.</p>
+ <p><a rel="noreferrer" href="https://huggingface.co/datasets/databricks/databricks-dolly-15k">Databricks Dolly 15k</a> · CC BY-SA 3.0 · <a rel="noreferrer" href="https://huggingface.co/datasets/OpenAssistant/oasst1">OpenAssistant OASST1</a> · Apache 2.0 · <a rel="noreferrer" href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct">Qwen2.5-0.5B-Instruct</a><span id="credits" hidden> · <a rel="noreferrer" href="https://huggingface.co/datasets/OpenAssistant/oasst2">OpenAssistant OASST2</a> · <a rel="noreferrer" href="https://huggingface.co/datasets/CohereLabs/aya_dataset">Cohere Labs Aya</a> · Apache 2.0</span></p>
+ <details><summary>TASA Orbiter · OFL</summary><pre>@@FONT_LICENSE@@</pre></details>
+</details>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('data').textContent)
+const {rows,fingerprint}=data
+const personal=!!data.exam
+const writing=!!data.writing,practice=!!data.practice
+const languages={en:'English',es:'Español',fr:'Français',de:'Deutsch',pt:'Português',ja:'日本語',ko:'한국어',zh:'中文',id:'Bahasa Indonesia'}
+const names=practice?['Before','After']:personal?['Base','Agent']:['Spyrm','Pythia']
+const votes=new Map()
+const buttons=Array.from(document.querySelectorAll('[data-rating]'))
+const tr=(id,en)=>$('language').value==='en'?en:id
+const text=(id,content)=>{$(id).textContent=content}
+const category=r=>writing?r.lang:r.task
+const order=()=>rows.filter(r=>$('filter').value==='all'||category(r)===$('filter').value)
+let current=0,locked=false
+const rating=(r,v)=>v==='A'?names[r.left]:v==='B'?names[1-r.left]:v
+if(personal||writing){
+  const lead=$('lede'),limit=writing?'896':'768'
+  lead.textContent=lead.textContent.replace('256',limit)
+  lead.dataset.en=lead.dataset.en.replace('256',limit)
+}
+if(personal){
+  const method=$('method')
+  method.dataset.en='Each question pairs the base model with one agent assigned before comparing answers. No instructor or edits. Both use Qwen2.5 0.5B with seed 42 for decoding. Positions are balanced per task and agent. Prompt counts per agent are small. Do not rank agents from these votes. Outputs may be incorrect. Names are hidden until you finish. The local source contains the key.'
+  method.textContent='Tiap soal membandingkan model awal dengan satu agen yang ditentukan sebelum jawaban dibandingkan. Tanpa pengajar atau suntingan. Keduanya memakai Qwen2.5 0.5B dengan seed 42 saat menulis jawaban. Posisi diimbangi per tugas dan agen. Jumlah soal per agen kecil. Hindari membuat peringkat dari penilaian ini. Jawaban bisa keliru. Nama tersembunyi sampai selesai. Kunci ada dalam kode file ini.'
+}
+if(writing){
+  $('credits').hidden=false
+  const select=$('filter'),method=$('method')
+  select.replaceChildren(select.options[0])
+  select.options[0].dataset.en='All languages'
+  select.options[0].textContent='Semua bahasa'
+  for(const [code,title] of Object.entries(languages)){
+    if(!rows.some(r=>r.lang===code))continue
+    const opt=new Option(title,code)
+    opt.lang=code
+    select.add(opt)
+  }
+  if(practice){
+    method.dataset.en='Each pair compares the same agent before and after 36 more updates. Four questions per agent were assigned independently of the answers. Seed 42. Names appear after the review. The key is in this file. A few writing samples cannot rank the agents. Check all factual claims.'
+    method.textContent='Tiap pasangan berasal dari agen yang sama sebelum dan sesudah 36 langkah latihan tambahan. Empat soal per agen ditentukan terpisah dari jawabannya. Seed 42. Nama muncul setelah penilaian. Kunci tersimpan di file ini. Beberapa soal saja belum cukup untuk memberi peringkat. Periksa semua klaim faktual.'
+  }else{
+    method.dataset.en+=' Each seed compares both engines on the same 24 questions. A repeated question does not count as new evidence.'
+    method.textContent+=' Tiap seed menguji kedua mesin pada 24 soal yang sama. Soal berulang tidak menjadi bukti baru.'
+  }
+}
+for(const opt of $('filter').options)opt.disabled=opt.value!=='all'&&!rows.some(r=>category(r)===opt.value)
+$('progress').max=rows.length
+text('id',fingerprint.slice(0,12))
+function render(){
+ const all=order()
+ const r=all[current],v=votes.get(r.key)
+ text('count',votes.size+' / '+rows.length)
+ $('progress').value=votes.size
+ $('reveal').disabled=locked||votes.size<rows.length
+ text('help',data.identical+tr(' pasangan identik dan ',' identical pairs and ')+data.duplicates+tr(' duplikat dikeluarkan.',' duplicates omitted.'))
+ text('position',(current+1)+' / '+all.length)
+ const edition=personal||practice?tr('Putaran ','Round ')+(data.round+1):writing?tr('Tulisan bebas','Writing'):r.edition==='field'?tr('Uji awal','First set'):tr('Uji lanjutan','Transfer set')
+ text('meta',r.source+' · '+edition+(writing?' · '+languages[r.lang]:'')+(locked?' · '+r.id+' · Seed '+r.seed:''))
+ for(const node of [$('prompt'),...document.querySelectorAll('.output')]){
+   if(writing)node.lang=r.lang
+ }
+ text('prompt',r.prompt)
+ $('skip').disabled=locked||!all.some(row=>!votes.has(row.key))
+ $('load').disabled=locked
+ for(const side of ['A','B']){
+    const panel=$('panel'+side),out=panel.querySelector('.output')
+    out.textContent=side==='A'?r.a:r.b
+    panel.querySelector('.sub').textContent=Array.from(out.textContent).length+tr(' karakter',' characters')
+    const name=rating(r,side)
+    panel.querySelector('h2 span').textContent=locked?'· '+(name==='Agent'?r.agent:practice?r.agent+' · '+name:name):''
+    panel.classList.toggle('selected',v===side)
+ }
+ for(const button of buttons){
+   button.disabled=locked
+   button.setAttribute('aria-pressed',button.dataset.rating===v)
+ }
+ $('scores').hidden=!locked
+ if(locked){
+    $('scores').replaceChildren()
+    const tally=(label,group)=>{
+      if(!group.length)return
+      const list=group.map(x=>rating(x,votes.get(x.key)))
+      const counts=[...names,'tie','weak'].map(v=>list.filter(s=>s===v).length)
+      const b=document.createElement('b')
+      b.textContent=label+'  ·  '+names[0]+' '+counts[0]+'  ·  '+names[1]+' '+counts[1]+
+        tr('  ·  Setara ','  ·  Equal ')+counts[2]+tr('  ·  Lemah ','  ·  Poor ')+counts[3]
+      $('scores').append(b)
+    }
+    tally(tr('Tulisan bebas','Writing'),rows.filter(item=>item.task==='writing'))
+    tally(tr('Multibahasa','Multilingual'),rows.filter(item=>item.task==='dialogue'))
+    if(writing)for(const [code,title] of Object.entries(languages))
+      tally(title,rows.filter(item=>item.lang===code))
+    if(personal||practice)for(const name of [...new Set(rows.map(item=>item.agent))].sort())
+      tally(name,rows.filter(item=>item.agent===name))
+ }
+}
+function change(n){
+ current=(n+order().length)%order().length
+ text('alert','')
+ render()
+ if($('nav').getBoundingClientRect().top<0)$('nav').scrollIntoView()
+}
+$('language').onchange=()=>{
+ document.documentElement.lang=$('language').value
+ for(const el of document.querySelectorAll('[data-en]')){
+   if(!el.dataset.id)el.dataset.id=el.textContent
+   el.textContent=tr(el.dataset.id,el.dataset.en)
+ }
+ render()
+}
+$('filter').onchange=()=>change(0)
+$('back').onclick=()=>change(current-1)
+$('forward').onclick=()=>change(current+1)
+$('skip').onclick=()=>{
+ const list=order()
+ for(let i=1;i<=list.length;i++){
+   const n=(current+i)%list.length
+   if(!votes.has(list[n].key))return change(n)
+ }
+}
+$('reveal').onclick=()=>{
+ if(votes.size!==rows.length||locked)return
+ locked=true
+ render()
+ $('scores').scrollIntoView({block:'center'})
+}
+for(const button of buttons)button.onclick=()=>{
+ if(locked)return
+ const key=order()[current].key
+ if(votes.get(key)===button.dataset.rating)votes.delete(key)
+ else votes.set(key,button.dataset.rating)
+ text('alert','')
+ render()
+}
+$('save').onclick=()=>{
+ const link=document.createElement('a')
+ const payload={version:1,fingerprint,locked,votes:Array.from(votes)}
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}))
+ link.download='spyrm-review-'+fingerprint.slice(0,8)+'.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ const f=$('file').files[0]
+ if(locked||!f)return
+ try{
+   if(f.size>1024*1024)throw Error()
+   const s=JSON.parse(await f.text())
+   if(locked||s.version!==1||s.fingerprint!==fingerprint||!Array.isArray(s.votes)||
+      s.votes.length>rows.length||typeof s.locked!=='boolean')throw Error()
+   const next=new Map()
+   for(const pair of s.votes){
+     if(!Array.isArray(pair)||pair.length!==2||next.has(pair[0])||
+       !rows.some(r=>r.key===pair[0])||!buttons.some(b=>b.dataset.rating===pair[1]))throw Error()
+     next.set(pair[0],pair[1])
+   }
+   if(s.locked&&next.size!==rows.length)throw Error()
+   if(votes.size&&!confirm(tr('Ganti penilaian saat ini dengan file?','Replace these votes with the file?')))return
+   votes.clear()
+   for(const [k,v] of next)votes.set(k,v)
+   locked=s.locked
+   $('filter').value='all'
+   change(Math.max(0,rows.findIndex(r=>!votes.has(r.key))))
+ }catch{text('alert',tr('File tidak cocok. Nilai sekarang tetap aman.','Incompatible file. Existing votes were kept.'))}
+ finally{$('file').value=''}
+}
+render()
+</script>
+</body></html>

@@ -1,0 +1,37 @@
+name: Feature request
+description: Describe a workflow that could be improved.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only public examples or invented messages. Keep private files, links, credentials and wallet information out of this report.
+        Use the Security tab for a vulnerability. If private reporting is unavailable, ask [@SpyrmLab](https://x.com/SpyrmLab) for a private channel without sharing details.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What were you trying to do?"
+      description: "Describe one task and the current obstacle."
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: "What would a good result look like?"
+      description: "Give an example and a way to check that the change works."
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: "Relevant constraints"
+      description: "Include offline use, hardware, accessibility or language needs."
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed sensitive data and private file paths.
+          required: true

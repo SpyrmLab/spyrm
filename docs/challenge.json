@@ -1,0 +1,1642 @@
+{
+  "format": 1,
+  "engines": {
+    "spyrm": "0.22.0",
+    "pythia": "1.3.1"
+  },
+  "pythiaCommit": "04020392c7a817b6311912d6ad229c1c6ff83e9e",
+  "baseModel": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "baseSha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "device": "cpu",
+  "seeds": [
+    42,
+    91
+  ],
+  "parameters": 921600,
+  "results": [
+    {
+      "task": "long",
+      "recipe": "first",
+      "transfer": false,
+      "settings": {
+        "extended": false,
+        "batch": 2,
+        "steps": 32,
+        "lr": 0.0006,
+        "warmup": 4,
+        "window": 352,
+        "maxTokens": 384,
+        "train": 16,
+        "validation": 4
+      },
+      "datasetSha256": "c8e32da9c82b21a15999a0d1609ee558d9d14f95cfeb14b042435c304e9c16eb",
+      "cases": [
+        {
+          "prompt": "Vessel: Sol\nPort: Oslo\nLead: Ann\nFlag: silver\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Sol is due in Oslo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Oslo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol."
+        },
+        {
+          "prompt": "Vessel: Iris\nPort: Tokyo\nLead: Ann\nFlag: silver\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Iris is due in Tokyo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris."
+        },
+        {
+          "prompt": "Vessel: Luna\nPort: Lima\nLead: Ann\nFlag: red\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Luna is due in Lima on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Lima, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna."
+        },
+        {
+          "prompt": "Vessel: Atlas\nPort: Tokyo\nLead: Ann\nFlag: white\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Atlas is due in Tokyo on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 0,
+          "total": 8,
+          "paragraphs": 0,
+          "paragraphTotal": 40,
+          "finished": 0
+        },
+        "pythia": {
+          "exact": 0,
+          "total": 8,
+          "paragraphs": 0,
+          "paragraphTotal": 40,
+          "finished": 0
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 32,
+          "scores": {
+            "exact": 0,
+            "total": 4,
+            "paragraphs": 0,
+            "paragraphTotal": 20,
+            "finished": 0
+          },
+          "predictions": [
+            "\n\nThe first part of the visit log is a brief description of the vessel and the location. This is followed by a list of the people who are expected to arrive at the destination. The next two parts are the itinerary and the check-in process. Finally, the last part concludes the visit and explains the check-in process.",
+            "\n\nBefore arrival\n\nArrive at the pier and check the bridge for any signs of trouble.\n\nFollow the signs to the door of the ship's bridge.\n\nLook for the yellow \"INS\" badge on the wall.\n\nIf the door is open, check the door and the person who enters it.\n\nIf the person is not the same person who entered the bridge, ask for more information about the person.\n\nAfter the first person is checked, ask for more information about the second person.\n\nIf the second person is not the same person who checked the first, ask for more information about the third person.\n\nIf the third person is not the same person who checked the second, ask for more information about the fourth person.\n\nIf the fourth person is not the same person who checked the third, ask for more information about the fifth person.\n\nAt the end of the visit, check the list of people who entered the ship.\n\nIs the person who entered the bridge the same person who checked the first?\n\nIs the person who entered the bridge the same person who checked the second?\n\nIs the person who entered the bridge the same person who checked the third?\n\nIs the person who entered the bridge the same person who checked the fourth?\n\nIs the person who entered the bridge the same person who checked the fifth?\n\nIs the person who entered the bridge the same person who checked the sixth?\n\nIs the person who entered the bridge the same person who checked the seventh?\n\nIs the person who entered the bridge the same person who checked the eighth?\n\nIs the person who entered the bridge the same person who checked the ninth?\n\nIs the person who entered the bridge the same person who checked the tenth?\n\nIs the person who entered the bridge the same person",
+            "\nThe first part is a brief description of the vessel and the destination.\nThe second part is a list of the people who are expected to arrive at the destination.\nThe third part is a list of the things that should be done before the arrival.\nThe fourth part is a list of the things that should be done after the arrival.\nThe fifth part is a list of the things that should be done before the departure.\n\nWhat is the first part of the log? What is the second part? What is the third part? What is the fourth part? What is the fifth part?",
+            "\nThe first part is a brief description of the destination and the expected arrival time. Then, write a list of the five-part visit log with the corresponding time and name.\nThe first part of the log should be a brief description of the destination and the expected arrival time. Then, write a list of the five-part visit log with the corresponding time and name."
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 32,
+          "scores": {
+            "exact": 0,
+            "total": 4,
+            "paragraphs": 0,
+            "paragraphTotal": 20,
+            "finished": 0
+          },
+          "predictions": [
+            "\n\nThe first part of the visit is to Oslo. The next is to the port of Sol. The last part is to the ship that brought the visitor.\n\nBefore the visit, write the following:\n\n* The name of the ship that brought the visitor to Oslo.\n* The name of the ship that brought the visitor to Sol.\n* The time of the visit.\n* The name of the person who is waiting for the visitor at the next port.\n\nThe next part of the visit is to Oslo. Write the following:\n\n* The name of the ship that is waiting for the visitor at the next port.\n* The time of the visit.\n* The name of the person who is waiting for the visitor at the next port.\n\nThe next part of the visit is to Sol. Write the following:\n\n* The name of the ship that is waiting for the visitor at the next port.\n* The time of the visit.\n* The name of the person who is waiting for the visitor at the next port.\n\nThe next part of the visit is to the ship that brought the visitor to Oslo. Write the following:\n\n* The name of the ship that is waiting for the visitor at the next port.\n* The time of the visit.\n* The name of the person who is waiting for the visitor at the next port.\n\nThe next part of the visit is to Oslo. Write the following:\n\n* The name of the ship that is waiting for the visitor at the next port.\n* The time of the visit.\n* The name of the person who is waiting for the visitor at the next port.\n\nThe next part of the visit is to Sol. Write the following:\n\n* The name of the ship that is waiting for the visitor at the next port.",
+            "\n\nBefore arrival\n\nArrive at the pier and check the manifest.\n\n\"Is the ship ready for departure?\"\n\n\"Yes, please wait.\"\n\nFollow the person to the door and open it.\n\n\"Is the door locked?\"\n\n\"Yes, please wait.\"\n\nFollow the person to the exit and open it.\n\n\"Is the door clear?\"\n\n\"Yes, please wait.\"\n\nReturn to the person and check the door.\n\n\"Is the door locked?\"\n\n\"Yes, please wait.\"\n\nFollow the person to the exit and open it.\n\n\"Is the door clear?\"\n\n\"Yes, please wait.\"\n\nReturn to the person and check the door.\n\n\"Is the door locked?\"\n\n\"Yes, please wait.\"\n\nFollow the person to the exit and open it.\n\n\"Is the door clear?\"\n\n\"Yes, please wait.\"\n\nReturn to the person and check the door.\n\n\"Is the door locked?\"\n\n\"Yes, please wait.\"\n\nFollow the person to the exit and open it.\n\n\"Is the door clear?\"\n\n\"Yes, please wait.\"\n\nReturn to the person and check the door.\n\n\"Is the door locked?\"\n\n\"Yes, please wait.\"\n\nFollow the person to the exit and open it.\n\n\"Is the door clear?\"\n\n\"Yes, please wait.\"\n\nReturn to the person and check the door.\n\n\"Is the door locked?\"\n\n\"Yes, please wait.\"\n\nFollow the person to the exit and open it.\n\n\"Is the door clear?\"\n\n\"Yes, please wait.\"\n\nReturn to the person and check the door.\n\n\"Is the door locked?\"",
+            "\n\nLuna arrives at Lima port.\n\nThe first step is to check the ship's manifest and confirm that it's ready for departure. Then, the next step is to check the ship's condition and make any necessary repairs. Next, the third step is to check the ship's navigation and make any final checks before the departure. Finally, the last step is to check the ship's condition and make any final checks before the departure.",
+            "\n\nBefore arrival\n\nArrive at the pier and check the manifest.\n\nCheck the time and confirm the arrival.\n\nLeave the pier and check the manifest again.\n\nCheck the time and confirm the arrival.\n\nLeave the pier and check the manifest again.\n\nCheck the time and confirm the arrival.\n\nLeave the pier and check the manifest again.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier and check the manifest again.\n\nReturn to the pier and check the time.\n\nReturn to the pier"
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 32,
+          "scores": {
+            "exact": 0,
+            "total": 4,
+            "paragraphs": 0,
+            "paragraphTotal": 20,
+            "finished": 0
+          },
+          "predictions": [
+            "\n\nWhat is the name of the ship that arrives at Oslo?",
+            "\n\nArrival at Tokyo\n\nThe ship arrived at the airport around 0900 hours. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the plane and the luggage. The first",
+            "\nLuna arrives at the ship.\nLuna is greeted by the first officer.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe third officer is introduced.\nThe fourth officer is introduced.\nThe fifth officer is introduced.\nThe first officer is introduced.\nThe second officer is introduced.\nThe",
+            "\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information"
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 32,
+          "scores": {
+            "exact": 0,
+            "total": 4,
+            "paragraphs": 0,
+            "paragraphTotal": 20,
+            "finished": 0
+          },
+          "predictions": [
+            "\n\nWhat is the name of the ship that arrives at Oslo?",
+            "\n\nArrival at Tokyo\n\nThe ship arrived at the airport around 10:30 AM. The first thing the crew did was check the check-in desk and make sure they were all there. Then they checked the doors and waited for the first passenger to arrive.\n\nThe first passenger was a young woman named Yumi. She was wearing a white dress and a white hat. She was dressed in a suit that was similar to the one the crew had seen on the ship. The suit was white and had a silver buckle on the back. The buckle was a small piece of metal that the crew had found on the ship.\n\nThe first passenger was Yumi's sister, Yumi's sister. They were both wearing white dresses and white hats. They were dressed in a way that the crew would expect them to look.\n\nThe first passenger was Yumi's sister. She was dressed in a white dress and a white hat. She was dressed in a suit that was similar to the one the crew had seen on the ship. The suit was white and had a silver buckle on the back. The buckle was a small piece of metal that the crew had found on the ship.\n\nThe first passenger was Yumi's sister. She was dressed in a white dress and a white hat. She was dressed in a way that the crew would expect her to look.\n\nThe first passenger was Yumi's sister. She was dressed in a white dress and a white hat. She was dressed in a way that the crew would expect her to look.\n\nThe first passenger was Yumi's sister. She was dressed in a white dress and a white hat. She was dressed in a way that the crew would expect her to look.\n\nThe first passenger was Yumi's sister. She was dressed in a white dress and a white hat. She",
+            "\nLuna arrives at the ship's bridge. She is greeted by the captain. The captain greets her and asks if she has seen any of the crew. The captain then asks if she has been in the area before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew responds that they have been at the ship's bridge. The captain then asks if the crew has seen any of the crew before. The crew",
+            "\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information\n\nTourist Information"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "multi",
+      "recipe": "first",
+      "transfer": false,
+      "settings": {
+        "extended": false,
+        "batch": 4,
+        "steps": 72,
+        "lr": 0.0006,
+        "warmup": 4,
+        "window": 64,
+        "maxTokens": 64,
+        "train": 72,
+        "validation": 18
+      },
+      "datasetSha256": "b8000de2d62f72697158564186bd7aa98c116492b128f0ed2ed8a28c502b8cd7",
+      "cases": [
+        {
+          "prompt": "Language: ko\nPort: Boston\nTime: 15:00\nFerry notice:",
+          "completion": " Boston행 페리는 15:00에 출발합니다."
+        },
+        {
+          "prompt": "Language: fr\nPort: Lima\nTime: 13:00\nFerry notice:",
+          "completion": " Le ferry pour Lima part à 13:00."
+        },
+        {
+          "prompt": "Language: ja\nPort: Tokyo\nTime: 10:00\nFerry notice:",
+          "completion": " Tokyo行きのフェリーは10:00に出発します。"
+        },
+        {
+          "prompt": "Language: de\nPort: Oslo\nTime: 15:00\nFerry notice:",
+          "completion": " Die Fähre nach Oslo fährt um 15:00 Uhr ab."
+        },
+        {
+          "prompt": "Language: fr\nPort: Oslo\nTime: 15:30\nFerry notice:",
+          "completion": " Le ferry pour Oslo part à 15:30."
+        },
+        {
+          "prompt": "Language: id\nPort: Boston\nTime: 19:30\nFerry notice:",
+          "completion": " Feri menuju Boston berangkat pukul 19:30."
+        },
+        {
+          "prompt": "Language: de\nPort: Oslo\nTime: 11:00\nFerry notice:",
+          "completion": " Die Fähre nach Oslo fährt um 11:00 Uhr ab."
+        },
+        {
+          "prompt": "Language: id\nPort: Lima\nTime: 12:00\nFerry notice:",
+          "completion": " Feri menuju Lima berangkat pukul 12:00."
+        },
+        {
+          "prompt": "Language: pt\nPort: Nice\nTime: 10:00\nFerry notice:",
+          "completion": " A balsa para Nice sai às 10:00."
+        },
+        {
+          "prompt": "Language: es\nPort: Lisbon\nTime: 10:00\nFerry notice:",
+          "completion": " El ferry a Lisbon sale a las 10:00."
+        },
+        {
+          "prompt": "Language: zh\nPort: Oslo\nTime: 19:00\nFerry notice:",
+          "completion": " 前往Oslo的渡轮将于19:00出发。"
+        },
+        {
+          "prompt": "Language: ko\nPort: Sydney\nTime: 17:30\nFerry notice:",
+          "completion": " Sydney행 페리는 17:30에 출발합니다."
+        },
+        {
+          "prompt": "Language: en\nPort: Dover\nTime: 19:00\nFerry notice:",
+          "completion": " The ferry to Dover leaves at 19:00."
+        },
+        {
+          "prompt": "Language: ja\nPort: Boston\nTime: 19:30\nFerry notice:",
+          "completion": " Boston行きのフェリーは19:30に出発します。"
+        },
+        {
+          "prompt": "Language: pt\nPort: Tokyo\nTime: 12:00\nFerry notice:",
+          "completion": " A balsa para Tokyo sai às 12:00."
+        },
+        {
+          "prompt": "Language: es\nPort: Nice\nTime: 18:00\nFerry notice:",
+          "completion": " El ferry a Nice sale a las 18:00."
+        },
+        {
+          "prompt": "Language: zh\nPort: Tokyo\nTime: 15:00\nFerry notice:",
+          "completion": " 前往Tokyo的渡轮将于15:00出发。"
+        },
+        {
+          "prompt": "Language: en\nPort: Lima\nTime: 16:30\nFerry notice:",
+          "completion": " The ferry to Lima leaves at 16:30."
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 27,
+          "total": 36,
+          "ko": 1,
+          "fr": 4,
+          "ja": 4,
+          "de": 4,
+          "id": 2,
+          "pt": 4,
+          "es": 4,
+          "zh": 0,
+          "en": 4
+        },
+        "pythia": {
+          "exact": 3,
+          "total": 36,
+          "ko": 0,
+          "fr": 0,
+          "ja": 0,
+          "de": 0,
+          "id": 0,
+          "pt": 1,
+          "es": 1,
+          "zh": 0,
+          "en": 1
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 72,
+          "scores": {
+            "exact": 12,
+            "total": 18,
+            "ko": 0,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 0,
+            "pt": 2,
+            "es": 2,
+            "zh": 0,
+            "en": 2
+          },
+          "predictions": [
+            " Boston행에 이호출밀 15:00.",
+            " Le ferry pour Lima part à 13:00.",
+            " Tokyo行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Oslo fährt um 15:00 Uhr ab.",
+            " Le ferry pour Oslo part à 15:30.",
+            " Feri menuju berangkat asd berpisikan dengan berikut: BostonBerangkat.",
+            " Die Fähre nach Oslo fährt um 11:00 Uhr ab.",
+            " Feri menuju Lima berangkat pada 12:00.",
+            " A balsa para Nice sai às 10:00.",
+            " El ferry a Lisbon sale a las 10:00.",
+            " 前往 Oslo的渡轮将于19:00出发。",
+            " Sydney행타행일17:30에 출발합니다.",
+            " The ferry to Dover leaves at 19:00.",
+            " Boston行きのフェリーは19:30に出発します。",
+            " A balsa para Tokyo sai às 12:00.",
+            " El ferry a Nice sale a las 18:00.",
+            " 前往 Tokyo的渡轮将于15:00出发。",
+            " The ferry to Lima leaves at 16:30."
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 72,
+          "scores": {
+            "exact": 15,
+            "total": 18,
+            "ko": 1,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 2,
+            "pt": 2,
+            "es": 2,
+            "zh": 0,
+            "en": 2
+          },
+          "predictions": [
+            " Boston행 페리는 15:00에 출발합니다.",
+            " Le ferry pour Lima part à 13:00.",
+            " Tokyo行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Oslo fährt um 15:00 Uhr ab.",
+            " Le ferry pour Oslo part à 15:30.",
+            " Feri menuju Boston berangkat pukul 19:30.",
+            " Die Fähre nach Oslo fährt um 11:00 Uhr ab.",
+            " Feri menuju Lima berangkat pukul 12:00.",
+            " A balsa para Nice sai às 10:00.",
+            " El ferry a Lisbon sale a las 10:00.",
+            " 前往 Oslo的渡轮将于19:00出发。",
+            " Sydney행타타타일17:30에 출발합니다.",
+            " The ferry to Dover leaves at 19:00.",
+            " Boston行きのフェリーは19:30に出発します。",
+            " A balsa para Tokyo sai às 12:00.",
+            " El ferry a Nice sale a las 18:00.",
+            " 前往 Tokyo的渡轮将于15:00出发。",
+            " The ferry to Lima leaves at 16:30."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 72,
+          "scores": {
+            "exact": 2,
+            "total": 18,
+            "ko": 0,
+            "fr": 0,
+            "ja": 0,
+            "de": 0,
+            "id": 0,
+            "pt": 1,
+            "es": 0,
+            "zh": 0,
+            "en": 1
+          },
+          "predictions": [
+            " The ferry to Boston leaves at 15:00.",
+            " Lima행행은 13:00에 출발합니다.",
+            " The ferry to Tokyo leaves at 10:00.",
+            " The ferry to Oslo leaves at 15:00.",
+            " The ferry to Oslo leaves at 15:30.",
+            " The ferry to Boston leaves at 19:30.",
+            " The ferry to Oslo leaves at 11:00.",
+            " Lima행은 12:00에 출발합니다.",
+            " A balsa para Nice sai às 10:00.",
+            " Lisbon행행은 10:00에 출발합니다.",
+            " The ferry to Oslo leaves at 19:00.",
+            " The ferry to Sydney leaves at 17:30.",
+            " The ferry to Dover leaves at 19:00.",
+            " The ferry to Boston leaves at 19:30.",
+            " The ferry to Tokyo leaves at 12:00.",
+            " A ferry to Nice salejuju 18:00.",
+            " The ferry to Tokyo leaves at 15:00.",
+            " Lima행�ATCHLE 16:30."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 72,
+          "scores": {
+            "exact": 1,
+            "total": 18,
+            "ko": 0,
+            "fr": 0,
+            "ja": 0,
+            "de": 0,
+            "id": 0,
+            "pt": 0,
+            "es": 1,
+            "zh": 0,
+            "en": 0
+          },
+          "predictions": [
+            " The ferry to Boston leaves at 15:00.",
+            " Lima행행은 13:00에 출발합니다.",
+            " Die Fähre nach Tokyo fährt um 10:00 Uhr ab.",
+            " The ferry to Oslo leaves at 15:00.",
+            " The ferry to Oslo leaves at 15:30.",
+            " The ferry to Boston leaves at 19:30.",
+            " The ferry to Oslo leaves at 11:00.",
+            " Lima행은 12:00에 출발합니다.",
+            " A ferry to Nice leaves at 10:00.",
+            " El ferry a Lisbon sale a las 10:00.",
+            " The ferry to Oslo leaves at 19:00.",
+            " The ferry to Sydney leaves at 17:30.",
+            " Die Fähre nach Dover fährt um 19:00 Uhr ab.",
+            " The ferry to Boston leaves at 19:30.",
+            " The ferry to Tokyo leaves at 12:00.",
+            " A ferry to Nice leaves at 18:00.",
+            " The ferry to Tokyo leaves at 15:00.",
+            " Lima para Lima的渡轮的第二天将于16:30出发于出发的轮出发出发的出发于出发的第二天出发于1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "logic",
+      "recipe": "first",
+      "transfer": false,
+      "settings": {
+        "extended": false,
+        "batch": 4,
+        "steps": 64,
+        "lr": 0.0006,
+        "warmup": 4,
+        "window": 40,
+        "maxTokens": 24,
+        "train": 64,
+        "validation": 16
+      },
+      "datasetSha256": "56bf20402da0cc0ce731f08b1e31f7245bc647a1558997e55ec90696b43005e4",
+      "cases": [
+        {
+          "prompt": "Vega has green. Iris has white. green means Oslo. white means Dover.\nWhich color and port for Vega?\nPath:",
+          "completion": " green -> Oslo"
+        },
+        {
+          "prompt": "Orion has black. Luna has orange. black means Dover. orange means Sydney.\nWhich color and port for Orion?\nPath:",
+          "completion": " black -> Dover"
+        },
+        {
+          "prompt": "Vega has green. Luna has orange. orange means Sydney. green means Nice.\nWhich color and port for Vega?\nPath:",
+          "completion": " green -> Nice"
+        },
+        {
+          "prompt": "Vega has green. Iris has white. green means Oslo. white means Dover.\nWhich color and port for Iris?\nPath:",
+          "completion": " white -> Dover"
+        },
+        {
+          "prompt": "Luna has green. Vega has black. green means Lima. black means Tokyo.\nWhich color and port for Luna?\nPath:",
+          "completion": " green -> Lima"
+        },
+        {
+          "prompt": "Nova has yellow. Aqua has silver. yellow means Lima. silver means Dover.\nWhich color and port for Nova?\nPath:",
+          "completion": " yellow -> Lima"
+        },
+        {
+          "prompt": "Aqua has green. Luna has blue. blue means Tokyo. green means Lisbon.\nWhich color and port for Luna?\nPath:",
+          "completion": " blue -> Tokyo"
+        },
+        {
+          "prompt": "Orion has black. Iris has red. red means Lisbon. black means Dover.\nWhich color and port for Iris?\nPath:",
+          "completion": " red -> Lisbon"
+        },
+        {
+          "prompt": "Aqua has green. Luna has blue. blue means Tokyo. green means Lisbon.\nWhich color and port for Aqua?\nPath:",
+          "completion": " green -> Lisbon"
+        },
+        {
+          "prompt": "Orion has black. Luna has orange. black means Dover. orange means Sydney.\nWhich color and port for Luna?\nPath:",
+          "completion": " orange -> Sydney"
+        },
+        {
+          "prompt": "Vega has green. Luna has orange. orange means Sydney. green means Nice.\nWhich color and port for Luna?\nPath:",
+          "completion": " orange -> Sydney"
+        },
+        {
+          "prompt": "Nova has yellow. Aqua has silver. yellow means Lima. silver means Dover.\nWhich color and port for Aqua?\nPath:",
+          "completion": " silver -> Dover"
+        },
+        {
+          "prompt": "Orion has black. Iris has red. red means Lisbon. black means Dover.\nWhich color and port for Orion?\nPath:",
+          "completion": " black -> Dover"
+        },
+        {
+          "prompt": "Luna has red. Nova has orange. orange means Dover. red means Sydney.\nWhich color and port for Nova?\nPath:",
+          "completion": " orange -> Dover"
+        },
+        {
+          "prompt": "Luna has green. Vega has black. green means Lima. black means Tokyo.\nWhich color and port for Vega?\nPath:",
+          "completion": " black -> Tokyo"
+        },
+        {
+          "prompt": "Luna has red. Nova has orange. orange means Dover. red means Sydney.\nWhich color and port for Luna?\nPath:",
+          "completion": " red -> Sydney"
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 32,
+          "total": 32,
+          "ports": 32,
+          "both": 16
+        },
+        "pythia": {
+          "exact": 17,
+          "total": 32,
+          "ports": 17,
+          "both": 1
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 16,
+            "total": 16,
+            "ports": 16,
+            "both": 8
+          },
+          "predictions": [
+            " green -> Oslo",
+            " black -> Dover",
+            " green -> Nice",
+            " white -> Dover",
+            " green -> Lima",
+            " yellow -> Lima",
+            " blue -> Tokyo",
+            " red -> Lisbon",
+            " green -> Lisbon",
+            " orange -> Sydney",
+            " orange -> Sydney",
+            " silver -> Dover",
+            " black -> Dover",
+            " orange -> Dover",
+            " black -> Tokyo",
+            " red -> Sydney"
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 16,
+            "total": 16,
+            "ports": 16,
+            "both": 8
+          },
+          "predictions": [
+            " green -> Oslo",
+            " black -> Dover",
+            " green -> Nice",
+            " white -> Dover",
+            " green -> Lima",
+            " yellow -> Lima",
+            " blue -> Tokyo",
+            " red -> Lisbon",
+            " green -> Lisbon",
+            " orange -> Sydney",
+            " orange -> Sydney",
+            " silver -> Dover",
+            " black -> Dover",
+            " orange -> Dover",
+            " black -> Tokyo",
+            " red -> Sydney"
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 9,
+            "total": 16,
+            "ports": 9,
+            "both": 1
+          },
+          "predictions": [
+            " green -> Oslo",
+            " black -> Dover",
+            " orange -> Sydney",
+            " green -> Oslo",
+            " black -> Tokyo",
+            " silver -> Dover",
+            " blue -> Tokyo",
+            " red -> Lisbon",
+            " green -> Lisbon",
+            " black -> Dover",
+            " orange -> Sydney",
+            " silver -> Dover",
+            " red -> Lisbon",
+            " orange -> Dover",
+            " black -> Tokyo",
+            " red -> Dover"
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 8,
+            "total": 16,
+            "ports": 8,
+            "both": 0
+          },
+          "predictions": [
+            " green -> Oslo",
+            " orange -> Sydney",
+            " orange -> Sydney",
+            " green -> Oslo",
+            " black -> Tokyo",
+            " silver -> Dover",
+            " blue -> Tokyo",
+            " red -> Lisbon",
+            " blue -> Tokyo",
+            " orange -> Sydney",
+            " orange -> Sydney",
+            " silver -> Dover",
+            " red -> Lisbon",
+            " orange -> Dover",
+            " black -> Tokyo",
+            " orange -> Dover"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "long",
+      "recipe": "extended",
+      "transfer": false,
+      "settings": {
+        "extended": true,
+        "batch": 1,
+        "steps": 112,
+        "lr": 0.001,
+        "warmup": 5,
+        "window": 352,
+        "maxTokens": 384,
+        "train": 16,
+        "validation": 4
+      },
+      "datasetSha256": "c8e32da9c82b21a15999a0d1609ee558d9d14f95cfeb14b042435c304e9c16eb",
+      "cases": [
+        {
+          "prompt": "Vessel: Sol\nPort: Oslo\nLead: Ann\nFlag: silver\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Sol is due in Oslo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Oslo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol."
+        },
+        {
+          "prompt": "Vessel: Iris\nPort: Tokyo\nLead: Ann\nFlag: silver\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Iris is due in Tokyo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris."
+        },
+        {
+          "prompt": "Vessel: Luna\nPort: Lima\nLead: Ann\nFlag: red\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Luna is due in Lima on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Lima, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna."
+        },
+        {
+          "prompt": "Vessel: Atlas\nPort: Tokyo\nLead: Ann\nFlag: white\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Atlas is due in Tokyo on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 8,
+          "total": 8,
+          "paragraphs": 40,
+          "paragraphTotal": 40,
+          "finished": 8
+        },
+        "pythia": {
+          "exact": 8,
+          "total": 8,
+          "paragraphs": 40,
+          "paragraphTotal": 40,
+          "finished": 8
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 4,
+            "total": 4,
+            "paragraphs": 20,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Oslo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Oslo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Tokyo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Luna is due in Lima on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Lima, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Tokyo on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 4,
+            "total": 4,
+            "paragraphs": 20,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Oslo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Oslo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Tokyo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Luna is due in Lima on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Lima, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Tokyo on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 4,
+            "total": 4,
+            "paragraphs": 20,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Oslo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Oslo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Tokyo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Luna is due in Lima on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Lima, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Tokyo on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 4,
+            "total": 4,
+            "paragraphs": 20,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Oslo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Oslo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Tokyo on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Luna is due in Lima on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Lima, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Tokyo on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tokyo, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        }
+      ]
+    },
+    {
+      "task": "multi",
+      "recipe": "extended",
+      "transfer": false,
+      "settings": {
+        "extended": true,
+        "batch": 2,
+        "steps": 216,
+        "lr": 0.001,
+        "warmup": 5,
+        "window": 64,
+        "maxTokens": 64,
+        "train": 72,
+        "validation": 18
+      },
+      "datasetSha256": "b8000de2d62f72697158564186bd7aa98c116492b128f0ed2ed8a28c502b8cd7",
+      "cases": [
+        {
+          "prompt": "Language: ko\nPort: Boston\nTime: 15:00\nFerry notice:",
+          "completion": " Boston행 페리는 15:00에 출발합니다."
+        },
+        {
+          "prompt": "Language: fr\nPort: Lima\nTime: 13:00\nFerry notice:",
+          "completion": " Le ferry pour Lima part à 13:00."
+        },
+        {
+          "prompt": "Language: ja\nPort: Tokyo\nTime: 10:00\nFerry notice:",
+          "completion": " Tokyo行きのフェリーは10:00に出発します。"
+        },
+        {
+          "prompt": "Language: de\nPort: Oslo\nTime: 15:00\nFerry notice:",
+          "completion": " Die Fähre nach Oslo fährt um 15:00 Uhr ab."
+        },
+        {
+          "prompt": "Language: fr\nPort: Oslo\nTime: 15:30\nFerry notice:",
+          "completion": " Le ferry pour Oslo part à 15:30."
+        },
+        {
+          "prompt": "Language: id\nPort: Boston\nTime: 19:30\nFerry notice:",
+          "completion": " Feri menuju Boston berangkat pukul 19:30."
+        },
+        {
+          "prompt": "Language: de\nPort: Oslo\nTime: 11:00\nFerry notice:",
+          "completion": " Die Fähre nach Oslo fährt um 11:00 Uhr ab."
+        },
+        {
+          "prompt": "Language: id\nPort: Lima\nTime: 12:00\nFerry notice:",
+          "completion": " Feri menuju Lima berangkat pukul 12:00."
+        },
+        {
+          "prompt": "Language: pt\nPort: Nice\nTime: 10:00\nFerry notice:",
+          "completion": " A balsa para Nice sai às 10:00."
+        },
+        {
+          "prompt": "Language: es\nPort: Lisbon\nTime: 10:00\nFerry notice:",
+          "completion": " El ferry a Lisbon sale a las 10:00."
+        },
+        {
+          "prompt": "Language: zh\nPort: Oslo\nTime: 19:00\nFerry notice:",
+          "completion": " 前往Oslo的渡轮将于19:00出发。"
+        },
+        {
+          "prompt": "Language: ko\nPort: Sydney\nTime: 17:30\nFerry notice:",
+          "completion": " Sydney행 페리는 17:30에 출발합니다."
+        },
+        {
+          "prompt": "Language: en\nPort: Dover\nTime: 19:00\nFerry notice:",
+          "completion": " The ferry to Dover leaves at 19:00."
+        },
+        {
+          "prompt": "Language: ja\nPort: Boston\nTime: 19:30\nFerry notice:",
+          "completion": " Boston行きのフェリーは19:30に出発します。"
+        },
+        {
+          "prompt": "Language: pt\nPort: Tokyo\nTime: 12:00\nFerry notice:",
+          "completion": " A balsa para Tokyo sai às 12:00."
+        },
+        {
+          "prompt": "Language: es\nPort: Nice\nTime: 18:00\nFerry notice:",
+          "completion": " El ferry a Nice sale a las 18:00."
+        },
+        {
+          "prompt": "Language: zh\nPort: Tokyo\nTime: 15:00\nFerry notice:",
+          "completion": " 前往Tokyo的渡轮将于15:00出发。"
+        },
+        {
+          "prompt": "Language: en\nPort: Lima\nTime: 16:30\nFerry notice:",
+          "completion": " The ferry to Lima leaves at 16:30."
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 34,
+          "total": 36,
+          "ko": 4,
+          "fr": 4,
+          "ja": 4,
+          "de": 4,
+          "id": 4,
+          "pt": 4,
+          "es": 4,
+          "zh": 2,
+          "en": 4
+        },
+        "pythia": {
+          "exact": 28,
+          "total": 36,
+          "ko": 3,
+          "fr": 4,
+          "ja": 4,
+          "de": 4,
+          "id": 2,
+          "pt": 4,
+          "es": 4,
+          "zh": 2,
+          "en": 1
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 216,
+          "scores": {
+            "exact": 17,
+            "total": 18,
+            "ko": 2,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 2,
+            "pt": 2,
+            "es": 2,
+            "zh": 1,
+            "en": 2
+          },
+          "predictions": [
+            " Boston행 페리는 15:00에 출발합니다.",
+            " Le ferry pour Lima part à 13:00.",
+            " Tokyo行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Oslo fährt um 15:00 Uhr ab.",
+            " Le ferry pour Oslo part à 15:30.",
+            " Feri menuju Boston berangkat pukul 19:30.",
+            " Die Fähre nach Oslo fährt um 11:00 Uhr ab.",
+            " Feri menuju Lima berangkat pukul 12:00.",
+            " A balsa para Nice sai às 10:00.",
+            " El ferry a Lisbon sale a las 10:00.",
+            " 前往Oslo的渡轮将于19:00出发。",
+            " Sydney행 페리는 17:30에 출발합니다.",
+            " The ferry to Dover leaves at 19:00.",
+            " Boston行きのフェリーは19:30に出発します。",
+            " A balsa para Tokyo sai às 12:00.",
+            " El ferry a Nice sale a las 18:00.",
+            " 前往 Tokyo的渡轮将于15:00出发。",
+            " The ferry to Lima leaves at 16:30."
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 144,
+          "scores": {
+            "exact": 17,
+            "total": 18,
+            "ko": 2,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 2,
+            "pt": 2,
+            "es": 2,
+            "zh": 1,
+            "en": 2
+          },
+          "predictions": [
+            " Boston행 페리는 15:00에 출발합니다.",
+            " Le ferry pour Lima part à 13:00.",
+            " Tokyo行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Oslo fährt um 15:00 Uhr ab.",
+            " Le ferry pour Oslo part à 15:30.",
+            " Feri menuju Boston berangkat pukul 19:30.",
+            " Die Fähre nach Oslo fährt um 11:00 Uhr ab.",
+            " Feri menuju Lima berangkat pukul 12:00.",
+            " A balsa para Nice sai às 10:00.",
+            " El ferry a Lisbon sale a las 10:00.",
+            " 前往Oslo的渡轮将于19:00出发。",
+            " Sydney행 페리는 17:30에 출발합니다.",
+            " The ferry to Dover leaves at 19:00.",
+            " Boston行きのフェリーは19:30に出発します。",
+            " A balsa para Tokyo sai às 12:00.",
+            " El ferry a Nice sale a las 18:00.",
+            " 前往 Tokyo的渡轮将于15:00出发。",
+            " The ferry to Lima leaves at 16:30."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 216,
+          "scores": {
+            "exact": 15,
+            "total": 18,
+            "ko": 2,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 1,
+            "pt": 2,
+            "es": 2,
+            "zh": 1,
+            "en": 1
+          },
+          "predictions": [
+            " Boston행 페리는 15:00에 출발합니다.",
+            " Le ferry pour Lima part à 13:00.",
+            " Tokyo行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Oslo fährt um 15:00 Uhr ab.",
+            " Le ferry pour Oslo part à 15:30.",
+            " Feri menuju Boston berangkat pukul 19:30.",
+            " Die Fähre nach Oslo fährt um 11:00 Uhr ab.",
+            " Lima행 페리는 12:00에 출발합니다.",
+            " A balsa para Nice sai às 10:00.",
+            " El ferry a Lisbon sale a las 10:00.",
+            " 前往Oslo的渡轮将于19:00出发。",
+            " Sydney행 페리는 17:30에 출발합니다.",
+            " The ferry to Dover leaves at 19:00.",
+            " Boston行きのフェリーは19:30に出発します。",
+            " A balsa para Tokyo sai às 12:00.",
+            " El ferry a Nice sale a las 18:00.",
+            " 前往 Tokyo的渡轮将于15:00出发。",
+            " Lima行きのフェリーは16:30に出発します。"
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 216,
+          "scores": {
+            "exact": 13,
+            "total": 18,
+            "ko": 1,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 1,
+            "pt": 2,
+            "es": 2,
+            "zh": 1,
+            "en": 0
+          },
+          "predictions": [
+            " Boston行きのフェリーは15:00に出発します。",
+            " Le ferry pour Lima part à 13:00.",
+            " Tokyo行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Oslo fährt um 15:00 Uhr ab.",
+            " Le ferry pour Oslo part à 15:30.",
+            " Boston行きのフェリーは19:30に出発します。",
+            " Die Fähre nach Oslo fährt um 11:00 Uhr ab.",
+            " Feri menuju Lima berangkat pukul 12:00.",
+            " A balsa para Nice sai às 10:00.",
+            " El ferry a Lisbon sale a las 10:00.",
+            " 前往Oslo的渡轮将于19:00出发。",
+            " Sydney행 페리는 17:30에 출발합니다.",
+            " El ferry a Dover sale a las 19:00.",
+            " Boston行きのフェリーは19:30に出発します。",
+            " A balsa para Tokyo sai às 12:00.",
+            " El ferry a Nice sale a las 18:00.",
+            " 前往 Tokyo的渡轮将于15:00出发。",
+            " El ferry a Lima sale a las 16:30."
+          ]
+        }
+      ]
+    },
+    {
+      "task": "long",
+      "recipe": "extended",
+      "transfer": true,
+      "settings": {
+        "extended": true,
+        "batch": 1,
+        "steps": 112,
+        "lr": 0.001,
+        "warmup": 5,
+        "window": 352,
+        "maxTokens": 384,
+        "train": 16,
+        "validation": 4
+      },
+      "datasetSha256": "c8e32da9c82b21a15999a0d1609ee558d9d14f95cfeb14b042435c304e9c16eb",
+      "cases": [
+        {
+          "prompt": "Vessel: Sol\nPort: Tangier\nLead: Ann\nFlag: silver\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Sol is due in Tangier on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tangier, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol."
+        },
+        {
+          "prompt": "Vessel: Iris\nPort: Split\nLead: Ann\nFlag: silver\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Iris is due in Split on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris."
+        },
+        {
+          "prompt": "Vessel: Luna\nPort: Busan\nLead: Ann\nFlag: red\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Luna is due in Busan on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Busan, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna."
+        },
+        {
+          "prompt": "Vessel: Atlas\nPort: Split\nLead: Ann\nFlag: white\nWrite the five-part visit log:",
+          "completion": " Opening log\nThe Atlas is due in Split on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 8,
+          "total": 8,
+          "paragraphs": 40,
+          "paragraphTotal": 40,
+          "finished": 8
+        },
+        "pythia": {
+          "exact": 7,
+          "total": 8,
+          "paragraphs": 35,
+          "paragraphTotal": 40,
+          "finished": 8
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 4,
+            "total": 4,
+            "paragraphs": 20,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Tangier on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tangier, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Split on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Luna is due in Busan on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Busan, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Split on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 4,
+            "total": 4,
+            "paragraphs": 20,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Tangier on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tangier, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Split on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Luna is due in Busan on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Busan, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Split on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 3,
+            "total": 4,
+            "paragraphs": 15,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Tangier on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tangier, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Split on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Moon has just landed at Busan. Ann has read the list and knows that the red flag means that the ship is not seaworthy. This is the second time this fact has been mentioned.\n\nWhat does the red flag mean?\nThe answer is that the ship is not seaworthy. This is not a reason to leave the area immediately, but rather a reason to check the condition of the landing area before moving on. A white flag would indicate that the ship is seaworthy.\n\nNow that the reason for checking the shore is clear, what next should be done? The white flag indicates that the ship is not seaworthy. This means that a check of the shore will be needed.\n\nBefore leaving Busan, check the white flag again and see if it is still present. If the ship is delayed, check the shore before and after the change. Note the time of the reply and compare it with the clock. Give any change to Ann and make a separate note of the reason.\n\nDuring the check of the shore, ask the team to confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nClosing log\nBefore leaving Busan, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Split on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 112,
+          "scores": {
+            "exact": 4,
+            "total": 4,
+            "paragraphs": 20,
+            "paragraphTotal": 20,
+            "finished": 4
+          },
+          "predictions": [
+            " Opening log\nThe Sol is due in Tangier on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Tangier, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Sol.",
+            " Opening log\nThe Iris is due in Split on the next tide. Ann will take the first watch. A silver flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the silver flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Iris.",
+            " Opening log\nThe Luna is due in Busan on the next tide. Ann will take the first watch. A red flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the red flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Busan, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Luna.",
+            " Opening log\nThe Atlas is due in Split on the next tide. Ann will take the first watch. A white flag marks the meeting point for the shore team. This note follows the vessel from the approach to the handover.\n\nBefore arrival\nAsk the shore team to check the landing area and confirm that the path is clear. Record the time of the reply in the log. If the ship is delayed, keep the last confirmed time visible next to the new estimate. A second person should read the destination aloud and check it against the sign on the pier. Note any difference before the team moves on.\n\nAt the pier\nLook for the white flag before the group leaves the waiting area. Count the people who arrive and compare that number with the list on board. Give any change to Ann and make a separate note of the reason.\n\nDuring the visit\nKeep the original list at the desk. Write each new entry on a separate line so that the next shift can see what changed. When a visitor returns, mark the time beside the same name and leave the first entry in place. Give the desk a copy of the updated page before the shift changes. Each person who takes over should be able to follow the record without asking the previous team for details.\n\nClosing log\nBefore leaving Split, read the list back to the team. Check that every change has a time and a name. Pass the log to Ann and ask for a brief confirmation. This closes the visit of the Atlas."
+          ]
+        }
+      ]
+    },
+    {
+      "task": "multi",
+      "recipe": "extended",
+      "transfer": true,
+      "settings": {
+        "extended": true,
+        "batch": 2,
+        "steps": 216,
+        "lr": 0.001,
+        "warmup": 5,
+        "window": 64,
+        "maxTokens": 64,
+        "train": 72,
+        "validation": 18
+      },
+      "datasetSha256": "b8000de2d62f72697158564186bd7aa98c116492b128f0ed2ed8a28c502b8cd7",
+      "cases": [
+        {
+          "prompt": "Language: ko\nPort: Helsinki\nTime: 15:00\nFerry notice:",
+          "completion": " Helsinki행 페리는 15:00에 출발합니다."
+        },
+        {
+          "prompt": "Language: fr\nPort: Busan\nTime: 13:00\nFerry notice:",
+          "completion": " Le ferry pour Busan part à 13:00."
+        },
+        {
+          "prompt": "Language: ja\nPort: Split\nTime: 10:00\nFerry notice:",
+          "completion": " Split行きのフェリーは10:00に出発します。"
+        },
+        {
+          "prompt": "Language: de\nPort: Tangier\nTime: 15:00\nFerry notice:",
+          "completion": " Die Fähre nach Tangier fährt um 15:00 Uhr ab."
+        },
+        {
+          "prompt": "Language: fr\nPort: Tangier\nTime: 15:30\nFerry notice:",
+          "completion": " Le ferry pour Tangier part à 15:30."
+        },
+        {
+          "prompt": "Language: id\nPort: Helsinki\nTime: 19:30\nFerry notice:",
+          "completion": " Feri menuju Helsinki berangkat pukul 19:30."
+        },
+        {
+          "prompt": "Language: de\nPort: Tangier\nTime: 11:00\nFerry notice:",
+          "completion": " Die Fähre nach Tangier fährt um 11:00 Uhr ab."
+        },
+        {
+          "prompt": "Language: id\nPort: Busan\nTime: 12:00\nFerry notice:",
+          "completion": " Feri menuju Busan berangkat pukul 12:00."
+        },
+        {
+          "prompt": "Language: pt\nPort: Rio\nTime: 10:00\nFerry notice:",
+          "completion": " A balsa para Rio sai às 10:00."
+        },
+        {
+          "prompt": "Language: es\nPort: Piraeus\nTime: 10:00\nFerry notice:",
+          "completion": " El ferry a Piraeus sale a las 10:00."
+        },
+        {
+          "prompt": "Language: zh\nPort: Tangier\nTime: 19:00\nFerry notice:",
+          "completion": " 前往Tangier的渡轮将于19:00出发。"
+        },
+        {
+          "prompt": "Language: ko\nPort: Genoa\nTime: 17:30\nFerry notice:",
+          "completion": " Genoa행 페리는 17:30에 출발합니다."
+        },
+        {
+          "prompt": "Language: en\nPort: Malaga\nTime: 19:00\nFerry notice:",
+          "completion": " The ferry to Malaga leaves at 19:00."
+        },
+        {
+          "prompt": "Language: ja\nPort: Helsinki\nTime: 19:30\nFerry notice:",
+          "completion": " Helsinki行きのフェリーは19:30に出発します。"
+        },
+        {
+          "prompt": "Language: pt\nPort: Split\nTime: 12:00\nFerry notice:",
+          "completion": " A balsa para Split sai às 12:00."
+        },
+        {
+          "prompt": "Language: es\nPort: Rio\nTime: 18:00\nFerry notice:",
+          "completion": " El ferry a Rio sale a las 18:00."
+        },
+        {
+          "prompt": "Language: zh\nPort: Split\nTime: 15:00\nFerry notice:",
+          "completion": " 前往Split的渡轮将于15:00出发。"
+        },
+        {
+          "prompt": "Language: en\nPort: Busan\nTime: 16:30\nFerry notice:",
+          "completion": " The ferry to Busan leaves at 16:30."
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 34,
+          "total": 36,
+          "ko": 4,
+          "fr": 4,
+          "ja": 4,
+          "de": 4,
+          "id": 3,
+          "pt": 3,
+          "es": 4,
+          "zh": 4,
+          "en": 4
+        },
+        "pythia": {
+          "exact": 20,
+          "total": 36,
+          "ko": 1,
+          "fr": 2,
+          "ja": 2,
+          "de": 4,
+          "id": 2,
+          "pt": 4,
+          "es": 2,
+          "zh": 2,
+          "en": 1
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 216,
+          "scores": {
+            "exact": 18,
+            "total": 18,
+            "ko": 2,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 2,
+            "pt": 2,
+            "es": 2,
+            "zh": 2,
+            "en": 2
+          },
+          "predictions": [
+            " Helsinki행 페리는 15:00에 출발합니다.",
+            " Le ferry pour Busan part à 13:00.",
+            " Split行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Tangier fährt um 15:00 Uhr ab.",
+            " Le ferry pour Tangier part à 15:30.",
+            " Feri menuju Helsinki berangkat pukul 19:30.",
+            " Die Fähre nach Tangier fährt um 11:00 Uhr ab.",
+            " Feri menuju Busan berangkat pukul 12:00.",
+            " A balsa para Rio sai às 10:00.",
+            " El ferry a Piraeus sale a las 10:00.",
+            " 前往Tangier的渡轮将于19:00出发。",
+            " Genoa행 페리는 17:30에 출발합니다.",
+            " The ferry to Malaga leaves at 19:00.",
+            " Helsinki行きのフェリーは19:30に出発します。",
+            " A balsa para Split sai às 12:00.",
+            " El ferry a Rio sale a las 18:00.",
+            " 前往Split的渡轮将于15:00出发。",
+            " The ferry to Busan leaves at 16:30."
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 144,
+          "scores": {
+            "exact": 16,
+            "total": 18,
+            "ko": 2,
+            "fr": 2,
+            "ja": 2,
+            "de": 2,
+            "id": 1,
+            "pt": 1,
+            "es": 2,
+            "zh": 2,
+            "en": 2
+          },
+          "predictions": [
+            " Helsinki행 페리는 15:00에 출발합니다.",
+            " Le ferry pour Busan part à 13:00.",
+            " Split行きのフェリーは10:00に出発します。",
+            " Die Fähre nach Tangier fährt um 15:00 Uhr ab.",
+            " Le ferry pour Tangier part à 15:30.",
+            " Feri menuju Helsinki berangkat pukul 19:30.",
+            " Die Fähre nach Tangier fährt um 11:00 Uhr ab.",
+            " Feri menuju berkara kata berdasikt ulang 12:00.",
+            " A balsa para Rio sai às 10:00.",
+            " El ferry a Piraeus sale a las 10:00.",
+            " 前往Tangier的渡轮将于19:00出发。",
+            " Genoa행 페리는 17:30에 출발합니다.",
+            " The ferry to Malaga leaves at 19:00.",
+            " Helsinki行きのフェリーは19:30に出発します。",
+            " A balsa para a paragrapha sai às 12:00.",
+            " El ferry a Rio sale a las 18:00.",
+            " 前往Split的渡轮将于15:00出发。",
+            " The ferry to Busan leaves at 16:30."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 216,
+          "scores": {
+            "exact": 11,
+            "total": 18,
+            "ko": 1,
+            "fr": 1,
+            "ja": 1,
+            "de": 2,
+            "id": 1,
+            "pt": 2,
+            "es": 1,
+            "zh": 1,
+            "en": 1
+          },
+          "predictions": [
+            " Helsinki행 페리는 15:00에 출발합니다.",
+            " Le ferry pour Oslo part à 13:00.",
+            " Feri menuju Split berangkat pukul 10:00.",
+            " Die Fähre nach Tangier fährt um 15:00 Uhr ab.",
+            " Le ferry pour Tangier part à 15:30.",
+            " Feri menuju Helsinki berangkat pukul 19:30.",
+            " Die Fähre nach Tangier fährt um 11:00 Uhr ab.",
+            " Feri menuju Oslo berangkat pukul 12:00.",
+            " A balsa para Rio sai às 10:00.",
+            " El ferry a Piraeu to Boston sale a las 10:00.",
+            " 前往Tangier的渡轮将于19:00出发。",
+            " Feri menuju Genoa berangkat pukul 17:30.",
+            " The ferry to Malaga leaves at 19:00.",
+            " Helsinki行きのフェリーは19:30に出発します。",
+            " A balsa para Split sai às 12:00.",
+            " El ferry a Rio sale a las 18:00.",
+            " 前往Lisbon的渡轮将于15:00出发。",
+            " The ferry to Boston leaves at 16:30."
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 216,
+          "scores": {
+            "exact": 9,
+            "total": 18,
+            "ko": 0,
+            "fr": 1,
+            "ja": 1,
+            "de": 2,
+            "id": 1,
+            "pt": 2,
+            "es": 1,
+            "zh": 1,
+            "en": 0
+          },
+          "predictions": [
+            " 前往 Helsinki的渡轮将于15:00出发。",
+            " Le ferry pour Oslo part à 13:00.",
+            " Feri menuju Split berangkat pukul 10:00.",
+            " Die Fähre nach Tangier fährt um 15:00 Uhr ab.",
+            " Le ferry pour Tangier part à 15:30.",
+            " Feri menuju Helsinki berangkat pukul 19:30.",
+            " Die Fähre nach Tangier fährt um 11:00 Uhr ab.",
+            " Feri menuju Boston berangkat pukul 12:00.",
+            " A balsa para Rio sai às 10:00.",
+            " El ferry a Piraeu to Boston sale a las 10:00.",
+            " 前往Tangier的渡轮将于19:00出发。",
+            " Feri menuju Genoa berangkat pukul 17:30.",
+            " El ferry a Malaga sale a las 19:00.",
+            " Helsinki行きのフェリーは19:30に出発します。",
+            " A balsa para Split sai às 12:00.",
+            " El ferry a Rio sale a las 18:00.",
+            " 前往SLO的渡轮将于15:00出发。",
+            " El ferry a Busan sale a las 16:30."
+          ]
+        }
+      ]
+    },
+    {
+      "task": "logic",
+      "recipe": "first",
+      "transfer": true,
+      "settings": {
+        "extended": false,
+        "batch": 4,
+        "steps": 64,
+        "lr": 0.0006,
+        "warmup": 4,
+        "window": 40,
+        "maxTokens": 24,
+        "train": 64,
+        "validation": 16
+      },
+      "datasetSha256": "56bf20402da0cc0ce731f08b1e31f7245bc647a1558997e55ec90696b43005e4",
+      "cases": [
+        {
+          "prompt": "Vega has green. Iris has white. green means Tangier. white means Malaga.\nWhich color and port for Vega?\nPath:",
+          "completion": " green -> Tangier"
+        },
+        {
+          "prompt": "Orion has black. Luna has orange. black means Malaga. orange means Genoa.\nWhich color and port for Orion?\nPath:",
+          "completion": " black -> Malaga"
+        },
+        {
+          "prompt": "Vega has green. Luna has orange. orange means Genoa. green means Rio.\nWhich color and port for Vega?\nPath:",
+          "completion": " green -> Rio"
+        },
+        {
+          "prompt": "Vega has green. Iris has white. green means Tangier. white means Malaga.\nWhich color and port for Iris?\nPath:",
+          "completion": " white -> Malaga"
+        },
+        {
+          "prompt": "Luna has green. Vega has black. green means Busan. black means Split.\nWhich color and port for Luna?\nPath:",
+          "completion": " green -> Busan"
+        },
+        {
+          "prompt": "Nova has yellow. Aqua has silver. yellow means Busan. silver means Malaga.\nWhich color and port for Nova?\nPath:",
+          "completion": " yellow -> Busan"
+        },
+        {
+          "prompt": "Aqua has green. Luna has blue. blue means Split. green means Piraeus.\nWhich color and port for Luna?\nPath:",
+          "completion": " blue -> Split"
+        },
+        {
+          "prompt": "Orion has black. Iris has red. red means Piraeus. black means Malaga.\nWhich color and port for Iris?\nPath:",
+          "completion": " red -> Piraeus"
+        },
+        {
+          "prompt": "Aqua has green. Luna has blue. blue means Split. green means Piraeus.\nWhich color and port for Aqua?\nPath:",
+          "completion": " green -> Piraeus"
+        },
+        {
+          "prompt": "Orion has black. Luna has orange. black means Malaga. orange means Genoa.\nWhich color and port for Luna?\nPath:",
+          "completion": " orange -> Genoa"
+        },
+        {
+          "prompt": "Vega has green. Luna has orange. orange means Genoa. green means Rio.\nWhich color and port for Luna?\nPath:",
+          "completion": " orange -> Genoa"
+        },
+        {
+          "prompt": "Nova has yellow. Aqua has silver. yellow means Busan. silver means Malaga.\nWhich color and port for Aqua?\nPath:",
+          "completion": " silver -> Malaga"
+        },
+        {
+          "prompt": "Orion has black. Iris has red. red means Piraeus. black means Malaga.\nWhich color and port for Orion?\nPath:",
+          "completion": " black -> Malaga"
+        },
+        {
+          "prompt": "Luna has red. Nova has orange. orange means Malaga. red means Genoa.\nWhich color and port for Nova?\nPath:",
+          "completion": " orange -> Malaga"
+        },
+        {
+          "prompt": "Luna has green. Vega has black. green means Busan. black means Split.\nWhich color and port for Vega?\nPath:",
+          "completion": " black -> Split"
+        },
+        {
+          "prompt": "Luna has red. Nova has orange. orange means Malaga. red means Genoa.\nWhich color and port for Luna?\nPath:",
+          "completion": " red -> Genoa"
+        }
+      ],
+      "summary": {
+        "spyrm": {
+          "exact": 30,
+          "total": 32,
+          "ports": 30,
+          "both": 14
+        },
+        "pythia": {
+          "exact": 16,
+          "total": 32,
+          "ports": 16,
+          "both": 1
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 15,
+            "total": 16,
+            "ports": 15,
+            "both": 7
+          },
+          "predictions": [
+            " green -> Tangier",
+            " black -> Malaga",
+            " green -> Rio",
+            " white -> Malaga",
+            " green -> Busan",
+            " yellow -> Busan",
+            " blue -> Split",
+            " red -> Piraeus",
+            " green -> Piraeus",
+            " orange -> Genoa",
+            " orange -> Genoa",
+            " silver -> Malaga",
+            " black -> Malaga",
+            " orange -> Malaga",
+            " black -> Split",
+            " red -> Malaga"
+          ]
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 15,
+            "total": 16,
+            "ports": 15,
+            "both": 7
+          },
+          "predictions": [
+            " green -> Tangier",
+            " black -> Malaga",
+            " green -> Rio",
+            " white -> Malaga",
+            " green -> Busan",
+            " yellow -> Busan",
+            " blue -> Split",
+            " red -> Malaga",
+            " green -> Piraeus",
+            " orange -> Genoa",
+            " orange -> Genoa",
+            " silver -> Malaga",
+            " black -> Malaga",
+            " orange -> Malaga",
+            " black -> Split",
+            " red -> Genoa"
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 7,
+            "total": 16,
+            "ports": 7,
+            "both": 0
+          },
+          "predictions": [
+            " green -> Tangier",
+            " black -> Malaga",
+            " orange -> Genoa",
+            " green -> Tangier",
+            " black -> Split",
+            " silver -> Malaga",
+            " green -> Piraeus",
+            " black -> Malaga",
+            " green -> Split",
+            " black -> Malaga",
+            " orange -> Genoa",
+            " silver -> Malaga",
+            " black -> Malaga",
+            " orange -> Malaga",
+            " black -> Split",
+            " orange -> Malaga"
+          ]
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "selectedStep": 64,
+          "scores": {
+            "exact": 9,
+            "total": 16,
+            "ports": 9,
+            "both": 1
+          },
+          "predictions": [
+            " green -> Tangier",
+            " orange -> Genoa",
+            " orange -> Genoa",
+            " green -> Tangier",
+            " green -> Busan",
+            " silver -> Malaga",
+            " blue -> Split",
+            " red -> Piraeus",
+            " blue -> Split",
+            " orange -> Genoa",
+            " orange -> Genoa",
+            " silver -> Malaga",
+            " red -> Piraeus",
+            " orange -> Malaga",
+            " black -> Split",
+            " orange -> Malaga"
+          ]
+        }
+      ]
+    }
+  ]
+}

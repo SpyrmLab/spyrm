@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200,initial-scale=1">
+<title>Spyrm · Link preview</title>
+<style>
+@font-face{font-family:Tasa;src:url(../public/fonts/tasa-orbiter-var.woff2)}
+body{margin:0;background:#02121f;color:#f5faff}
+main{position:relative;isolation:isolate;box-sizing:border-box;width:1200px;height:630px;overflow:hidden;background:#031726 url(../public/art/lagoon-night.png) center/cover;padding:0 78px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+main:before{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#00111b85,transparent 75%);z-index:-1}
+h1{font:610 71px/1.04 Tasa,sans-serif;letter-spacing:-.043em;margin:41px 0 0;text-wrap:pretty}
+img.logo{width:257px}
+.echo{position:absolute;top:63px;right:16px;width:555px;z-index:-1}
+</style>
+<!-- Render this fixed layout at 1200 × 630, device scale factor 1, after fonts and images load. -->
+<main>
+ <img class="logo" alt="Spyrm" src="../public/art/spyrm.svg">
+ <h1>Watch six agents<br>train and test<br>language models.</h1>
+ <img class="echo" alt="Echo" src="../public/art/echo-body.png">
+</main>
+</html>

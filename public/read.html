@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<title>Spyrm · Blind comparison</title>
+<meta name="description" content="Read anonymous answers from Spyrm and Pythia in nine languages. See the source after each choice.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/read.css">
+<script type="module" src="/read.mjs"></script>
+</head>
+<body>
+<a class="jump-main" data-text="jump" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" href="/research.html#benchmark" data-label="research"><i data-ic="arrow"></i><span data-text="research"></span></a>
+  <a href="/playground.html" data-text="title">Playground</a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+ <div class="lead">
+   <div>
+     <p class="local"><i data-ic="book"></i> <span id="tag">Spyrm × Pythia</span></p>
+     <h1 data-text="heading">Which answer works better?</h1>
+     <p id="invite" data-text="invite"></p>
+   </div>
+   <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+ </div>
+ <div id="notice">
+   <p id="message" role="status"></p>
+   <button id="retry" hidden type="button"><i data-ic="reset"></i><span data-text="retry"></span></button>
+ </div>
+ <p id="expired" role="status" data-text="expired" hidden></p>
+ <div id="matches" role="group" data-label="heading" hidden>
+   <button id="members" type="button" aria-pressed="true" aria-controls="desk">Spyrm × Pythia</button>
+   <button id="school" type="button" aria-pressed="false" aria-controls="desk" data-text="schoolLabel"></button>
+ </div>
+ <section id="desk" hidden aria-labelledby="request">
+   <div class="bar">
+     <div id="rail" role="group" data-label="pair"></div>
+     <div id="meta">
+       <span id="count" class="caption"></span>
+       <label class="switch" id="seed-choice"><span data-text="run"></span> <b id="run-number"></b><i data-ic="down"></i>
+         <select id="run" data-label="run"><option>42</option><option>91</option></select>
+       </label>
+     </div>
+   </div>
+   <div class="brief">
+     <div class="line">
+       <p class="caption" id="index"></p>
+       <button type="button" id="highlight" data-text="highlight" aria-controls="answers" aria-pressed="false" hidden></button>
+     </div>
+     <h2 id="request" tabindex="-1"></h2>
+   </div>
+   <p id="address-warning" role="note" data-text="addressWarning" hidden></p>
+   <div id="answers">
+     <section aria-labelledby="from-a">
+       <h3 id="from-a"><span></span><b>A</b><em hidden data-text="chosen"></em></h3>
+       <p dir="auto"></p>
+     </section>
+     <section aria-labelledby="from-b">
+       <h3 id="from-b"><span></span><b>B</b><em hidden data-text="chosen"></em></h3>
+       <p dir="auto"></p>
+     </section>
+   </div>
+   <div id="choices" role="group" data-label="heading">
+     <div>
+       <button type="button" data-key="a" data-text="pickA"></button>
+       <button type="button" data-key="tie" data-text="tie"></button>
+       <button type="button" data-key="b" data-text="pickB"></button>
+     </div>
+     <button type="button" data-key="show"></button>
+   </div>
+   <div id="reveal" hidden>
+     <h3 id="verdict" tabindex="-1"></h3>
+     <div class="notes">
+       <div><h4 id="hint"></h4><p id="notes"></p><p id="selection" hidden></p></div>
+       <button id="next" type="button"><span data-text="next"></span><i data-ic="arrow"></i></button>
+     </div>
+     <div class="share">
+       <button id="share" type="button" aria-describedby="link-help"><i data-ic="copy"></i><span data-text="share"></span></button>
+       <span id="link-help" role="status" data-text="blind"></span>
+       <input id="link" readonly type="url" data-label="share" hidden>
+     </div>
+     <details id="instructor" hidden>
+       <summary><span data-text="studio"></span> · Qwen3.5 4B</summary>
+       <p data-text="independent"></p>
+       <div id="studio-answer" dir="auto"></div>
+       <p data-text="reached" id="studio-limit" hidden></p>
+     </details>
+   </div>
+   <section id="scores" aria-labelledby="finish" hidden>
+     <h3 id="finish" data-text="tally"></h3>
+     <dl></dl>
+     <div class="notes">
+       <p data-text="localScore"></p>
+       <button type="button" id="other"><span data-text="another"></span><i data-ic="switch"></i></button>
+     </div>
+   </section>
+ </section>
+ <details id="explain">
+   <summary data-text="rules"></summary>
+   <p id="scope" data-text="scope"></p><p id="order" data-text="order"></p>
+   <p class="caption" id="setup">Qwen2.5–0.5B · CPU · LoRA 8 · Pythia 1.3.1</p>
+ </details>
+ <footer>
+   <a id="study" href="/research.html?study=members#benchmark"><i data-ic="data"></i><span data-text="study"></span></a>
+   <a href="/reading.json" download="spyrm-reading.json"><i data-ic="download"></i><span data-text="download"></span> JSON</a>
+ </footer>
+</main>
+</body></html>

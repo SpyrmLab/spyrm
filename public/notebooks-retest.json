@@ -1,0 +1,1584 @@
+{
+  "format": 1,
+  "study": "writing",
+  "reference": "fa4033f26c46134d3ff62b202a53527ab981430ca2e6e937ed170903fbda6d60",
+  "protocol": "0c53ef581b89711f4f7b483f6becf4fbcd143e344cba8d238aa98aa635907516",
+  "plan": "ed299e2e0e0d975ab96d5f73e6dd0be63e0f261cdc6113b8c816e02be0640497",
+  "version": "1.5.0",
+  "commit": "ff593a045a01fc65825b304f70214a842672d15d",
+  "base": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "binary": "7902275e254784c88c9e10f4bbe29ab3fa76ff16ec2ccbf8fce02596ea2a7486",
+  "source": "987bf1412c27acad8414d075d3434f700bf923f14ddd20866ef80c02232fa725",
+  "inputs": {
+    "train.jsonl": "061b6df117db518cc13d207a1ae16b2e80ff376082d75ca0637a35cc6faaa72c",
+    "validation.jsonl": "3d983164240782bc2c88be571518985278280c76e32ca2b86167092b8e13b030",
+    "chat.jsonl": "dac93c5661f9f3586cd1117c95cd534fd93955a3d88cd89380c38bb97dc4ad21",
+    "tokens.json": "982fb4af7e0459dd45689674cad5341587ea2abb6356f2224c7a8c37ac6562eb"
+  },
+  "settings": {
+    "batch": 2,
+    "epochs": 1,
+    "rate": 2e-05,
+    "window": 768,
+    "limit": 896
+  },
+  "temperature": 0,
+  "training": [
+    {
+      "meta": {
+        "task": "writing-notes",
+        "seed": 42,
+        "engine": "pythia",
+        "steps": 36,
+        "recipe": {
+          "batch": 2,
+          "epochs": 1,
+          "rate": 2e-05,
+          "window": 768,
+          "limit": 896
+        },
+        "base": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "lessons": "987bf1412c27acad8414d075d3434f700bf923f14ddd20866ef80c02232fa725",
+        "train": "061b6df117db518cc13d207a1ae16b2e80ff376082d75ca0637a35cc6faaa72c",
+        "validation": "3d983164240782bc2c88be571518985278280c76e32ca2b86167092b8e13b030"
+      },
+      "adapter": "534bd83c92bba3c66a9382df7aa16d8207ef25cd16af00c6c218413dbf72e797",
+      "initial": 1.6346222162246704,
+      "validation": 1.6253774166107178,
+      "selectedStep": 36
+    },
+    {
+      "meta": {
+        "task": "writing-notes",
+        "seed": 91,
+        "engine": "pythia",
+        "steps": 36,
+        "recipe": {
+          "batch": 2,
+          "epochs": 1,
+          "rate": 2e-05,
+          "window": 768,
+          "limit": 896
+        },
+        "base": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "lessons": "987bf1412c27acad8414d075d3434f700bf923f14ddd20866ef80c02232fa725",
+        "train": "061b6df117db518cc13d207a1ae16b2e80ff376082d75ca0637a35cc6faaa72c",
+        "validation": "3d983164240782bc2c88be571518985278280c76e32ca2b86167092b8e13b030"
+      },
+      "adapter": "7e418f018c280c0e462da7a665c8f0ef18ddb2ab5ea90dc7a54a0d4c701c43f3",
+      "initial": 1.6346222162246704,
+      "validation": 1.6255793571472168,
+      "selectedStep": 36
+    }
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "repeat": "1",
+      "checkpoint": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "raw": "8665a8950c9f66691e8b818aee9127a78eab87ddaa09b8b3d24a3077d44c19f7",
+      "cases": [
+        {
+          "passed": true,
+          "generated": 382,
+          "id": "dolly-7389",
+          "lang": "en",
+          "hash": "4fc8d53dbb4f466d45cecca498e2e6471d29c2fd809ab188cbf581280bdf233f",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-9965",
+          "lang": "es",
+          "hash": "e1758b3e215386e1f74418b0921ea041f27af93aafd3226a1c735582b461d5bf",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-68875",
+          "lang": "fr",
+          "hash": "30bc565c84724185f4a51b5a88a9fd43d0f72324c2ca7234b5d47c630df756d8",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "oasst2-79399",
+          "lang": "de",
+          "hash": "c8aaae97041988bea6f6f15bc0c05161d8e0fb5937a00193eb6c98eca8d790e7",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 185,
+          "id": "oasst-en-22711",
+          "lang": "en",
+          "hash": "c00a0c36a914a25b29a32c9be19becc70c649e168b93b5ad61722f356886f1d4",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-52775",
+          "lang": "es",
+          "hash": "554d568d9bdb1cb551046d524497a0661cc1a5169ab4b06a16d1160d4fc9e545",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 84,
+          "id": "aya-198479",
+          "lang": "fr",
+          "hash": "358a281a2b989ee9cc9845b1a6c3ffed4c9ada4ec2499587f068b228e5833c1d",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-101586",
+          "lang": "de",
+          "hash": "04bbbdfebd01a825234a85b318ef1b9937540201db0b1ac0d4de8bf831b59f92",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 509,
+          "id": "oasst-en-32545",
+          "lang": "en",
+          "hash": "55357b73570d6e14fd1a4f6ef49a2826241ae8d2e823d510e3d655650703fadc",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 230,
+          "id": "aya-81181",
+          "lang": "pt",
+          "hash": "f489c68ffa8fd05f1106d7bfa6dff7cc151b0f91ce916540b81d06e45601580d",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "oasst2-90632",
+          "lang": "ja",
+          "hash": "6c24ae65e118c078843e50b2730eadf5d995a6a76ca1a55a3d9c0f829f045735",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-2175",
+          "lang": "ko",
+          "hash": "635428f5cb466a8781d3d16a9d9182e617ceaf34d09546bbbe3c5ccfa29419aa",
+          "matched": false,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 126,
+          "id": "oasst2-11012",
+          "lang": "en",
+          "hash": "a7c67f3fbdd15125172c1dac9b9caf7af36e9464eb53bf177e2adf95d805b5ac",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 161,
+          "id": "oasst2-114821",
+          "lang": "pt",
+          "hash": "76089b0f3633c089fc82c50a9d762f2e20c73689e827bc1a99dab047ba7a0510",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 256,
+          "id": "aya-36418",
+          "lang": "ja",
+          "hash": "9480746cde3bb38848828dc7e7ef38f1ff6011956833fb7f40c28c578e9b5e99",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 136,
+          "id": "aya-55105",
+          "lang": "ko",
+          "hash": "4c765b8e67f450f3db8cd574ebf3f2113453fbebaedff898fb2ed5d13c0f57cb",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 13,
+          "id": "oasst2-20459",
+          "lang": "en",
+          "hash": "3271784b048cd9727a867cc424bc2dc4ee30708ed498403bac62379057077103",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst2-95745",
+          "lang": "es",
+          "hash": "bda2ce14f96ffbbad166ee440297f31c4f21b16d35e3f62bf947423f99eec337",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 90,
+          "id": "oasst2-71129",
+          "lang": "zh",
+          "hash": "a4882fc5b83a705ad47bc274f3b55d7a483531b811614ba8b2b1dce97b4870be",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-10178",
+          "lang": "id",
+          "hash": "f040a71af12eb7030f0e06501f17c408beb42a9f170d61d3072272efe58dae3a",
+          "matched": false,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 698,
+          "id": "oasst2-50607",
+          "lang": "en",
+          "hash": "04a94e1257b49c783ca933aca3f83fec5feb930970a39e7c4fedc0ca38d365ac",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 329,
+          "id": "oasst2-53176",
+          "lang": "es",
+          "hash": "f88a5ca8547a9fcaea1a1dd1b979ca9f8589b905c3c74225b8fce1d8da5a266b",
+          "matched": false,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 83,
+          "id": "oasst2-120993",
+          "lang": "zh",
+          "hash": "71942ef7f680d860ec17fd270d155288031f7eceffcc7ebca03ece43d331fcba",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-20540",
+          "lang": "id",
+          "hash": "7138b4a71864bb94b46f85ea246b6f94e6e914c38feeabecd5f4759da18557f2",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        }
+      ]
+    },
+    {
+      "seed": 0,
+      "repeat": "1.1",
+      "checkpoint": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "raw": "cd663e41b3051d47f5dd69a6b88cda9d5ed930cbad9f9d7c98af12e7631b047e",
+      "cases": [
+        {
+          "passed": true,
+          "generated": 543,
+          "id": "dolly-7389",
+          "lang": "en",
+          "hash": "8e6ce16d057e1aea53e442c6188bb9a04cd941131b082a58443042eae05827ce",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 641,
+          "id": "oasst-es-9965",
+          "lang": "es",
+          "hash": "4154ab5136ee7b472af09e93b07cf40508b0ac7b6007d028d496ef9864a6a8ec",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 256,
+          "id": "aya-68875",
+          "lang": "fr",
+          "hash": "3bdf80b9c9397ff1c8425356abb7c2eecc21e8cf809412b6d1fa3fb79756c784",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 246,
+          "id": "oasst2-79399",
+          "lang": "de",
+          "hash": "5233deefe474bb7f005bc8785ce61105ab14160e9a4087a0401cc21d773ca27c",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 219,
+          "id": "oasst-en-22711",
+          "lang": "en",
+          "hash": "699f4b8d946508e10b94bd8f3f8d3e260019a6c2503cf04c5da99ab650cf2e78",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 614,
+          "id": "oasst-es-52775",
+          "lang": "es",
+          "hash": "488ec93e5c0db52493b57f4a4c782b2d1f2ca09b6ed75f52ec897a9bc793efd5",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 71,
+          "id": "aya-198479",
+          "lang": "fr",
+          "hash": "0cc6c20333f08fe8b436b78309374326ece22a75f1122393e76dd290968c7dfc",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 285,
+          "id": "aya-101586",
+          "lang": "de",
+          "hash": "b2e318e34fd9f553de37141a8d880d02180b8b3577f00c897ffcc8ad7a2532cf",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 549,
+          "id": "oasst-en-32545",
+          "lang": "en",
+          "hash": "da85ade3b16fe160b4ae7d6a9cb56ab640aff08cab0efbf151737705e5bd8cfa",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 204,
+          "id": "aya-81181",
+          "lang": "pt",
+          "hash": "0b3657987090b819a4d2ef2e5a7c4ff1371fde475409e5b583ee7195333a6654",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 281,
+          "id": "oasst2-90632",
+          "lang": "ja",
+          "hash": "6e822ede02c70260154fb4abd1b4e181ef104b119883cb3199c21d382c65e450",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 370,
+          "id": "aya-2175",
+          "lang": "ko",
+          "hash": "19b173c08eed51f01b621ffa6e379966f62d04ac55da3aa4592eea195489ecbf",
+          "matched": false,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 125,
+          "id": "oasst2-11012",
+          "lang": "en",
+          "hash": "a20a5568a2f4674015556a283ff50a1b8893282d47644899038c58a5e895cd88",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 152,
+          "id": "oasst2-114821",
+          "lang": "pt",
+          "hash": "a67ecab14746ffd308ba982d39490cf8174ff059b8d2336d9ea1bc8c1c2143cf",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 204,
+          "id": "aya-36418",
+          "lang": "ja",
+          "hash": "4315d9ba1db0fab915e17fcbe2d1abd74cd257efbc35b1a2c3ec84838e8a6b9c",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 126,
+          "id": "aya-55105",
+          "lang": "ko",
+          "hash": "328f6c178c38d8a2f9fee08f951ae64f7561628305509efa71f55efebaaf3cfb",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 13,
+          "id": "oasst2-20459",
+          "lang": "en",
+          "hash": "3271784b048cd9727a867cc424bc2dc4ee30708ed498403bac62379057077103",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 162,
+          "id": "oasst2-95745",
+          "lang": "es",
+          "hash": "74fbb914c0a76038314ab3aea2b927d8a0d2396848f5115c7fbbde69878e990b",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 89,
+          "id": "oasst2-71129",
+          "lang": "zh",
+          "hash": "d908d8215d4f4aa08ded2ab700847a5d77d0ffbab195934b35ca524437abc899",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 232,
+          "id": "aya-10178",
+          "lang": "id",
+          "hash": "12de0edc517346be784ab6eea5f3c4df326040b75c89bbeddd7dba3552e54ef3",
+          "matched": false,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 640,
+          "id": "oasst2-50607",
+          "lang": "en",
+          "hash": "7ce45891d1ecedd8c344ba49c567b9018610f92c6cc0b9e42a263450ff07967b",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 320,
+          "id": "oasst2-53176",
+          "lang": "es",
+          "hash": "47f8cf2bb45ddfa265ba7a073e73273df831eeabcee22b5d8748497af8d73f56",
+          "matched": false,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 72,
+          "id": "oasst2-120993",
+          "lang": "zh",
+          "hash": "ed4dc9880b0067c506f5484d7d4fc2232b92f4b726bb447ec1a7bcb370828e35",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 571,
+          "id": "aya-20540",
+          "lang": "id",
+          "hash": "9bae18c46397cf339b457ab0c597106deab67b44c6e1047b076f4413fd15a8ab",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "repeat": "1",
+      "checkpoint": "534bd83c92bba3c66a9382df7aa16d8207ef25cd16af00c6c218413dbf72e797",
+      "raw": "e666aed64db7e6d7fcbfffd25f2b0f2ed9f720bbc07f00b6f08f360bfeb4832c",
+      "cases": [
+        {
+          "passed": true,
+          "generated": 313,
+          "id": "dolly-7389",
+          "lang": "en",
+          "hash": "c69201fb7a52b636d1f368b6b8a5867bcbd98bc0e4ba12a3016d45ff0abfd5d6",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-9965",
+          "lang": "es",
+          "hash": "5e522ca91a6d7c7884c7e77cfff56f1215fa66d9db3ea166efcd1c006230c432",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 198,
+          "id": "aya-68875",
+          "lang": "fr",
+          "hash": "88835b67558c61812f08e38de125ae95f74e8b4a7d3a2ddb937c5570ea741fdc",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 201,
+          "id": "oasst2-79399",
+          "lang": "de",
+          "hash": "10fbbe3ba9618bbe7246eeb9e10c9431f6cf29ac059af707ba380f0dda04a1ab",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 188,
+          "id": "oasst-en-22711",
+          "lang": "en",
+          "hash": "d266586a32e5ee7ae5cef4b4430e31f2830a7e8c99308401f4769e0e93bf3f29",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-52775",
+          "lang": "es",
+          "hash": "e12b329765d14b224878e63bf08f7d751c19d6aa7de3a5e13c38bc59ff2eda4b",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 268,
+          "id": "aya-198479",
+          "lang": "fr",
+          "hash": "f9bcfc52d77daa8a783f9366a9ae5447e009a432f06490a2283e22de5d5957ec",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "aya-101586",
+          "lang": "de",
+          "hash": "8137882a44d4bc2908e531c96ceb60d39b97d5569f3c0bc04311541d2456a6da",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 346,
+          "id": "oasst-en-32545",
+          "lang": "en",
+          "hash": "7a42b1ba81291506dde0c249ce6016050a5d3efc120e189481dfaa5377b45dfb",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 173,
+          "id": "aya-81181",
+          "lang": "pt",
+          "hash": "16c82c3480b3698328a7fc7737b7615b773c34bcd3a0984592c744ff413802b1",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "oasst2-90632",
+          "lang": "ja",
+          "hash": "7adf3693a4e7aed32d84fb53e9481b4bcb4bb319ec5a859ae5d77fbac63bbb7c",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 340,
+          "id": "aya-2175",
+          "lang": "ko",
+          "hash": "65c022f9eb0fd73e30a9f958ca3190429f199f6574c2679c90883305c9b8528b",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 131,
+          "id": "oasst2-11012",
+          "lang": "en",
+          "hash": "0d4abaa415c602901a55223ceb85f49d62fd94aa939904781ca9b537f120711d",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 161,
+          "id": "oasst2-114821",
+          "lang": "pt",
+          "hash": "76089b0f3633c089fc82c50a9d762f2e20c73689e827bc1a99dab047ba7a0510",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 216,
+          "id": "aya-36418",
+          "lang": "ja",
+          "hash": "3285b0320af87739fcf5747848488761a473964ee888a90a6ea6ad483a0f90f2",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 84,
+          "id": "aya-55105",
+          "lang": "ko",
+          "hash": "25f8efe122bc2b1c1a05f5920c5a4f3a7d4da6755da2c6d35fcde3c8a9581092",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 13,
+          "id": "oasst2-20459",
+          "lang": "en",
+          "hash": "3271784b048cd9727a867cc424bc2dc4ee30708ed498403bac62379057077103",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst2-95745",
+          "lang": "es",
+          "hash": "34ab299170c3b2acf0f7e77b0c9278c2c7df46e6ec5af78a1ab6616e3e40c71d",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 87,
+          "id": "oasst2-71129",
+          "lang": "zh",
+          "hash": "9a287150c6121930ec492f571564beb85629b96af26a950e3b3a320411e97eb6",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-10178",
+          "lang": "id",
+          "hash": "0893276421df58b6833eb6df18ccd8e2467447555fa986df3a32721c7ce5e17e",
+          "matched": false,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 648,
+          "id": "oasst2-50607",
+          "lang": "en",
+          "hash": "4c3cfe51aab261bb12a06ef587e46819e1df020a20f4280392db6b185e775a69",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 796,
+          "id": "oasst2-53176",
+          "lang": "es",
+          "hash": "62e97900485a97a0fbe9dcf6326c7db328673a1df83f1f14eaf6a4b7bec4728e",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 76,
+          "id": "oasst2-120993",
+          "lang": "zh",
+          "hash": "bb2f4005d0a7b849bbefe0cdf064653dc6f63a55d086f3c25d5a3e54ecd3aa8e",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-20540",
+          "lang": "id",
+          "hash": "9f7305a6db6d295149de5930c0288d5ca6b3a79572cfc08d2d20e2221bf90726",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "repeat": "1.1",
+      "checkpoint": "534bd83c92bba3c66a9382df7aa16d8207ef25cd16af00c6c218413dbf72e797",
+      "raw": "72e09b76392c7fe6c0c7f826d7adec10e40fc2e65f7a23c73c2fcddc16c04d94",
+      "cases": [
+        {
+          "passed": true,
+          "generated": 417,
+          "id": "dolly-7389",
+          "lang": "en",
+          "hash": "36fec67f806c7410969abbf6a040ddeea931a6b280fb68317f061d6fd0746a97",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 411,
+          "id": "oasst-es-9965",
+          "lang": "es",
+          "hash": "60cc3a8d105f18cc4ec1d9ac2c09e38302e179779d080f7f5071eb0cb0364295",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 215,
+          "id": "aya-68875",
+          "lang": "fr",
+          "hash": "c896a01b3e64949dfce5767bd88778e9d28b8b6b151df207ee536f36ba004502",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 151,
+          "id": "oasst2-79399",
+          "lang": "de",
+          "hash": "963e3c6d268798b13c8451089e1a6c418b744119f5cd2d84f8d37c931b65ef76",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 279,
+          "id": "oasst-en-22711",
+          "lang": "en",
+          "hash": "0e272af3e9642b65d16ab433098c6939030e30606c1c44b2593f8373799cfee3",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 612,
+          "id": "oasst-es-52775",
+          "lang": "es",
+          "hash": "7552cbefdb8232895036a90e6968198825552cbf3ff14283024505a622c38041",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 298,
+          "id": "aya-198479",
+          "lang": "fr",
+          "hash": "db7beb7315f99e449229afd0d587b8f256a635bc49cb2c0c82ddc525599ad2f0",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 170,
+          "id": "aya-101586",
+          "lang": "de",
+          "hash": "72bab86270008d99c43159b264f019d398b6772fbfc5b87559d1599c7e33c59e",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 375,
+          "id": "oasst-en-32545",
+          "lang": "en",
+          "hash": "d35098a3b6cf67990e70a14900460d8099d712023739516ec677bd17116e080b",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 217,
+          "id": "aya-81181",
+          "lang": "pt",
+          "hash": "c9cdd503fdc2c5d5cacf2d09423db0f4cf0194447c66bf7cfbe1d79a49403656",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 288,
+          "id": "oasst2-90632",
+          "lang": "ja",
+          "hash": "c7874f31879de9fa03869731a5c41be411588b4f9299813f6f9559f32c36fb13",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 326,
+          "id": "aya-2175",
+          "lang": "ko",
+          "hash": "9f8a176ae508ebcd5f88ae98c0a190ef540188e5616d0935c8aeaca0ae3cd232",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 124,
+          "id": "oasst2-11012",
+          "lang": "en",
+          "hash": "e956983f73e63f3e5a793b09cf37f4825e7093f6756d74f9ecbcdc9f278ceb87",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 162,
+          "id": "oasst2-114821",
+          "lang": "pt",
+          "hash": "74ecf597d8bef19b6702e68f7f9523d5d6b416c5fad4e088ffc80c280ead0d4e",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 173,
+          "id": "aya-36418",
+          "lang": "ja",
+          "hash": "5b2293cdabd6ff8c4291dc1a9ff39fdab1e0b354c90b3a88eddb9e49de5f565e",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 113,
+          "id": "aya-55105",
+          "lang": "ko",
+          "hash": "90de5844240a53e35709a2b87685237d1fe41d30926a6f15a1043d311ec8a957",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 13,
+          "id": "oasst2-20459",
+          "lang": "en",
+          "hash": "3271784b048cd9727a867cc424bc2dc4ee30708ed498403bac62379057077103",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 299,
+          "id": "oasst2-95745",
+          "lang": "es",
+          "hash": "17a8f3670e33db1946676bb614157ca70b713699805110971b81e6b61c5e3893",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 125,
+          "id": "oasst2-71129",
+          "lang": "zh",
+          "hash": "6a0b5ddcf0044d705ee30b07459db23bfed930f54aab81f40f7830be82561cf4",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 229,
+          "id": "aya-10178",
+          "lang": "id",
+          "hash": "602e7e44ad26364d806b17ef820722afe46c47c449a16b20b3e775aa790a93eb",
+          "matched": false,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 773,
+          "id": "oasst2-50607",
+          "lang": "en",
+          "hash": "f1e0f9932fc75bfef0e5d7718a8a4ac5e42a22d0f4297c9d286e61794c9af20d",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 552,
+          "id": "oasst2-53176",
+          "lang": "es",
+          "hash": "422e3c520044c248f319f30777f603acbcf01e9f2da65e383b337224a126e1b4",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 44,
+          "id": "oasst2-120993",
+          "lang": "zh",
+          "hash": "39fc5f32716c1b393437c0fb22c57bc0b5cc662d4d1e0853de0adfabd5966fc2",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 482,
+          "id": "aya-20540",
+          "lang": "id",
+          "hash": "6c3f62e8888a87e4a49baac9c73bacd1eceb2abb09a15f3fdaab02c03cc9c45f",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        }
+      ]
+    },
+    {
+      "seed": 91,
+      "repeat": "1",
+      "checkpoint": "7e418f018c280c0e462da7a665c8f0ef18ddb2ab5ea90dc7a54a0d4c701c43f3",
+      "raw": "6aaa0c774a55d292d88a021da99e39cdece9c9d5acb8d44ffe750c9dda756a46",
+      "cases": [
+        {
+          "passed": true,
+          "generated": 281,
+          "id": "dolly-7389",
+          "lang": "en",
+          "hash": "01ccb6e4b46087acdbfa381817a79b99c5c65cf772fc9a02b8f9318ad56e4d6c",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-9965",
+          "lang": "es",
+          "hash": "4a77f71b6c23f5d908b2761de079d23d079e5aa4dd70c868a763c4d284d455ff",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-68875",
+          "lang": "fr",
+          "hash": "e30a5532ab0fd0529c0641c649e28e9ccc202656deb9a8045e40cd1daf2b5f20",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "oasst2-79399",
+          "lang": "de",
+          "hash": "af66fdadea2ff2cf9e66cd8035db7fc252a01a83e4e3cc865802133c01b4c293",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 241,
+          "id": "oasst-en-22711",
+          "lang": "en",
+          "hash": "2a3474a92305a1b411df53b8cbd6afc037cc5e0853500d2fa3b89d852d0ccb43",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-52775",
+          "lang": "es",
+          "hash": "6eba051c0afce16da074038ef38a853d71f384bf10f02961e040a4859b1c9b4a",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 207,
+          "id": "aya-198479",
+          "lang": "fr",
+          "hash": "82702d379ad08e1d329dd1d2d8a2a151c986cbefd8f5440940970211b6787f59",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "aya-101586",
+          "lang": "de",
+          "hash": "26bf3aced8b5b0d84674a7901a335d8fe339c312c7ccb9731dc7cc54b1f6e5b5",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 420,
+          "id": "oasst-en-32545",
+          "lang": "en",
+          "hash": "4a4d531bda225e5c419b5198ef3e5ab618ae1106e48cbc596b4df75a8f498e90",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 199,
+          "id": "aya-81181",
+          "lang": "pt",
+          "hash": "26a806da03e0085a8320a0e18bbb47f9c23f2840a874f4c6be4e01fe456a540d",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "oasst2-90632",
+          "lang": "ja",
+          "hash": "eec7867b308bd4fcc0520c7b410ba8140d453ef432d732ea6e744aeb457a4744",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 410,
+          "id": "aya-2175",
+          "lang": "ko",
+          "hash": "7debe2de01e8a75e09eb074202146caf2447fa76604623b0df72c385b43f3c13",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 118,
+          "id": "oasst2-11012",
+          "lang": "en",
+          "hash": "c38d12bd9c05faa285ffd5ceee5f81edebbb79871de35bc55ab53cfe079a3604",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 130,
+          "id": "oasst2-114821",
+          "lang": "pt",
+          "hash": "ab063c72fd52bec1670de153d476a3c634a04ee99e38ef513364411939979f8b",
+          "matched": false,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-36418",
+          "lang": "ja",
+          "hash": "73ecc095037d0fc742c6823871273960e737d7c0c53d31f04557b4b68ee6053e",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 195,
+          "id": "aya-55105",
+          "lang": "ko",
+          "hash": "3f9d889a38fa59387cc54bb645663f7d88ec7a3c7d73ff11a8043ac12369f677",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 13,
+          "id": "oasst2-20459",
+          "lang": "en",
+          "hash": "3271784b048cd9727a867cc424bc2dc4ee30708ed498403bac62379057077103",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst2-95745",
+          "lang": "es",
+          "hash": "34ab299170c3b2acf0f7e77b0c9278c2c7df46e6ec5af78a1ab6616e3e40c71d",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 95,
+          "id": "oasst2-71129",
+          "lang": "zh",
+          "hash": "d69f62d90f52f8d9c1ca88a5e51faf1bdb5b2ea497fb05f93f4d854fa32b1c30",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-10178",
+          "lang": "id",
+          "hash": "dacda4d02f1d54b9261c62ab1352bf5bd65f711fe6ab98729eb2696d7ea87463",
+          "matched": false,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 428,
+          "id": "oasst2-50607",
+          "lang": "en",
+          "hash": "bf4e43946b4f3436056b159a6c5f77a060cd480fac983b294f54b8083aa3d55a",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 386,
+          "id": "oasst2-53176",
+          "lang": "es",
+          "hash": "32f5c50e503c77f5ab290e78994b820b896ccef0ce28ac2630dcc4efa6bdcf44",
+          "matched": false,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 76,
+          "id": "oasst2-120993",
+          "lang": "zh",
+          "hash": "a3ffc774aaaef5040f32b024528772b6ee3584c1333b8c9882675ee4e4c7ebf2",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 896,
+          "id": "aya-20540",
+          "lang": "id",
+          "hash": "e2fc9675ef041a0748645635531094b5f64ecb823c71b985345c50bbc124cf74",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        }
+      ]
+    },
+    {
+      "seed": 91,
+      "repeat": "1.1",
+      "checkpoint": "7e418f018c280c0e462da7a665c8f0ef18ddb2ab5ea90dc7a54a0d4c701c43f3",
+      "raw": "62e9474062c5148342d930af25712f1311bb4aea5ddc9db40d87832ea7787b42",
+      "cases": [
+        {
+          "passed": true,
+          "generated": 410,
+          "id": "dolly-7389",
+          "lang": "en",
+          "hash": "05c37399e2650678ab012a2447622908ea16cbc7a4c065acfc01ded253653f8b",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-9965",
+          "lang": "es",
+          "hash": "2eda4441ca5d0573bd5e404c1a82b1f35d8e217d0a9e51288d1e7bd953575d95",
+          "matched": true,
+          "loop": true,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 351,
+          "id": "aya-68875",
+          "lang": "fr",
+          "hash": "de77b0a5dfc40991c85b65ee92dac44a21081e660ce961188e7d7f8c42644636",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 278,
+          "id": "oasst2-79399",
+          "lang": "de",
+          "hash": "041b6fb51fc864955489e37600c8e204290961166d29971124ec2bc0cb7d779c",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 209,
+          "id": "oasst-en-22711",
+          "lang": "en",
+          "hash": "5a8229d5bcc996d28504791e329f61ccc9918d1111f6ed7dd3fe9d6c8e346107",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 896,
+          "id": "oasst-es-52775",
+          "lang": "es",
+          "hash": "9a7d5dc2b74e9755a45853201f03a8f2995dd447d81114b49f9e50d6adf1aaac",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 206,
+          "id": "aya-198479",
+          "lang": "fr",
+          "hash": "d381ff927f6f86a1d781db595e0e84e3380a904629895af0c28f717d37812996",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 316,
+          "id": "aya-101586",
+          "lang": "de",
+          "hash": "e275aebdfef33ae7621eb9f00d9718d10601702461c75e02654e5f048ea72f2b",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 461,
+          "id": "oasst-en-32545",
+          "lang": "en",
+          "hash": "cc7fd4f19096d50fa57c86bf13bec48fbc0b54604bbb010ec329ce46efdc0f42",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 183,
+          "id": "aya-81181",
+          "lang": "pt",
+          "hash": "78a7b6cd7211675358f0c43111747692da40df14ec413601d4a3bc1998a139ed",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 237,
+          "id": "oasst2-90632",
+          "lang": "ja",
+          "hash": "a9d07e49a315163b819d72ba8f3e3ecb9fed87fa53ede129c2e1b6061e786600",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 338,
+          "id": "aya-2175",
+          "lang": "ko",
+          "hash": "0490978a1e538abab79232f8a65bc60c3033dc0dc57e54f363a3f29ed5556476",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 114,
+          "id": "oasst2-11012",
+          "lang": "en",
+          "hash": "0ed0c5dcb2e7a5c3a7c019ade81d4407a75adabdeba2113917494c65017532c0",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 352,
+          "id": "oasst2-114821",
+          "lang": "pt",
+          "hash": "eb99212464950a6b4061f5ba07bd3d53ef575ed380fd9e46b9c853f23b4c9e8b",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 242,
+          "id": "aya-36418",
+          "lang": "ja",
+          "hash": "5574f5991e5d7b33c5c7f0b04c54d6bba6dc3e58afb6db92acd4849716fdce93",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 106,
+          "id": "aya-55105",
+          "lang": "ko",
+          "hash": "b02eda6c295aafec0caa20d84acf6c5d79a93a748128b565781d74322d6669a4",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 13,
+          "id": "oasst2-20459",
+          "lang": "en",
+          "hash": "3271784b048cd9727a867cc424bc2dc4ee30708ed498403bac62379057077103",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 221,
+          "id": "oasst2-95745",
+          "lang": "es",
+          "hash": "fee91587201875e4ac8f568df08d9e6b890e6bd01609a36f45c893636147ecea",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 94,
+          "id": "oasst2-71129",
+          "lang": "zh",
+          "hash": "dcc262962ab21f8afae2b379af5dca0356d92f9e05c861f9215b2a49f6a3e080",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 130,
+          "id": "aya-10178",
+          "lang": "id",
+          "hash": "b80a1ebd95bf0679df1fe0f7fccb2e6b38e565c5e3e173e38a3930328eb11b53",
+          "matched": false,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 428,
+          "id": "oasst2-50607",
+          "lang": "en",
+          "hash": "db9150d4438e9f5183a5716e308500902ae2f8ef9c32e732c93b9b218f3b111c",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 413,
+          "id": "oasst2-53176",
+          "lang": "es",
+          "hash": "52ab2f93de3f23cee2aa7d8c515e27688922f1038b2992199e9b6b7fbf0110b7",
+          "matched": false,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": true,
+          "generated": 56,
+          "id": "oasst2-120993",
+          "lang": "zh",
+          "hash": "3beb6e6c92dc9d1ffcb3f8eb6c758690d60dd6bfc2fe030ef112ef6cbfbba83e",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        },
+        {
+          "passed": false,
+          "generated": 579,
+          "id": "aya-20540",
+          "lang": "id",
+          "hash": "9b19f6a42b205ea6bf45f3dbb9e0bd0bfdec3e2a6aa92c213252359ba7c2d2ae",
+          "matched": true,
+          "loop": false,
+          "unknown": false
+        }
+      ]
+    }
+  ],
+  "gaps": {
+    "1": {
+      "clusters": 24,
+      "n": 48,
+      "wins": 3,
+      "losses": 5,
+      "delta": -0.041666666666666664,
+      "low": -0.1875,
+      "high": 0.08333333333333333
+    },
+    "1.1": {
+      "clusters": 24,
+      "n": 48,
+      "wins": 2,
+      "losses": 5,
+      "delta": -0.0625,
+      "low": -0.1875,
+      "high": 0.041666666666666664
+    }
+  }
+}

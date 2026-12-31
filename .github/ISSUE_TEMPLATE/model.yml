@@ -1,0 +1,44 @@
+name: Model result
+description: Document a wrong route, unexpected hold or unverified answer.
+title: "[Model] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only public examples or invented messages. Keep private files, links, credentials and wallet information out of this report.
+        Use the Security tab for a vulnerability. If private reporting is unavailable, ask [@SpyrmLab](https://x.com/SpyrmLab) for a private channel without sharing details.
+  - type: input
+    id: version
+    attributes:
+      label: "Build and model"
+      description: "Include the release, model family, dataset, method and seed."
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: "Minimal public example"
+      description: "Invent a message or give the ID of a public test case."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected and observed decisions"
+      description: "Explain whether the request should be held for review and why."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Reproduction"
+      description: "Include the settings and, if possible, the checkpoint or public study ID. Exclude private weights."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed sensitive data and private file paths.
+          required: true

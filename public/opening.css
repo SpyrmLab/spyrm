@@ -1,0 +1,111 @@
+/* SPDX-License-Identifier: MIT */
+/* The opening portrait works before WebGL or the local worker is ready. */
+#arrival{display:none}
+[data-opening] #arrival{
+ --abyss:#ebfcff;--beam:#fff9;--veil:#edffff8c;--edge:#1174aa4d;--ring:#15799766;
+ --brand:url(/art/spyrm-ink.svg);--trace:#047561;
+ position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+ isolation:isolate;overflow:hidden;touch-action:none;user-select:none;
+ background:radial-gradient(ellipse at 50% 46%,var(--beam),transparent 62%),
+   linear-gradient(var(--veil),var(--veil)),var(--pond) center/cover no-repeat,var(--abyss);
+ opacity:1;transition:opacity .42s cubic-bezier(.4,0,.16,1)
+}
+[data-theme=dark][data-opening] #arrival{
+ --abyss:#010d1a;--beam:#005a8645;--veil:#010e20a1;--edge:#76efff5c;
+ --ring:#73edff80;--brand:url(/art/spyrm.svg);--trace:#bbff47
+}
+#arrival::before{
+ content:"";position:absolute;inset:-10% 20% 19%;z-index:-1;
+ background:linear-gradient(109deg,transparent 28%,#75eeff12 33%,transparent 34%,#87ecff29 44%,transparent 50%,#ceffff0f 54%,transparent 62%);
+ mask-image:linear-gradient(transparent,#000 24%,transparent 93%);
+ animation:sway 4.8s ease-in-out infinite alternate;transform-origin:50% 0
+}
+.arrival-mark{
+ display:flex;flex-direction:column;align-items:center;
+ padding-bottom:6svh;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .28s ease
+}
+.arrival-water{
+ position:relative;width:min(44vw,30svh,192px);aspect-ratio:1;
+ display:grid;place-items:center;margin-bottom:clamp(12px,3.1svh,28px)
+}
+.arrival-water svg{width:100%;height:auto;overflow:visible;isolation:isolate}
+.arrival-water .pearl{
+ transform-origin:50% 50%;animation:surface 2.8s ease-in-out infinite alternate;
+ filter:drop-shadow(0 5px 11px #0c8cfa65)
+}
+.arrival-water .blink{
+ transform-origin:50% 48%;animation:wink 3.8s ease-in-out infinite;
+ filter:drop-shadow(0 0 7px #a4ff2e99)
+}
+/* Thin, tapering ripples spread from Echo's eyes. */
+.arrival-water i{
+ position:absolute;inset:8%;border-radius:50%;border:1px solid var(--ring);
+ box-shadow:0 1px 4px #73eafe20,inset 0 1px #e1ffff35;pointer-events:none;
+ animation:ring-out 3.6s linear infinite;opacity:0
+}
+.arrival-water i:nth-child(2){animation-delay:-1.2s}
+.arrival-water i:nth-child(3){animation-delay:-2.4s}
+.arrival-water b{
+ position:absolute;left:0;top:30%;width:7%;aspect-ratio:1;
+ border-radius:50%;border:1px solid var(--ring);box-shadow:inset 1px 1px 2px #cffaff9e;
+ background:radial-gradient(circle at 35% 20%,white 4%,transparent 26%,transparent 50%,var(--edge));
+ animation:breathe-up 3.3s ease-in-out infinite;opacity:0
+}
+.arrival-water b:nth-of-type(2){left:97%;top:22%;width:4%;animation-delay:-1.6s}
+.arrival-water b:nth-of-type(3){left:108%;top:68%;width:9%;animation-delay:-.7s}
+.arrival-water b:nth-of-type(4){left:-21%;top:73%;width:4.4%;animation-delay:-2.5s}
+.arrival-water b:nth-of-type(5){left:83%;top:8%;width:3.5%;animation-delay:-1s}
+.arrival-name{height:clamp(34px,6svh,48px);aspect-ratio:116/36;background:var(--brand) right center/auto 100% no-repeat}
+.arrival-track{
+ margin-top:clamp(16px,3.4svh,29px);width:clamp(138px,42vw,194px);height:3px;
+ background:var(--edge);border-radius:4px
+}
+.arrival-track i{
+ display:block;width:100%;height:100%;border-radius:inherit;transform-origin:left;
+ background:linear-gradient(90deg,#21c5e5,var(--trace));box-shadow:0 0 10px var(--edge);
+ transform:scaleX(var(--progress,0));transition:transform .48s cubic-bezier(.2,.8,.32,1)
+}
+[data-opening=out] #arrival{opacity:0;pointer-events:none}
+[data-opening=out] .arrival-mark{transform:translateY(-10px) scale(1.06);opacity:0}
+/* Once the live face is framed, put the water and the rings between the
+   particle layer and the lab. The swimmer stays in its original canvas. */
+[data-departure][data-opening] #arrival{z-index:1;transition-duration:1.24s}
+[data-departure] .arrival-water svg{opacity:0;transition:opacity .12s .15s}
+[data-departure] #specimen{animation:surface-in .26s ease-out both}
+[data-departure][data-opening=in] :is(.top,.setup,.spec-actions,#stations,#observations,#team-panel,#workbench,#library,footer){
+ opacity:0;visibility:hidden
+}
+[data-departure][data-opening=in] #specimen{pointer-events:none}
+[data-departure][data-opening=out] .arrival-mark{opacity:1;transform:none}
+[data-departure][data-opening=out] :is(.arrival-name,.arrival-track){
+ opacity:0;transform:translateY(7px);transition:opacity .48s ease,transform .7s ease
+}
+[data-departure][data-opening=out] :is(.top,.setup,.spec-actions,#stations,#observations,#team-panel,#workbench,#library,footer){
+ animation:surface-in 1.05s .24s cubic-bezier(.35,0,.21,1) both
+}
+[data-departure][data-opening=out] .setup{animation-delay:.74s}
+@media(max-width:760px){
+ .arrival-mark{padding-bottom:10svh}
+ [data-departure][data-opening=out] .setup{animation-delay:.97s}
+}
+@keyframes surface-in{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+@keyframes surface{
+ from{transform:translateY(3%) rotate(-4deg)}
+ to{transform:translateY(-4%) rotate(4deg)}
+}
+@keyframes wink{0%,14%,19%,100%{transform:scaleY(1)}16.5%{transform:scaleY(.085)}}
+@keyframes sway{from{transform:skewX(-6deg)}to{transform:skewX(7deg)}}
+@keyframes breathe-up{
+ 0%{opacity:0;transform:translate(-35%,150%)}
+ 26%,60%{opacity:.87}
+ 100%{opacity:0;transform:translate(50%,-490%)}
+}
+@keyframes ring-out{
+ 0%{opacity:0;transform:scale(.82)}
+ 13%{opacity:.7}
+ 67%{opacity:.14}
+ 100%{opacity:0;transform:scale(2.19)}
+}
+[data-quiet] #arrival,[data-quiet] #arrival *,[data-quiet] #arrival::before{
+ animation:none;transition:none
+}

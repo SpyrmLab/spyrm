@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<title>Download Spyrm · Open source</title>
+<meta name="description" content="Get the single-file offline trainer, desktop previews and MIT source code. Train small AI models on your own computer.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/source.css">
+<script type="module" src="/source.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" data-label="lab" href="/"><i data-ic="arrow"></i><span data-text="lab"></span></a>
+  <a href="/playground.html" data-text="title">Playground</a>
+  <a href="/research.html" data-text="languageLab"></a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+ <section class="lead">
+  <div>
+   <p class="local"><i data-ic="code"></i> MIT <span id="version"></span></p>
+   <h1 data-text="downloadSpyrm">Download Spyrm</h1>
+   <p data-text="take">Train a text classifier from one file, even offline. Test your own examples and save a model that opens in a browser.</p>
+   <div class="actions">
+    <a class="get" id="pocket" download href="/spyrm-offline.html"><i data-ic="download"></i><span data-text="single">Offline trainer</span></a>
+    <a class="jump-download" id="to-app" hidden href="#desktop"><span>Desktop</span> <i data-ic="down"></i></a>
+    <a class="jump-download" href="#source-code"><span data-text="codeLabel">Source</span> <i data-ic="down"></i></a>
+   </div>
+   <p class="meta pocket-meta">HTML <span id="pocket-size"></span> · <span data-text="noInstall">No installation</span></p>
+   <details id="pocket-proof" hidden>
+    <summary>SHA-256</summary>
+    <code class="sha" id="pocket-sha"></code>
+   </details>
+  </div>
+  <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+ </section>
+  <section class="shelf" id="desktop" hidden>
+  <div class="shelf-top">
+   <h2><i data-ic="screen"></i> Spyrm Desktop <small data-text="preview">Preview</small></h2>
+   <div class="systems" id="systems" role="group" aria-label="OS">
+    <button type="button" data-os="mac">macOS</button>
+    <button type="button" data-os="win">Windows</button>
+    <button type="button" data-os="linux">Linux</button>
+   </div>
+  </div>
+  <p class="desc" data-text="desktopIntro"></p>
+  <div id="platforms" aria-live="polite"></div>
+  <p id="open-tip"></p>
+  <div class="shelf-foot"><span id="test-note"></span><a href="/downloads/SHA256SUMS" download><i data-ic="download"></i> SHA256SUMS</a></div>
+ </section>
+ <section id="source-code" class="source-strip">
+  <div>
+   <h2><i data-ic="code"></i><span data-text="inside">Inside Spyrm</span></h2>
+   <p data-text="scope"></p>
+   <div class="actions">
+    <a class="get" download href="/spyrm-source.zip"><i data-ic="download"></i><span data-text="getZip">Download source</span></a>
+    <a id="repo" hidden rel="noopener noreferrer"><span>GitHub</span> <i data-ic="arrow"></i></a>
+    <!-- profile -->
+    <span class="meta" id="size"></span>
+   </div>
+   <details id="integrity" hidden>
+    <summary data-text="verify"></summary>
+    <p data-text="match"></p>
+    <code id="checksum"></code>
+   </details>
+   <p hidden id="lookup" role="status" data-text="offline"></p>
+  </div>
+ </section>
+ <div class="manual">
+  <section class="start">
+   <h2><i data-ic="terminal"></i><span data-text="setup"></span></h2>
+   <p data-text="install"></p>
+   <div class="terminal">
+    <pre><code>npm test
+npm start</code></pre>
+    <button id="copy" type="button"><i data-ic="copy"></i><span id="copy-status" data-text="copy"></span></button>
+   </div>
+   <div class="local-url"><i data-ic="screen"></i><code>http://127.0.0.1:4937</code></div>
+   <p data-text="weights"></p>
+   <div class="paths"><code>docs/agents.md</code> <code>docs/generative.md</code> <code>docs/field-benchmark.md</code></div>
+  </section>
+  <section class="steps">
+   <h2><i data-ic="lab"></i><span data-text="trace"></span></h2>
+   <dl>
+    <dt><span>01</span> Echo · Pip</dt>
+    <dd data-text="choose"></dd>
+    <dt><span>02</span> Mist · Zip · Drift</dt>
+    <dd data-text="trainPart"></dd>
+    <dt><span>03</span> Kip · Echo</dt>
+    <dd data-text="reviewPart"></dd>
+   </dl>
+   <a class="measure" href="/research.html#benchmark"><span data-text="compare"></span><i data-ic="arrow"></i></a>
+   <div class="paths"><code>docs/field-benchmark.md</code></div>
+  </section>
+ </div>
+ <section class="cpu-review" id="cpu" hidden aria-labelledby="cpu-title">
+  <div class="cpu-cap"><span id="cpu-type" class="local">CPU · SmolLM2 135M</span><a id="cpu-raw" href="/cpu-check.json" download="spyrm-cpu-check.json"><i data-ic="download"></i> JSON</a></div>
+  <h2 id="cpu-title" data-text="check_title"></h2>
+  <div class="study-switch"><button type="button" aria-pressed="true" id="study-cpu">CPU · Spyrm / Pythia</button><button type="button" aria-pressed="false" id="study-gpu">Metal · MLX / PyTorch</button><button type="button" aria-pressed="false" id="study-move-cpu">CPU · 0.27 → 0.28</button><button type="button" aria-pressed="false" id="study-move-gpu">Metal · 0.27 → 0.28</button></div>
+  <p data-text="check_explain"></p>
+  <p id="cpu-description" data-text="check_metal" hidden></p>
+  <p class="study-key" data-text="check_median"></p>
+  <div class="cpu-grid" id="cpu-scores">
+   <div class="cpu-head"><span data-text="check_task"></span><span><span id="cpu-name-0"></span> <b id="cpu-version-0"></b></span><span><span id="cpu-name-1"></span> <b id="cpu-version-1"></b></span></div>
+  </div>
+  <div id="cpu-example">
+   <div class="cpu-cap">
+    <span id="cpu-location"></span>
+    <label><span data-text="check_seed"></span>
+     <select id="cpu-seed"><option>42</option><option>91</option><option>137</option></select>
+    </label>
+   </div>
+   <div aria-live="polite" aria-atomic="true">
+    <p id="cpu-prompt" lang="en"></p>
+    <div class="cpu-row"><span data-text="check_expected"></span><code id="cpu-expected"></code></div>
+    <div class="cpu-row"><span id="cpu-line-0"></span><code id="cpu-spyrm"><b></b> <span></span></code></div>
+    <div class="cpu-row"><span id="cpu-line-1"></span><code id="cpu-pythia"><b></b> <span></span></code></div>
+   </div>
+   <div class="cpu-nav">
+    <button id="cpu-previous" type="button" data-label="check_back">←</button>
+    <span id="cpu-count"></span>
+    <button id="cpu-next" type="button" data-label="check_next">→</button>
+    <button id="cpu-next-miss" type="button" data-text="check_miss"></button>
+   </div>
+  </div>
+  <div class="paths"><code id="cpu-ref">docs/short-answers.md</code> <code id="cpu-script">scripts/cpu_check.py</code></div>
+ </section>
+ <section class="sources" id="credits">
+  <h2 data-text="credits"></h2>
+  <p data-text="permissions"></p>
+  <div class="columns">
+   <div>
+    <h3 data-text="languageLab"></h3>
+    <p><a href="https://huggingface.co/datasets/databricks/databricks-dolly-15k" rel="noreferrer">Dolly 15k</a> · Databricks · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a></p>
+    <p><a href="https://github.com/MuseumofModernArt/collection" rel="noreferrer">MoMA</a> · The Museum of Modern Art · CC0</p>
+    <p><a href="https://github.com/openai/grade-school-math" rel="noreferrer">GSM8K</a> · OpenAI · MIT</p>
+    <p><a href="https://huggingface.co/datasets/OpenAssistant/oasst1" rel="noreferrer">OASST1</a> · OpenAssistant · Apache 2.0</p>
+    <p><a href="https://github.com/google-research-datasets/tydiqa" rel="noreferrer">TyDi QA</a> · Clark et al. (2020) · <a href="https://huggingface.co/datasets/google-research-datasets/tydiqa" rel="noreferrer">GoldP</a> · Wikipedia</p>
+    <p><a href="https://hotpotqa.github.io/" rel="noreferrer">HotpotQA</a> · Yang et al. (2018) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></p>
+    <p><a href="https://rajpurkar.github.io/SQuAD-explorer/" rel="noreferrer">SQuAD 2.0</a> · Rajpurkar et al. (2018) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></p>
+    <p><a href="https://github.com/google-research/google-research/tree/master/instruction_following_eval" rel="noreferrer">IFEval</a> · Google Research · <span data-text="evalOnly"></span></p>
+   </div>
+   <div>
+    <h3 data-text="classifiers"></h3>
+ <p><a href="https://huggingface.co/datasets/sonos-nlu-benchmark/snips_built_in_intents" rel="noreferrer">Snips</a> · Sonos NLU Benchmark · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0 1.0</a></p>
+ <p><a href="https://huggingface.co/datasets/PolyAI/banking77" rel="noreferrer">BANKING77</a> · PolyAI, Casanueva et al. (2020) · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></p>
+ <p><a href="https://huggingface.co/datasets/clinc/clinc_oos" rel="noreferrer">CLINC150</a> · Larson et al. (2019) · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a></p>
+
+    <h3 data-text="modelsHeading"></h3>
+    <p><a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct" rel="noreferrer">Qwen2.5 0.5B Instruct</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-4B" rel="noreferrer">Qwen3.5 4B</a> · <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct" rel="noreferrer">SmolLM2 135M</a></p>
+   </div>
+  </div>
+  <h3>Echo Library</h3>
+  <p class="library-notices">
+   <a href="/vendor/WLLAMA-LICENSE.txt">Wllama</a> · <a href="/vendor/LLAMA-LICENSE.txt">llama.cpp</a> ·
+   <a href="/vendor/PDFJS-LICENSE.txt">PDF.js</a> · <a href="/vendor/NOBLE-LICENSE.txt">@noble/hashes</a> ·
+   <a href="/vendor/SAXES-LICENSE.txt">saxes</a> · <a href="/vendor/XMLCHARS-LICENSE.txt">xmlchars</a> ·
+   <a href="/vendor/THREE-LICENSE.txt">Three.js</a>
+  </p>
+  <p class="notices" data-text="notices"></p>
+ </section>
+ <footer><a href="/library">Echo Library</a><a href="/" data-text="lab"></a><a href="/research.html" data-text="languageLab"></a><a href="/playground.html" data-text="title"></a></footer>
+</main>
+</body></html>

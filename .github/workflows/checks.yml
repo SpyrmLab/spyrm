@@ -1,0 +1,58 @@
+name: Lab checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: CPU lab and API
+        run: |
+          npm run doctor
+          npm test
+          npm run --silent results > "$RUNNER_TEMP/results.md"
+          diff -u docs/results.md "$RUNNER_TEMP/results.md"
+      - name: Isolated request tests
+        run: |
+          npm ci --prefix pass --ignore-scripts --no-audit --no-fund
+          npm test --prefix pass
+      - name: Scoring and replay
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 -B scripts/cpu_check.py
+          python3 -B -m unittest discover -s tests -p 'test_*.py'
+      - name: Build and verify portable files
+        run: |
+          npm run offline
+          npm run pack:source
+          npm run release:check
+          unzip -q spyrm-source.zip -d "$RUNNER_TEMP/checked-source"
+          cd "$RUNNER_TEMP/checked-source"
+          node cli.mjs train tools --out "$RUNNER_TEMP/first"
+          node cli.mjs predict "$RUNNER_TEMP/first" "Show me the release notes"
+      - name: Verify the isolated visitor site
+        run: |
+          node broadcast/build.mjs out/website
+          npm run preflight -- out/website

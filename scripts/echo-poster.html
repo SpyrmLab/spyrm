@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Export Echo’s starting pose</title>
+<style>
+body{color:#eff;font:16px system-ui;background:#021727;text-align:center}
+canvas{display:block;max-width:94vw;margin:auto}
+a{color:#baff37}
+</style>
+<!-- Use a local HTTP server for scripts/ and public/ in a clean source checkout. -->
+<canvas></canvas>
+<a download="echo-start.webp">Export the first 3D frame</a>
+<script type="module">
+import {drawEcho} from '../public/echo-render.mjs'
+const canvas=document.querySelector('canvas'),link=document.querySelector('a')
+const view=drawEcho(canvas,visible=>{
+  if(!visible)return
+  const data=canvas.toDataURL('image/webp',.97)
+  if(!data.startsWith('data:image/webp'))throw Error('Use a browser with WebP export.')
+  link.href=data
+  requestAnimationFrame(()=>view.fit(0))
+})
+if(!view)throw Error('A WebGL 2 context is required.')
+view.fit(620)
+</script>
+</html>

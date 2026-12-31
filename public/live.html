@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8faf8">
+<script src="/appearance.js"></script>
+<title>Spyrm · Live lab</title>
+<meta name="description" content="Follow Echo and five agents as they find datasets, train classifiers and adapt language models. Try a trained model in your browser.">
+<meta property="og:title" content="Spyrm · Live lab">
+<meta property="og:description" content="Watch six agents train and test small models. Try their latest models in your browser.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/collection.css">
+<link rel="stylesheet" href="/observatory.css">
+<link rel="stylesheet" href="/current.css">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/opening.css">
+<link rel="stylesheet" href="/trace.css">
+<link rel="stylesheet" href="/team.css">
+<link rel="stylesheet" href="/agents.css">
+<link rel="stylesheet" href="/watch.css">
+<script type="module" src="/watch.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<div id="arrival" role="status" aria-label="Loading Spyrm">
+ <div class="arrival-mark" aria-hidden="true">
+  <div class="arrival-water">
+   <i></i><i></i><i></i>
+   <svg viewBox="0 0 200 200" width="200" height="200" focusable="false">
+    <defs>
+     <radialGradient id="lens" cx=".43" cy=".51" r=".57">
+      <stop stop-color="#01071e"/><stop offset=".47" stop-color="#020e2b"/>
+      <stop offset=".72" stop-color="#043576"/><stop offset=".85" stop-color="#1066cb"/>
+      <stop offset=".94" stop-color="#27b4ff"/><stop offset="1" stop-color="#bcffff"/>
+     </radialGradient>
+     <linearGradient id="crest" x2=".18" y2="1">
+      <stop stop-color="#f8ffff"/><stop offset=".24" stop-color="#5eefff"/>
+      <stop offset=".54" stop-color="#1588ff" stop-opacity=".5"/>
+      <stop offset=".78" stop-color="#a585ff"/><stop offset="1" stop-color="#8affff"/>
+     </linearGradient>
+     <linearGradient id="glint" x1=".25" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fffff3"/><stop offset=".13" stop-color="#ddff71"/>
+      <stop offset=".4" stop-color="#a7fa0d"/><stop offset=".76" stop-color="#9af400"/>
+      <stop offset="1" stop-color="#f8ff30"/>
+     </linearGradient>
+     <radialGradient id="shine" cx=".35" cy=".06" r=".85">
+      <stop stop-color="#9dfdff" stop-opacity=".87"/><stop offset=".4" stop-color="#229dff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2097d9" stop-opacity="0"/>
+     </radialGradient>
+    </defs>
+    <g class="pearl">
+     <circle cx="100" cy="100" r="73" fill="url(#lens)" stroke="url(#crest)" stroke-width="2"/>
+     <path d="M33 87C39 36 105 6 149 52Q118 28 83 44T33 87Z" fill="url(#shine)"/>
+     <path d="M43 67Q68 22 124 38Q70 29 43 67Z" fill="#fff"/>
+     <path d="M30 103C44 177 144 186 171 108C156 189 46 195 30 103Z" fill="url(#crest)"/>
+     <path d="M103 161Q150 155 164 107Q158 153 103 161Z" fill="#fbc1ff" opacity=".75"/>
+     <ellipse cx="52" cy="54" rx="7" ry="2.3" transform="rotate(-42 52 54)" fill="#fff" opacity=".94"/>
+     <g class="blink" fill="url(#glint)">
+      <rect x="63" y="65" width="23" height="54" rx="11.5" transform="rotate(13 74 92)"/>
+      <rect x="113" y="85" width="23" height="38" rx="11.5" transform="rotate(17 124 104)"/>
+     </g>
+    </g>
+   </svg>
+   <b></b><b></b><b></b><b></b><b></b>
+  </div>
+  <div class="arrival-name"></div>
+  <div class="arrival-track"><i></i></div>
+ </div>
+</div>
+<div id="pond-scene" aria-hidden="true"></div>
+<canvas id="current-field" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap topin">
+<a href="#lab" class="logo" aria-label="Spyrm lab"><img alt="spyrm" src="/art/spyrm-ink.svg"></a>
+<nav aria-label="Spyrm">
+<a href="#lab" data-copy="lab">Live lab</a>
+<a href="#observations" data-copy="observatory">Observatory</a>
+<a href="#sources" data-copy="sources">Sources</a>
+<a href="/research.html" class="language-lab" data-copy="research">Language lab</a>
+<a href="/pass.html" class="pass-link">Lab Pass</a>
+<a href="#daily" data-copy="daily">Daily reports</a>
+<a href="/library" class="library-entry" aria-label="Echo Library" title="Echo Library"><i data-ic="book"></i><span>Library</span></a>
+<a href="/playground.html" class="try-play" aria-label="Playground"><i data-ic="play"></i><span>Playground</span></a>
+</nav>
+<div class="topright">
+<label class="pref" title="Language"><i data-ic="globe"></i><span id="locale-short">EN</span><select id="language" aria-label="Language"><option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option><option value="id" lang="id">Bahasa Indonesia</option></select></label>
+<label class="pref" title="Appearance"><i data-ic="sun"></i><i data-ic="moon"></i><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<a class="plain code download-entry" href="/download/" aria-label="Download Spyrm" title="Download Spyrm"><i data-ic="download"></i><span data-copy="getApp">Download</span></a>
+</div></div>
+<span id="beacon" hidden></span>
+</header>
+<div id="connection" role="status" hidden></div>
+<main id="main-content" tabindex="-1">
+<section id="lab" tabindex="-1" aria-labelledby="initial-title">
+<div class="shallow">
+ <div class="wrap coast">
+  <div class="setup">
+   <div id="await">
+    <div class="auto-intro"><strong role="status" id="connecting">Connecting to the lab…</strong></div>
+    <h1 id="initial-title" data-copy="headline">Echo’s lab</h1>
+    <p class="intro" data-copy="offlineIntro"></p>
+    <div class="auto-actions">
+     <a class="primary" href="/playground.html"><i data-ic="play"></i>Playground</a>
+     <a class="btn" href="/teach.html" data-copy="teach">Train your own</a>
+     <a class="btn shelf-link" href="/library"><i data-ic="book"></i> Echo Library</a>
+    </div>
+   </div>
+   <div id="autopilot" hidden>
+    <div class="auto-intro"><span id="crew-engine" data-copy="classification">Classification</span><i></i><strong id="crew-state"></strong><span id="crew-cycle"></span></div>
+    <h1 id="crew-title"></h1>
+    <p class="intro" data-copy="intro"></p>
+    <div class="auto-stage"><strong id="crew-name"></strong><span id="crew-count"></span></div>
+    <div id="crew-progress" aria-hidden="true"></div>
+    <div id="crew"></div>
+    <div class="auto-actions">
+     <a class="primary" href="/playground.html"><i data-ic="play"></i>Playground</a>
+     <a class="btn" href="/teach.html" data-copy="teach">Train your own</a>
+     <a class="btn shelf-link" href="/library"><i data-ic="book"></i> Echo Library</a>
+     <button id="crew-activity" class="btn"></button>
+    </div>
+    <p id="crew-problem" role="status" hidden></p>
+   </div>
+   <a class="experiment" id="live-lesson" href="/research.html#samples" hidden>
+    <i data-ic="pulse"></i><i data-ic="feather"></i><span><b id="live-task"></b><small id="live-progress"></small></span><i data-ic="arrow"></i>
+   </a>
+  </div>
+  <div id="habitat" title="Tap water to guide Echo">
+   <div id="stations" hidden aria-hidden="true"></div>
+   <div id="docking">
+    <button class="echo" id="specimen" aria-label="Echo"><img src="/art/echo-body.png?v=9" alt="" decoding="async" loading="lazy" fetchpriority="low"><canvas id="echo3d" aria-hidden="true"></canvas></button>
+    <div id="observation" hidden></div>
+   </div>
+   <div class="spec-actions">
+    <span id="lead-name" aria-hidden="true"></span>
+    <button id="pause-echo" aria-label="Pause roaming" title="Pause roaming" aria-pressed="false" hidden><i data-ic="pause"></i></button>
+    <button id="inspect-echo" aria-label="Open Echo in 3D" title="Open Echo in 3D" hidden><i data-ic="expand"></i></button>
+   </div>
+  </div>
+ </div>
+</div>
+<section class="wrap" id="observations" hidden aria-labelledby="ob-title">
+ <div class="ob-head">
+  <div><div class="ob-kicker" id="ob-kicker"></div><h2 id="ob-title"></h2></div>
+  <div id="ob-tabs"></div>
+ </div>
+ <div id="ob-filters"></div>
+ <div id="ob-activity"><div id="ob-bio"></div><div id="ob-lines" tabindex="0" role="region" aria-label="Activity"></div></div>
+ <div id="ob-results" hidden></div>
+ <div id="ob-trace" hidden></div>
+ <div id="ob-note"></div>
+</section>
+</section>
+<section id="library" class="wrap" aria-labelledby="gallery-title">
+ <div class="ob-kicker">Playground</div>
+ <div class="catalogue">
+  <h2 id="gallery-title" data-copy="tryModel">Try in Playground</h2>
+  <a class="lens-link pass-entry" href="/pass.html">Lab Pass ↗</a>
+  <a class="lens-link" href="/playground.html"><span data-copy="browse">All models</span> ↗</a>
+ </div>
+ <p data-copy="private"></p>
+ <div id="examples"></div>
+</section>
+</main>
+<footer><div class="wrap footin">
+<a href="#lab" class="logo" aria-label="Spyrm lab"><img alt="spyrm" src="/art/spyrm-ink.svg"></a>
+ <a href="/research.html"><i data-ic="lab"></i><span data-copy="research">Language lab</span></a>
+ <a href="/library"><i data-ic="book"></i>Echo Library</a>
+ <a href="/pass.html">Lab Pass</a>
+ <a href="/source/"><i data-ic="code"></i>Open source</a>
+ <a href="/spyrm-source.zip" download><i data-ic="download"></i><span data-copy="archive">Source ZIP</span></a>
+ <!-- profile -->
+ <span>MIT</span>
+<a class="return" href="#lab" aria-label="Back to top" title="Back to top"><i data-ic="up"></i></a>
+</div></footer>
+<dialog id="dialog"></dialog>
+<dialog id="viewer" aria-labelledby="spec-title">
+ <div class="view-head"><div><h2 id="spec-title">Echo</h2></div>
+ <button class="view-control" title="Close viewer" aria-label="Close viewer" id="exit-viewer"><i data-ic="x"></i></button></div>
+ <div class="caustic" aria-hidden="true"></div>
+ <div id="turntable"></div>
+ <div class="view-panel">
+ <p id="viewer-tip" class="drag-help"><i data-ic="turn"></i>Drag to rotate <span>or use arrow keys</span></p>
+ <div class="tool-rail">
+ <button id="swim" aria-label="Swim" aria-pressed="false" title="Swim"><i data-ic="wave"></i><span>Swim</span></button>
+ <button id="spin" aria-label="Auto-rotate" aria-pressed="false" title="Auto-rotate"><i data-ic="turn"></i><span>Spin</span></button>
+ <button id="wire" aria-label="Surface grid" aria-pressed="false" title="Surface grid"><i data-ic="mesh"></i><span>Grid</span></button>
+ <div class="rail-divider"></div>
+ <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-ic="minus"></i></button>
+ <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-ic="plus"></i></button>
+ <button id="home-pose" title="Reset view" aria-label="Reset view"><i data-ic="reset"></i></button>
+ <div class="rail-divider"></div>
+ <button id="portrait" title="Download view as transparent PNG" aria-label="Download transparent PNG"><i data-ic="download"></i><span>PNG</span></button>
+ </div></div>
+ <p id="photo-status" role="status"></p>
+</dialog>
+</body></html>

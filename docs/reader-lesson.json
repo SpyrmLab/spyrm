@@ -1,0 +1,1241 @@
+{
+  "version": "0.27.0",
+  "data": {
+    "revision": "da78f23f9119363459acbaf46bf89426ff26c259",
+    "train": "8139944554bcd89f6c4b167b93c9a63ec44a6d97b8caebe049061f78fcc0e786",
+    "validation": "38760fbfc8fa4d0765026d56cfbb65a39231ad8cf5afef40f9c962a26bd3f94d"
+  },
+  "training": [
+    {
+      "recipe": "random",
+      "trainRows": 360,
+      "validationRows": 48,
+      "baseLoss": 0.5674445347197823,
+      "validationLoss": 0.36706528254257365,
+      "bestEpoch": 3,
+      "parameters": 270336,
+      "steps": 270,
+      "seconds": 87.5582652919984,
+      "inputs": {
+        "train": "21f92121207f1b0978ac83e229128a78cb3f47e3d61b61f564c844fdc7536114",
+        "validation": "758c41e899f9df87ba6ab4a2ac3757d72466acae26b8c3cbeec57cd4c5cbfec8"
+      },
+      "weights": "c2e4b184e7c1212a58fccf3826212c1657ce61103b97b26b419f371f44668588"
+    },
+    {
+      "recipe": "neighbors",
+      "trainRows": 1152,
+      "validationRows": 48,
+      "baseLoss": 0.5837031312917164,
+      "validationLoss": 0.34073974696390025,
+      "bestEpoch": 1,
+      "parameters": 315392,
+      "steps": 864,
+      "seconds": 315.8926225419855,
+      "inputs": {
+        "train": "2bfe5cf2a4ee55298f122128cce8d41ea8f1035943370ca183df823bbf6f6fbb",
+        "validation": "2be490576012eaa1072c0b27444b60e2f926b3baf6cc3b3006791e3da7d71cf4"
+      },
+      "weights": "3d72355e95ef7a64456e7b4179748888866ff56bd1aa19c6004e76250cd4bbf0"
+    },
+    {
+      "recipe": "balanced",
+      "trainRows": 2496,
+      "validationRows": 96,
+      "baseLoss": 0.9396688457415908,
+      "validationLoss": 0.2803303955596303,
+      "bestEpoch": 1,
+      "parameters": 360448,
+      "steps": 1248,
+      "seconds": 590.8402287919889,
+      "inputs": {
+        "train": "d1b24ab62f73208ec8fd6d18de14a884d3ecfd28efa76537da6625a1f10bdcb2",
+        "validation": "163c4c8a7d2f8cf21ef65ae40d0dbde77a064193bbafdc299b27171e774f0c17"
+      },
+      "weights": "03f2d1ed52a399651971d724f945e081437cdc2d6d1b67d4ec53f2eb217a2443"
+    },
+    {
+      "recipe": "mixed",
+      "trainRows": 1920,
+      "validationRows": 63,
+      "baseLoss": 0.6271677946214969,
+      "validationLoss": 0.308605966355019,
+      "bestEpoch": 1,
+      "parameters": 360448,
+      "steps": 480,
+      "seconds": 244.96089141600532,
+      "inputs": {
+        "train": "be20178fc19cc022b227040e2ad5fb2d3b832ee5b968787d1674c6097c80d132",
+        "validation": "77a34f72a6719cb443d5a4d59143a10a819828a30f39948e6f58ee28895151d4"
+      },
+      "weights": "9863afba3e3f1fdf96ca9fd95bead6e1c7a145538a6212377afa5167fdba3e27"
+    }
+  ],
+  "initial": [
+    {
+      "id": "smol135",
+      "digest": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 24,
+          "located": 20,
+          "displayed": 4,
+          "span": 1,
+          "exact": 1
+        },
+        "id": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 5,
+          "span": 5,
+          "exact": 0
+        },
+        "ko": {
+          "questions": 24,
+          "located": 16,
+          "displayed": 6,
+          "span": 1,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 24,
+          "located": 20,
+          "displayed": 19,
+          "span": 12,
+          "exact": 10
+        },
+        "id": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 19,
+          "span": 8,
+          "exact": 8
+        },
+        "ko": {
+          "questions": 24,
+          "located": 16,
+          "displayed": 20,
+          "span": 2,
+          "exact": 2
+        }
+      }
+    }
+  ],
+  "selection": {
+    "base": {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 21,
+          "span": 11,
+          "exact": 10
+        },
+        "id": {
+          "questions": 24,
+          "located": 23,
+          "displayed": 20,
+          "span": 8,
+          "exact": 7
+        },
+        "ko": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 21,
+          "span": 4,
+          "exact": 3
+        }
+      }
+    },
+    "random": {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 20,
+          "span": 15,
+          "exact": 12
+        },
+        "id": {
+          "questions": 24,
+          "located": 23,
+          "displayed": 20,
+          "span": 8,
+          "exact": 7
+        },
+        "ko": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 21,
+          "span": 6,
+          "exact": 5
+        }
+      }
+    },
+    "neighbors": {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 22,
+          "span": 13,
+          "exact": 11
+        },
+        "id": {
+          "questions": 24,
+          "located": 23,
+          "displayed": 21,
+          "span": 11,
+          "exact": 8
+        },
+        "ko": {
+          "questions": 24,
+          "located": 22,
+          "displayed": 23,
+          "span": 7,
+          "exact": 5
+        }
+      }
+    }
+  },
+  "pairedOrder": [
+    "neither",
+    "baseOnly",
+    "trainedOnly",
+    "both"
+  ],
+  "confirmation": {
+    "chat": {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 32,
+          "located": 29,
+          "displayed": 25,
+          "span": 13,
+          "exact": 11
+        },
+        "id": {
+          "questions": 32,
+          "located": 26,
+          "displayed": 24,
+          "span": 11,
+          "exact": 10
+        },
+        "ko": {
+          "questions": 32,
+          "located": 28,
+          "displayed": 26,
+          "span": 6,
+          "exact": 4
+        }
+      }
+    },
+    "trained": {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 32,
+          "located": 29,
+          "displayed": 31,
+          "span": 18,
+          "exact": 15
+        },
+        "id": {
+          "questions": 32,
+          "located": 26,
+          "displayed": 26,
+          "span": 15,
+          "exact": 13
+        },
+        "ko": {
+          "questions": 32,
+          "located": 28,
+          "displayed": 29,
+          "span": 13,
+          "exact": 7
+        }
+      }
+    },
+    "paired": {
+      "en": {
+        "questions": 32,
+        "withExcerpts": 32,
+        "exact": [
+          16,
+          1,
+          5,
+          10
+        ],
+        "span": [
+          12,
+          2,
+          7,
+          11
+        ],
+        "displayed": [
+          1,
+          0,
+          6,
+          25
+        ]
+      },
+      "id": {
+        "questions": 32,
+        "withExcerpts": 28,
+        "exact": [
+          17,
+          2,
+          5,
+          8
+        ],
+        "span": [
+          16,
+          1,
+          5,
+          10
+        ],
+        "displayed": [
+          4,
+          2,
+          4,
+          22
+        ]
+      },
+      "ko": {
+        "questions": 32,
+        "withExcerpts": 32,
+        "exact": [
+          23,
+          2,
+          5,
+          2
+        ],
+        "span": [
+          17,
+          2,
+          9,
+          4
+        ],
+        "displayed": [
+          1,
+          2,
+          5,
+          24
+        ]
+      }
+    }
+  },
+  "removed": {
+    "chat": {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 32,
+          "located": 0,
+          "displayed": 11,
+          "span": 0,
+          "exact": 0
+        },
+        "id": {
+          "questions": 32,
+          "located": 0,
+          "displayed": 6,
+          "span": 0,
+          "exact": 0
+        },
+        "ko": {
+          "questions": 32,
+          "located": 0,
+          "displayed": 15,
+          "span": 0,
+          "exact": 0
+        }
+      }
+    },
+    "trained": {
+      "id": "qwen05",
+      "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "backend": "WebGPU",
+      "byLanguage": {
+        "en": {
+          "questions": 32,
+          "located": 0,
+          "displayed": 11,
+          "span": 0,
+          "exact": 0
+        },
+        "id": {
+          "questions": 32,
+          "located": 0,
+          "displayed": 9,
+          "span": 0,
+          "exact": 0
+        },
+        "ko": {
+          "questions": 32,
+          "located": 0,
+          "displayed": 18,
+          "span": 0,
+          "exact": 0
+        }
+      }
+    },
+    "paired": {
+      "en": {
+        "questions": 32,
+        "withExcerpts": 25,
+        "exact": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "span": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "displayed": [
+          18,
+          3,
+          3,
+          8
+        ]
+      },
+      "id": {
+        "questions": 32,
+        "withExcerpts": 11,
+        "exact": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "span": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "displayed": [
+          23,
+          0,
+          3,
+          6
+        ]
+      },
+      "ko": {
+        "questions": 32,
+        "withExcerpts": 23,
+        "exact": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "span": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "displayed": [
+          12,
+          2,
+          5,
+          13
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "balanced": {
+      "full": {
+        "chat": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 29,
+              "displayed": 25,
+              "span": 13,
+              "exact": 11
+            },
+            "id": {
+              "questions": 32,
+              "located": 26,
+              "displayed": 24,
+              "span": 11,
+              "exact": 10
+            },
+            "ko": {
+              "questions": 32,
+              "located": 28,
+              "displayed": 26,
+              "span": 6,
+              "exact": 4
+            }
+          }
+        },
+        "trained": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 29,
+              "displayed": 24,
+              "span": 14,
+              "exact": 10
+            },
+            "id": {
+              "questions": 32,
+              "located": 26,
+              "displayed": 20,
+              "span": 15,
+              "exact": 14
+            },
+            "ko": {
+              "questions": 32,
+              "located": 28,
+              "displayed": 19,
+              "span": 11,
+              "exact": 4
+            }
+          }
+        },
+        "paired": {
+          "en": {
+            "questions": 32,
+            "withExcerpts": 32,
+            "exact": [
+              19,
+              3,
+              2,
+              8
+            ],
+            "span": [
+              16,
+              2,
+              3,
+              11
+            ],
+            "displayed": [
+              3,
+              5,
+              4,
+              20
+            ]
+          },
+          "id": {
+            "questions": 32,
+            "withExcerpts": 28,
+            "exact": [
+              17,
+              1,
+              5,
+              9
+            ],
+            "span": [
+              16,
+              1,
+              5,
+              10
+            ],
+            "displayed": [
+              5,
+              7,
+              3,
+              17
+            ]
+          },
+          "ko": {
+            "questions": 32,
+            "withExcerpts": 32,
+            "exact": [
+              25,
+              3,
+              3,
+              1
+            ],
+            "span": [
+              18,
+              3,
+              8,
+              3
+            ],
+            "displayed": [
+              4,
+              9,
+              2,
+              17
+            ]
+          }
+        }
+      },
+      "removed": {
+        "chat": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 11,
+              "span": 0,
+              "exact": 0
+            },
+            "id": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 6,
+              "span": 0,
+              "exact": 0
+            },
+            "ko": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 15,
+              "span": 0,
+              "exact": 0
+            }
+          }
+        },
+        "trained": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 0,
+              "span": 0,
+              "exact": 0
+            },
+            "id": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 0,
+              "span": 0,
+              "exact": 0
+            },
+            "ko": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 4,
+              "span": 0,
+              "exact": 0
+            }
+          }
+        },
+        "paired": {
+          "en": {
+            "questions": 32,
+            "withExcerpts": 25,
+            "exact": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "span": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "displayed": [
+              21,
+              11,
+              0,
+              0
+            ]
+          },
+          "id": {
+            "questions": 32,
+            "withExcerpts": 11,
+            "exact": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "span": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "displayed": [
+              26,
+              6,
+              0,
+              0
+            ]
+          },
+          "ko": {
+            "questions": 32,
+            "withExcerpts": 23,
+            "exact": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "span": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "displayed": [
+              17,
+              11,
+              0,
+              4
+            ]
+          }
+        }
+      }
+    },
+    "mixed": {
+      "full": {
+        "chat": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 29,
+              "displayed": 25,
+              "span": 13,
+              "exact": 11
+            },
+            "id": {
+              "questions": 32,
+              "located": 26,
+              "displayed": 24,
+              "span": 11,
+              "exact": 10
+            },
+            "ko": {
+              "questions": 32,
+              "located": 28,
+              "displayed": 26,
+              "span": 6,
+              "exact": 4
+            }
+          }
+        },
+        "trained": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 29,
+              "displayed": 26,
+              "span": 18,
+              "exact": 13
+            },
+            "id": {
+              "questions": 32,
+              "located": 26,
+              "displayed": 21,
+              "span": 14,
+              "exact": 13
+            },
+            "ko": {
+              "questions": 32,
+              "located": 28,
+              "displayed": 20,
+              "span": 10,
+              "exact": 4
+            }
+          }
+        },
+        "paired": {
+          "en": {
+            "questions": 32,
+            "withExcerpts": 32,
+            "exact": [
+              16,
+              3,
+              5,
+              8
+            ],
+            "span": [
+              13,
+              1,
+              6,
+              12
+            ],
+            "displayed": [
+              3,
+              3,
+              4,
+              22
+            ]
+          },
+          "id": {
+            "questions": 32,
+            "withExcerpts": 28,
+            "exact": [
+              18,
+              1,
+              4,
+              9
+            ],
+            "span": [
+              17,
+              1,
+              4,
+              10
+            ],
+            "displayed": [
+              4,
+              7,
+              4,
+              17
+            ]
+          },
+          "ko": {
+            "questions": 32,
+            "withExcerpts": 32,
+            "exact": [
+              26,
+              2,
+              2,
+              2
+            ],
+            "span": [
+              21,
+              1,
+              5,
+              5
+            ],
+            "displayed": [
+              5,
+              7,
+              1,
+              19
+            ]
+          }
+        }
+      },
+      "removed": {
+        "chat": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 11,
+              "span": 0,
+              "exact": 0
+            },
+            "id": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 6,
+              "span": 0,
+              "exact": 0
+            },
+            "ko": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 15,
+              "span": 0,
+              "exact": 0
+            }
+          }
+        },
+        "trained": {
+          "id": "qwen05",
+          "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "backend": "WebGPU",
+          "byLanguage": {
+            "en": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 1,
+              "span": 0,
+              "exact": 0
+            },
+            "id": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 2,
+              "span": 0,
+              "exact": 0
+            },
+            "ko": {
+              "questions": 32,
+              "located": 0,
+              "displayed": 6,
+              "span": 0,
+              "exact": 0
+            }
+          }
+        },
+        "paired": {
+          "en": {
+            "questions": 32,
+            "withExcerpts": 25,
+            "exact": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "span": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "displayed": [
+              21,
+              10,
+              0,
+              1
+            ]
+          },
+          "id": {
+            "questions": 32,
+            "withExcerpts": 11,
+            "exact": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "span": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "displayed": [
+              26,
+              4,
+              0,
+              2
+            ]
+          },
+          "ko": {
+            "questions": 32,
+            "withExcerpts": 23,
+            "exact": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "span": [
+              32,
+              0,
+              0,
+              0
+            ],
+            "displayed": [
+              17,
+              9,
+              0,
+              6
+            ]
+          }
+        }
+      }
+    }
+  },
+  "chosen": "balanced",
+  "holdout": {
+    "full": {
+      "chat": {
+        "id": "qwen05",
+        "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "backend": "WebGPU",
+        "byLanguage": {
+          "en": {
+            "questions": 32,
+            "located": 29,
+            "displayed": 21,
+            "span": 13,
+            "exact": 9
+          },
+          "id": {
+            "questions": 32,
+            "located": 28,
+            "displayed": 25,
+            "span": 12,
+            "exact": 12
+          },
+          "ko": {
+            "questions": 32,
+            "located": 25,
+            "displayed": 23,
+            "span": 9,
+            "exact": 9
+          }
+        }
+      },
+      "trained": {
+        "id": "qwen05",
+        "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "backend": "WebGPU",
+        "byLanguage": {
+          "en": {
+            "questions": 32,
+            "located": 29,
+            "displayed": 23,
+            "span": 14,
+            "exact": 10
+          },
+          "id": {
+            "questions": 32,
+            "located": 28,
+            "displayed": 20,
+            "span": 11,
+            "exact": 7
+          },
+          "ko": {
+            "questions": 32,
+            "located": 25,
+            "displayed": 12,
+            "span": 7,
+            "exact": 4
+          }
+        }
+      },
+      "paired": {
+        "en": {
+          "questions": 32,
+          "withExcerpts": 32,
+          "exact": [
+            21,
+            1,
+            2,
+            8
+          ],
+          "span": [
+            17,
+            1,
+            2,
+            12
+          ],
+          "displayed": [
+            8,
+            1,
+            3,
+            20
+          ]
+        },
+        "id": {
+          "questions": 32,
+          "withExcerpts": 29,
+          "exact": [
+            17,
+            8,
+            3,
+            4
+          ],
+          "span": [
+            15,
+            6,
+            5,
+            6
+          ],
+          "displayed": [
+            6,
+            6,
+            1,
+            19
+          ]
+        },
+        "ko": {
+          "questions": 32,
+          "withExcerpts": 30,
+          "exact": [
+            21,
+            7,
+            2,
+            2
+          ],
+          "span": [
+            19,
+            6,
+            4,
+            3
+          ],
+          "displayed": [
+            9,
+            11,
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "removed": {
+      "chat": {
+        "id": "qwen05",
+        "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "backend": "WebGPU",
+        "byLanguage": {
+          "en": {
+            "questions": 32,
+            "located": 0,
+            "displayed": 5,
+            "span": 0,
+            "exact": 0
+          },
+          "id": {
+            "questions": 32,
+            "located": 0,
+            "displayed": 13,
+            "span": 0,
+            "exact": 0
+          },
+          "ko": {
+            "questions": 32,
+            "located": 0,
+            "displayed": 16,
+            "span": 0,
+            "exact": 0
+          }
+        }
+      },
+      "trained": {
+        "id": "qwen05",
+        "digest": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "backend": "WebGPU",
+        "byLanguage": {
+          "en": {
+            "questions": 32,
+            "located": 0,
+            "displayed": 1,
+            "span": 0,
+            "exact": 0
+          },
+          "id": {
+            "questions": 32,
+            "located": 0,
+            "displayed": 3,
+            "span": 0,
+            "exact": 0
+          },
+          "ko": {
+            "questions": 32,
+            "located": 0,
+            "displayed": 2,
+            "span": 0,
+            "exact": 0
+          }
+        }
+      },
+      "paired": {
+        "en": {
+          "questions": 32,
+          "withExcerpts": 17,
+          "exact": [
+            32,
+            0,
+            0,
+            0
+          ],
+          "span": [
+            32,
+            0,
+            0,
+            0
+          ],
+          "displayed": [
+            27,
+            4,
+            0,
+            1
+          ]
+        },
+        "id": {
+          "questions": 32,
+          "withExcerpts": 16,
+          "exact": [
+            32,
+            0,
+            0,
+            0
+          ],
+          "span": [
+            32,
+            0,
+            0,
+            0
+          ],
+          "displayed": [
+            19,
+            10,
+            0,
+            3
+          ]
+        },
+        "ko": {
+          "questions": 32,
+          "withExcerpts": 25,
+          "exact": [
+            32,
+            0,
+            0,
+            0
+          ],
+          "span": [
+            32,
+            0,
+            0,
+            0
+          ],
+          "displayed": [
+            16,
+            14,
+            0,
+            2
+          ]
+        }
+      }
+    }
+  }
+}

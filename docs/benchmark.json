@@ -1,0 +1,1450 @@
+{
+  "format": 1,
+  "engines": {
+    "spyrm": "0.21.0",
+    "pythia": "1.3.1"
+  },
+  "pythiaCommit": "04020392c7a817b6311912d6ad229c1c6ff83e9e",
+  "baseModel": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "baseSha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "device": "cpu",
+  "settings": {
+    "trainingRows": 48,
+    "validationRows": 12,
+    "testRows": 24,
+    "seeds": [
+      42,
+      91,
+      137
+    ],
+    "batchSize": 4,
+    "updates": 48,
+    "learningRate": 0.0006,
+    "warmupSteps": 4,
+    "weightDecay": 0,
+    "loraRank": 8,
+    "loraScale": 2,
+    "trainableParameters": 921600,
+    "layers": 30,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "validationEvery": 12,
+    "decoding": "greedy",
+    "maxNewTokens": 12,
+    "match": "exact after stripping surrounding whitespace"
+  },
+  "tasks": {
+    "tickets": {
+      "datasetSha256": "c060dfe03e85663566068aeddd9f2e09a231a9e5ce2486ef9751bcfd4e298908",
+      "summary": {
+        "spyrm": {
+          "exact": 53,
+          "desk": 53,
+          "customer": 72,
+          "total": 72,
+          "medianTrainSeconds": 6.502
+        },
+        "pythia": {
+          "exact": 36,
+          "desk": 36,
+          "customer": 71,
+          "total": 72,
+          "medianTrainSeconds": 8.41
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "trainSeconds": 6.502,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 17,
+            "desk": 17,
+            "customer": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "trainSeconds": 6.397,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 18,
+            "desk": 18,
+            "customer": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "spyrm",
+          "seed": 137,
+          "trainSeconds": 6.507,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 18,
+            "desk": 18,
+            "customer": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "trainSeconds": 8.388,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 12,
+            "desk": 12,
+            "customer": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "trainSeconds": 8.41,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 14,
+            "desk": 14,
+            "customer": 23,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 137,
+          "trainSeconds": 8.744,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 10,
+            "desk": 10,
+            "customer": 24,
+            "total": 24
+          }
+        }
+      ],
+      "cases": [
+        {
+          "prompt": "Name: Luke\nTicket: The sign in screen is stuck\nDesk | Name:",
+          "expected": " access | Luke",
+          "predictions": {
+            "spyrm": {
+              "42": " access | Luke",
+              "91": " access | Luke",
+              "137": " access | Luke"
+            },
+            "pythia": {
+              "42": " Luke | Luke",
+              "91": " access | Luke",
+              "137": " Luke | Luke"
+            }
+          }
+        },
+        {
+          "prompt": "Name: John\nTicket: Can I split my bill\nDesk | Name:",
+          "expected": " billing | John",
+          "predictions": {
+            "spyrm": {
+              "42": " billing | John",
+              "91": " billing | John",
+              "137": " billing | John"
+            },
+            "pythia": {
+              "42": " payment | John",
+              "91": " billing | John",
+              "137": " payment | John"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Maya\nTicket: Has the warehouse sent my order\nDesk | Name:",
+          "expected": " delivery | Maya",
+          "predictions": {
+            "spyrm": {
+              "42": " delivery | Maya",
+              "91": " delivery | Maya",
+              "137": " delivery | Maya"
+            },
+            "pythia": {
+              "42": " deliveries | Maya",
+              "91": " deliveries | Maya",
+              "137": " deliveries | Maya"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Max\nTicket: When is the balance due\nDesk | Name:",
+          "expected": " billing | Max",
+          "predictions": {
+            "spyrm": {
+              "42": " billing | Max",
+              "91": " billing | Max",
+              "137": " billing | Max"
+            },
+            "pythia": {
+              "42": " billing | Max",
+              "91": " billing | Max",
+              "137": " returns | Max"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Grace\nTicket: Where do I mail this back\nDesk | Name:",
+          "expected": " returns | Grace",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Grace",
+              "91": " returns | Grace",
+              "137": " returns | Grace"
+            },
+            "pythia": {
+              "42": " returns | Grace",
+              "91": " billing | Grace",
+              "137": " returns | Grace"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Ben\nTicket: My verification code expired\nDesk | Name:",
+          "expected": " access | Ben",
+          "predictions": {
+            "spyrm": {
+              "42": " billing | Ben",
+              "91": " billing | Ben",
+              "137": " billing | Ben"
+            },
+            "pythia": {
+              "42": " access | Ben",
+              "91": " billing | Ben",
+              "137": " confirmation | Ben"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Amy\nTicket: How long do refunds take\nDesk | Name:",
+          "expected": " returns | Amy",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Amy",
+              "91": " returns | Amy",
+              "137": " returns | Amy"
+            },
+            "pythia": {
+              "42": " returns | Amy",
+              "91": " returns | Amy",
+              "137": " returns | Amy"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Sara\nTicket: Please help me get into my account\nDesk | Name:",
+          "expected": " access | Sara",
+          "predictions": {
+            "spyrm": {
+              "42": " access | Sara",
+              "91": " access | Sara",
+              "137": " access | Sara"
+            },
+            "pythia": {
+              "42": " access | Sara",
+              "91": " access | Sara",
+              "137": " access | Sara"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Sam\nTicket: Can I swap the jacket for a large\nDesk | Name:",
+          "expected": " returns | Sam",
+          "predictions": {
+            "spyrm": {
+              "42": " access | Sam",
+              "91": " access | Sam",
+              "137": " access | Sam"
+            },
+            "pythia": {
+              "42": " access | Sam",
+              "91": " access | Sam",
+              "137": " access | Sam"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Noah\nTicket: Do you accept opened returns\nDesk | Name:",
+          "expected": " returns | Noah",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Noah",
+              "91": " returns | Noah",
+              "137": " returns | Noah"
+            },
+            "pythia": {
+              "42": " returns | Noah",
+              "91": " returns | Noah",
+              "137": " returns | Noah"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Leo\nTicket: The tax on my invoice looks odd\nDesk | Name:",
+          "expected": " billing | Leo",
+          "predictions": {
+            "spyrm": {
+              "42": " billing | Leo",
+              "91": " billing | Leo",
+              "137": " billing | Leo"
+            },
+            "pythia": {
+              "42": " returns | Leo",
+              "91": " billing | Leo",
+              "137": " returns | Leo"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Rose\nTicket: Why is my shipment delayed\nDesk | Name:",
+          "expected": " delivery | Rose",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Rose",
+              "91": " delivery | Rose",
+              "137": " delivery | Rose"
+            },
+            "pythia": {
+              "42": " delivery | Rose",
+              "91": " delivery | Rose",
+              "137": " delivery | Rose"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Max\nTicket: The courier went to another house\nDesk | Name:",
+          "expected": " delivery | Max",
+          "predictions": {
+            "spyrm": {
+              "42": " delivery | Max",
+              "91": " delivery | Max",
+              "137": " delivery | Max"
+            },
+            "pythia": {
+              "42": " delivery | Max",
+              "91": " delivery | Max",
+              "137": " deliveries | Max"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Jane\nTicket: Please refund the damaged mug\nDesk | Name:",
+          "expected": " returns | Jane",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Jane",
+              "91": " returns | Jane",
+              "137": " returns | Jane"
+            },
+            "pythia": {
+              "42": " returns | Jane",
+              "91": " billing | Jane",
+              "137": " returns | Jane"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Mark\nTicket: My statement shows two payments\nDesk | Name:",
+          "expected": " billing | Mark",
+          "predictions": {
+            "spyrm": {
+              "42": " billing | Mark",
+              "91": " billing | Mark",
+              "137": " billing | Mark"
+            },
+            "pythia": {
+              "42": " Mark | Mark",
+              "91": " billing | Mark",
+              "137": " deliveries | Mark"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Emma\nTicket: Is there a receipt for my last payment\nDesk | Name:",
+          "expected": " billing | Emma",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Emma",
+              "91": " returns | Emma",
+              "137": " returns | Emma"
+            },
+            "pythia": {
+              "42": " returns | Emma",
+              "91": " returns | Emma",
+              "137": " returns | Emma"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Kate\nTicket: This charge is higher than agreed\nDesk | Name:",
+          "expected": " billing | Kate",
+          "predictions": {
+            "spyrm": {
+              "42": " billing | Kate",
+              "91": " billing | Kate",
+              "137": " billing | Kate"
+            },
+            "pythia": {
+              "42": " access | Kate",
+              "91": " billing | Kate",
+              "137": " returns | Kate"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Rose\nTicket: The reset email never arrived\nDesk | Name:",
+          "expected": " access | Rose",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Rose",
+              "91": " returns | Rose",
+              "137": " delivery | Rose"
+            },
+            "pythia": {
+              "42": " returns | Rose",
+              "91": " billing | Emily",
+              "137": " returns | Rose"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Sam\nTicket: Can you clear my login lock\nDesk | Name:",
+          "expected": " access | Sam",
+          "predictions": {
+            "spyrm": {
+              "42": " access | Sam",
+              "91": " access | Sam",
+              "137": " access | Sam"
+            },
+            "pythia": {
+              "42": " access | Sam",
+              "91": " access | Sam",
+              "137": " access | Sam"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Anna\nTicket: My tracking has not moved\nDesk | Name:",
+          "expected": " delivery | Anna",
+          "predictions": {
+            "spyrm": {
+              "42": " returns | Anna",
+              "91": " returns | Anna",
+              "137": " access | Anna"
+            },
+            "pythia": {
+              "42": " access | Anna",
+              "91": " access | Anna",
+              "137": " returns | Anna"
+            }
+          }
+        },
+        {
+          "prompt": "Name: James\nTicket: I lost access after changing phones\nDesk | Name:",
+          "expected": " access | James",
+          "predictions": {
+            "spyrm": {
+              "42": " access | James",
+              "91": " access | James",
+              "137": " access | James"
+            },
+            "pythia": {
+              "42": " access | James",
+              "91": " access | James",
+              "137": " access | James"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Alex\nTicket: Please change the delivery day\nDesk | Name:",
+          "expected": " delivery | Alex",
+          "predictions": {
+            "spyrm": {
+              "42": " delivery | Alex",
+              "91": " delivery | Alex",
+              "137": " delivery | Alex"
+            },
+            "pythia": {
+              "42": " delivery | Alex",
+              "91": " billing | Alex",
+              "137": " delivery | Alex"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Jack\nTicket: No parcel at my door yet\nDesk | Name:",
+          "expected": " delivery | Jack",
+          "predictions": {
+            "spyrm": {
+              "42": " delivery | Jack",
+              "91": " delivery | Jack",
+              "137": " delivery | Jack"
+            },
+            "pythia": {
+              "42": " deliveries | Jack",
+              "91": " delivery | Jack",
+              "137": " delivery | Jack"
+            }
+          }
+        },
+        {
+          "prompt": "Name: Paul\nTicket: This arrived broken and needs replacing\nDesk | Name:",
+          "expected": " returns | Paul",
+          "predictions": {
+            "spyrm": {
+              "42": " delivery | Paul",
+              "91": " delivery | Paul",
+              "137": " delivery | Paul"
+            },
+            "pythia": {
+              "42": " delivery | Paul",
+              "91": " delivery | Paul",
+              "137": " deliveries | Paul"
+            }
+          }
+        }
+      ],
+      "pythiaSequenceLength": 24
+    },
+    "notice": {
+      "datasetSha256": "11a6be250d0d368e9b3c9e473bf4be9498b4d33e0cb940ec07996846af25b59a",
+      "summary": {
+        "spyrm": {
+          "exact": 72,
+          "total": 72,
+          "medianTrainSeconds": 6.908
+        },
+        "pythia": {
+          "exact": 72,
+          "total": 72,
+          "medianTrainSeconds": 8.991
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "trainSeconds": 6.914,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "trainSeconds": 6.908,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "spyrm",
+          "seed": 137,
+          "trainSeconds": 6.862,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "trainSeconds": 8.771,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "trainSeconds": 9.029,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 24,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 137,
+          "trainSeconds": 8.991,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 24,
+            "total": 24
+          }
+        }
+      ],
+      "cases": [
+        {
+          "prompt": "Departure: seven pm\nCity: Tokyo\nAnnouncement:",
+          "expected": " The train to Tokyo leaves at seven pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Tokyo leaves at seven pm.",
+              "91": " The train to Tokyo leaves at seven pm.",
+              "137": " The train to Tokyo leaves at seven pm."
+            },
+            "pythia": {
+              "42": " The train to Tokyo leaves at seven pm.",
+              "91": " The train to Tokyo leaves at seven pm.",
+              "137": " The train to Tokyo leaves at seven pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: one pm\nCity: London\nAnnouncement:",
+          "expected": " The train to London leaves at one pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to London leaves at one pm.",
+              "91": " The train to London leaves at one pm.",
+              "137": " The train to London leaves at one pm."
+            },
+            "pythia": {
+              "42": " The train to London leaves at one pm.",
+              "91": " The train to London leaves at one pm.",
+              "137": " The train to London leaves at one pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: four pm\nCity: Berlin\nAnnouncement:",
+          "expected": " The train to Berlin leaves at four pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Berlin leaves at four pm.",
+              "91": " The train to Berlin leaves at four pm.",
+              "137": " The train to Berlin leaves at four pm."
+            },
+            "pythia": {
+              "42": " The train to Berlin leaves at four pm.",
+              "91": " The train to Berlin leaves at four pm.",
+              "137": " The train to Berlin leaves at four pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: two pm\nCity: Madrid\nAnnouncement:",
+          "expected": " The train to Madrid leaves at two pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Madrid leaves at two pm.",
+              "91": " The train to Madrid leaves at two pm.",
+              "137": " The train to Madrid leaves at two pm."
+            },
+            "pythia": {
+              "42": " The train to Madrid leaves at two pm.",
+              "91": " The train to Madrid leaves at two pm.",
+              "137": " The train to Madrid leaves at two pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: three pm\nCity: Miami\nAnnouncement:",
+          "expected": " The train to Miami leaves at three pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Miami leaves at three pm.",
+              "91": " The train to Miami leaves at three pm.",
+              "137": " The train to Miami leaves at three pm."
+            },
+            "pythia": {
+              "42": " The train to Miami leaves at three pm.",
+              "91": " The train to Miami leaves at three pm.",
+              "137": " The train to Miami leaves at three pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: six pm\nCity: Denver\nAnnouncement:",
+          "expected": " The train to Denver leaves at six pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Denver leaves at six pm.",
+              "91": " The train to Denver leaves at six pm.",
+              "137": " The train to Denver leaves at six pm."
+            },
+            "pythia": {
+              "42": " The train to Denver leaves at six pm.",
+              "91": " The train to Denver leaves at six pm.",
+              "137": " The train to Denver leaves at six pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: two pm\nCity: Lisbon\nAnnouncement:",
+          "expected": " The train to Lisbon leaves at two pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Lisbon leaves at two pm.",
+              "91": " The train to Lisbon leaves at two pm.",
+              "137": " The train to Lisbon leaves at two pm."
+            },
+            "pythia": {
+              "42": " The train to Lisbon leaves at two pm.",
+              "91": " The train to Lisbon leaves at two pm.",
+              "137": " The train to Lisbon leaves at two pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: six pm\nCity: Tokyo\nAnnouncement:",
+          "expected": " The train to Tokyo leaves at six pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Tokyo leaves at six pm.",
+              "91": " The train to Tokyo leaves at six pm.",
+              "137": " The train to Tokyo leaves at six pm."
+            },
+            "pythia": {
+              "42": " The train to Tokyo leaves at six pm.",
+              "91": " The train to Tokyo leaves at six pm.",
+              "137": " The train to Tokyo leaves at six pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: one pm\nCity: Lisbon\nAnnouncement:",
+          "expected": " The train to Lisbon leaves at one pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Lisbon leaves at one pm.",
+              "91": " The train to Lisbon leaves at one pm.",
+              "137": " The train to Lisbon leaves at one pm."
+            },
+            "pythia": {
+              "42": " The train to Lisbon leaves at one pm.",
+              "91": " The train to Lisbon leaves at one pm.",
+              "137": " The train to Lisbon leaves at one pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: two pm\nCity: Miami\nAnnouncement:",
+          "expected": " The train to Miami leaves at two pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Miami leaves at two pm.",
+              "91": " The train to Miami leaves at two pm.",
+              "137": " The train to Miami leaves at two pm."
+            },
+            "pythia": {
+              "42": " The train to Miami leaves at two pm.",
+              "91": " The train to Miami leaves at two pm.",
+              "137": " The train to Miami leaves at two pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: seven pm\nCity: Paris\nAnnouncement:",
+          "expected": " The train to Paris leaves at seven pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Paris leaves at seven pm.",
+              "91": " The train to Paris leaves at seven pm.",
+              "137": " The train to Paris leaves at seven pm."
+            },
+            "pythia": {
+              "42": " The train to Paris leaves at seven pm.",
+              "91": " The train to Paris leaves at seven pm.",
+              "137": " The train to Paris leaves at seven pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: five pm\nCity: Boston\nAnnouncement:",
+          "expected": " The train to Boston leaves at five pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Boston leaves at five pm.",
+              "91": " The train to Boston leaves at five pm.",
+              "137": " The train to Boston leaves at five pm."
+            },
+            "pythia": {
+              "42": " The train to Boston leaves at five pm.",
+              "91": " The train to Boston leaves at five pm.",
+              "137": " The train to Boston leaves at five pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: two pm\nCity: Rome\nAnnouncement:",
+          "expected": " The train to Rome leaves at two pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Rome leaves at two pm.",
+              "91": " The train to Rome leaves at two pm.",
+              "137": " The train to Rome leaves at two pm."
+            },
+            "pythia": {
+              "42": " The train to Rome leaves at two pm.",
+              "91": " The train to Rome leaves at two pm.",
+              "137": " The train to Rome leaves at two pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: four pm\nCity: Cairo\nAnnouncement:",
+          "expected": " The train to Cairo leaves at four pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Cairo leaves at four pm.",
+              "91": " The train to Cairo leaves at four pm.",
+              "137": " The train to Cairo leaves at four pm."
+            },
+            "pythia": {
+              "42": " The train to Cairo leaves at four pm.",
+              "91": " The train to Cairo leaves at four pm.",
+              "137": " The train to Cairo leaves at four pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: six pm\nCity: Paris\nAnnouncement:",
+          "expected": " The train to Paris leaves at six pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Paris leaves at six pm.",
+              "91": " The train to Paris leaves at six pm.",
+              "137": " The train to Paris leaves at six pm."
+            },
+            "pythia": {
+              "42": " The train to Paris leaves at six pm.",
+              "91": " The train to Paris leaves at six pm.",
+              "137": " The train to Paris leaves at six pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: seven pm\nCity: London\nAnnouncement:",
+          "expected": " The train to London leaves at seven pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to London leaves at seven pm.",
+              "91": " The train to London leaves at seven pm.",
+              "137": " The train to London leaves at seven pm."
+            },
+            "pythia": {
+              "42": " The train to London leaves at seven pm.",
+              "91": " The train to London leaves at seven pm.",
+              "137": " The train to London leaves at seven pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: one pm\nCity: Madrid\nAnnouncement:",
+          "expected": " The train to Madrid leaves at one pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Madrid leaves at one pm.",
+              "91": " The train to Madrid leaves at one pm.",
+              "137": " The train to Madrid leaves at one pm."
+            },
+            "pythia": {
+              "42": " The train to Madrid leaves at one pm.",
+              "91": " The train to Madrid leaves at one pm.",
+              "137": " The train to Madrid leaves at one pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: five pm\nCity: Denver\nAnnouncement:",
+          "expected": " The train to Denver leaves at five pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Denver leaves at five pm.",
+              "91": " The train to Denver leaves at five pm.",
+              "137": " The train to Denver leaves at five pm."
+            },
+            "pythia": {
+              "42": " The train to Denver leaves at five pm.",
+              "91": " The train to Denver leaves at five pm.",
+              "137": " The train to Denver leaves at five pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: one pm\nCity: Toronto\nAnnouncement:",
+          "expected": " The train to Toronto leaves at one pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Toronto leaves at one pm.",
+              "91": " The train to Toronto leaves at one pm.",
+              "137": " The train to Toronto leaves at one pm."
+            },
+            "pythia": {
+              "42": " The train to Toronto leaves at one pm.",
+              "91": " The train to Toronto leaves at one pm.",
+              "137": " The train to Toronto leaves at one pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: three pm\nCity: Rome\nAnnouncement:",
+          "expected": " The train to Rome leaves at three pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Rome leaves at three pm.",
+              "91": " The train to Rome leaves at three pm.",
+              "137": " The train to Rome leaves at three pm."
+            },
+            "pythia": {
+              "42": " The train to Rome leaves at three pm.",
+              "91": " The train to Rome leaves at three pm.",
+              "137": " The train to Rome leaves at three pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: seven pm\nCity: Toronto\nAnnouncement:",
+          "expected": " The train to Toronto leaves at seven pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Toronto leaves at seven pm.",
+              "91": " The train to Toronto leaves at seven pm.",
+              "137": " The train to Toronto leaves at seven pm."
+            },
+            "pythia": {
+              "42": " The train to Toronto leaves at seven pm.",
+              "91": " The train to Toronto leaves at seven pm.",
+              "137": " The train to Toronto leaves at seven pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: four pm\nCity: Boston\nAnnouncement:",
+          "expected": " The train to Boston leaves at four pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Boston leaves at four pm.",
+              "91": " The train to Boston leaves at four pm.",
+              "137": " The train to Boston leaves at four pm."
+            },
+            "pythia": {
+              "42": " The train to Boston leaves at four pm.",
+              "91": " The train to Boston leaves at four pm.",
+              "137": " The train to Boston leaves at four pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: three pm\nCity: Berlin\nAnnouncement:",
+          "expected": " The train to Berlin leaves at three pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Berlin leaves at three pm.",
+              "91": " The train to Berlin leaves at three pm.",
+              "137": " The train to Berlin leaves at three pm."
+            },
+            "pythia": {
+              "42": " The train to Berlin leaves at three pm.",
+              "91": " The train to Berlin leaves at three pm.",
+              "137": " The train to Berlin leaves at three pm."
+            }
+          }
+        },
+        {
+          "prompt": "Departure: three pm\nCity: Cairo\nAnnouncement:",
+          "expected": " The train to Cairo leaves at three pm.",
+          "predictions": {
+            "spyrm": {
+              "42": " The train to Cairo leaves at three pm.",
+              "91": " The train to Cairo leaves at three pm.",
+              "137": " The train to Cairo leaves at three pm."
+            },
+            "pythia": {
+              "42": " The train to Cairo leaves at three pm.",
+              "91": " The train to Cairo leaves at three pm.",
+              "137": " The train to Cairo leaves at three pm."
+            }
+          }
+        }
+      ],
+      "pythiaSequenceLength": 24
+    },
+    "travel": {
+      "datasetSha256": "a9b05adaac512657ff93269bd181a5d63b51cf103bb3a95b0ff948b773045621",
+      "summary": {
+        "spyrm": {
+          "exact": 54,
+          "total": 72,
+          "medianTrainSeconds": 10.385
+        },
+        "pythia": {
+          "exact": 45,
+          "total": 72,
+          "medianTrainSeconds": 15.991
+        }
+      },
+      "runs": [
+        {
+          "engine": "spyrm",
+          "seed": 42,
+          "trainSeconds": 10.996,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 17,
+            "total": 24
+          }
+        },
+        {
+          "engine": "spyrm",
+          "seed": 91,
+          "trainSeconds": 9.402,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 18,
+            "total": 24
+          }
+        },
+        {
+          "engine": "spyrm",
+          "seed": 137,
+          "trainSeconds": 10.385,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 19,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 42,
+          "trainSeconds": 16.732,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 15,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 91,
+          "trainSeconds": 15.875,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 14,
+            "total": 24
+          }
+        },
+        {
+          "engine": "pythia",
+          "seed": 137,
+          "trainSeconds": 15.991,
+          "selectedStep": 48,
+          "scores": {
+            "exact": 16,
+            "total": 24
+          }
+        }
+      ],
+      "cases": [
+        {
+          "prompt": "Request: what's the status of my virgin airlines flight\nIntent:",
+          "expected": " flight_status",
+          "predictions": {
+            "spyrm": {
+              "42": " flight_status",
+              "91": " lost_luvs",
+              "137": " flight_status"
+            },
+            "pythia": {
+              "42": " lost_luggage",
+              "91": " flight_status",
+              "137": " lost_luggage"
+            }
+          }
+        },
+        {
+          "prompt": "Request: find me a car rental for the weekend in asheville, nc via priceline\nIntent:",
+          "expected": " car_rental",
+          "predictions": {
+            "spyrm": {
+              "42": " car_rental",
+              "91": " car_rental",
+              "137": " car_rental"
+            },
+            "pythia": {
+              "42": " car_rental",
+              "91": " car_rental",
+              "137": " car_rental"
+            }
+          }
+        },
+        {
+          "prompt": "Request: where is the nearest marijuana dispensary to kentucky fried chicken\nIntent:",
+          "expected": " directions",
+          "predictions": {
+            "spyrm": {
+              "42": " directions",
+              "91": " directions",
+              "137": " directions"
+            },
+            "pythia": {
+              "42": " directions",
+              "91": " lost_luggage",
+              "137": " directions"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i want a flight from new york to san francisco using delta\nIntent:",
+          "expected": " book_flight",
+          "predictions": {
+            "spyrm": {
+              "42": " flight",
+              "91": " flight",
+              "137": " flight_info"
+            },
+            "pythia": {
+              "42": " flight_status",
+              "91": " flight_status",
+              "137": " flight"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i must get a hotel in phoenix near chase field from january 4th to the 8th\nIntent:",
+          "expected": " book_hotel",
+          "predictions": {
+            "spyrm": {
+              "42": " directions",
+              "91": " book_hotel",
+              "137": " book_hotel"
+            },
+            "pythia": {
+              "42": " location",
+              "91": " book_hotel",
+              "137": " book_hotel"
+            }
+          }
+        },
+        {
+          "prompt": "Request: what restrictions do they have for carry-on\nIntent:",
+          "expected": " carry_on",
+          "predictions": {
+            "spyrm": {
+              "42": " carry_on",
+              "91": " carry_on",
+              "137": " carry_on"
+            },
+            "pythia": {
+              "42": " carry_on",
+              "91": " carry_on",
+              "137": " carry_on"
+            }
+          }
+        },
+        {
+          "prompt": "Request: how many minutes will it take to get to the empire state building in manhattan\nIntent:",
+          "expected": " distance",
+          "predictions": {
+            "spyrm": {
+              "42": " distance",
+              "91": " distance",
+              "137": " distance"
+            },
+            "pythia": {
+              "42": " distance",
+              "91": " distance",
+              "137": " distance"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i've lost my luggage what should i do now\nIntent:",
+          "expected": " lost_luggage",
+          "predictions": {
+            "spyrm": {
+              "42": " lost_luggage",
+              "91": " lost_luggage",
+              "137": " lost_luggage"
+            },
+            "pythia": {
+              "42": " lost_luggage",
+              "91": " lost_luggage",
+              "137": " lost_luggage"
+            }
+          }
+        },
+        {
+          "prompt": "Request: what would be the best way to deal with lost luggage\nIntent:",
+          "expected": " lost_luggage",
+          "predictions": {
+            "spyrm": {
+              "42": " lost_luggage",
+              "91": " lost_luggage",
+              "137": " lost_luggage"
+            },
+            "pythia": {
+              "42": " lost_luggage",
+              "91": " lost_luggage",
+              "137": " lost_luggage"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i'm looking for flights that depart on the 3rd and return on z from monday to friday\nIntent:",
+          "expected": " book_flight",
+          "predictions": {
+            "spyrm": {
+              "42": " book_flight",
+              "91": " book_flight",
+              "137": " book_flight"
+            },
+            "pythia": {
+              "42": " flight_status",
+              "91": " flight_status",
+              "137": " flight_departure"
+            }
+          }
+        },
+        {
+          "prompt": "Request: how long will i be on the bus if i rid it to seattle\nIntent:",
+          "expected": " distance",
+          "predictions": {
+            "spyrm": {
+              "42": " distance",
+              "91": " distance",
+              "137": " distance"
+            },
+            "pythia": {
+              "42": " distance",
+              "91": " book_bus_distance",
+              "137": " distance"
+            }
+          }
+        },
+        {
+          "prompt": "Request: rent a car for 3/1 through 3/3 in boston; i'd prefer an suv\nIntent:",
+          "expected": " car_rental",
+          "predictions": {
+            "spyrm": {
+              "42": " car_rental",
+              "91": " car_rental",
+              "137": " car_rental"
+            },
+            "pythia": {
+              "42": " car_rental",
+              "91": " car_rental",
+              "137": " car_rental"
+            }
+          }
+        },
+        {
+          "prompt": "Request: what are the size limits regarding-carry on bags\nIntent:",
+          "expected": " carry_on",
+          "predictions": {
+            "spyrm": {
+              "42": " carry_on_bags",
+              "91": " carry_on_bags",
+              "137": " carry_on_bags"
+            },
+            "pythia": {
+              "42": " carry_on_bag",
+              "91": " carry_on_baggies",
+              "137": " carry_on_bags"
+            }
+          }
+        },
+        {
+          "prompt": "Request: in x, help me book a car\nIntent:",
+          "expected": " car_rental",
+          "predictions": {
+            "spyrm": {
+              "42": " book_car",
+              "91": " book_car",
+              "137": " car_bookings"
+            },
+            "pythia": {
+              "42": " car_rental",
+              "91": " book_car",
+              "137": " car_book_hotel"
+            }
+          }
+        },
+        {
+          "prompt": "Request: let me know the nearest gas station to glendale\nIntent:",
+          "expected": " directions",
+          "predictions": {
+            "spyrm": {
+              "42": " directions",
+              "91": " directions",
+              "137": " directions"
+            },
+            "pythia": {
+              "42": " directions",
+              "91": " lost_car",
+              "137": " directions"
+            }
+          }
+        },
+        {
+          "prompt": "Request: what's the status of my jetblue flight\nIntent:",
+          "expected": " flight_status",
+          "predictions": {
+            "spyrm": {
+              "42": " flight_status",
+              "91": " flight_status",
+              "137": " flight_status"
+            },
+            "pythia": {
+              "42": " lost_luggage",
+              "91": " flight_status",
+              "137": " flight_status"
+            }
+          }
+        },
+        {
+          "prompt": "Request: tell me the the carry-on restrictions for american airlines\nIntent:",
+          "expected": " carry_on",
+          "predictions": {
+            "spyrm": {
+              "42": " carry_on",
+              "91": " carry_on",
+              "137": " carry_on"
+            },
+            "pythia": {
+              "42": " carry_on",
+              "91": " carry_on",
+              "137": " carry_on"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i need you to find me a hotel with good reviews in phoenix\nIntent:",
+          "expected": " book_hotel",
+          "predictions": {
+            "spyrm": {
+              "42": " book_hotel",
+              "91": " book_hotel",
+              "137": " book_hotel"
+            },
+            "pythia": {
+              "42": " book_hotel",
+              "91": " book_hotel",
+              "137": " book_hotel"
+            }
+          }
+        },
+        {
+          "prompt": "Request: what happened to my luggage\nIntent:",
+          "expected": " lost_luggage",
+          "predictions": {
+            "spyrm": {
+              "42": " lost_luggage",
+              "91": " lost_luggage",
+              "137": " lost_luggage"
+            },
+            "pythia": {
+              "42": " lost_luggage",
+              "91": " lost_luggage",
+              "137": " lost_luggage"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i need to get a hotel room that is big enough for eleven people from march 10th to the 15th in phoenix\nIntent:",
+          "expected": " book_hotel",
+          "predictions": {
+            "spyrm": {
+              "42": " book_hotel",
+              "91": " book_hotel",
+              "137": " book_hotel"
+            },
+            "pythia": {
+              "42": " booking_hotel",
+              "91": " book_hotel",
+              "137": " book_hotel"
+            }
+          }
+        },
+        {
+          "prompt": "Request: when will i arrive at hy-vee\nIntent:",
+          "expected": " distance",
+          "predictions": {
+            "spyrm": {
+              "42": " directions",
+              "91": " directions",
+              "137": " directions"
+            },
+            "pythia": {
+              "42": " directions",
+              "91": " book_hotel",
+              "137": " directions"
+            }
+          }
+        },
+        {
+          "prompt": "Request: is my flight, dl123 on time\nIntent:",
+          "expected": " flight_status",
+          "predictions": {
+            "spyrm": {
+              "42": " flight_details",
+              "91": " flight_status",
+              "137": " flight_details"
+            },
+            "pythia": {
+              "42": " flight_status",
+              "91": " book_flight",
+              "137": " flight_status"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i would love to know the closest gas station to glendale\nIntent:",
+          "expected": " directions",
+          "predictions": {
+            "spyrm": {
+              "42": " directions",
+              "91": " distance",
+              "137": " directions"
+            },
+            "pythia": {
+              "42": " directions",
+              "91": " lost_email",
+              "137": " lost_car"
+            }
+          }
+        },
+        {
+          "prompt": "Request: i need a flight for under 300 from pittsburgh to atlanta\nIntent:",
+          "expected": " book_flight",
+          "predictions": {
+            "spyrm": {
+              "42": " flight",
+              "91": " book_flight",
+              "137": " book_flight"
+            },
+            "pythia": {
+              "42": " flight_status",
+              "91": " book_flight",
+              "137": " flight"
+            }
+          }
+        }
+      ],
+      "pythiaSequenceLength": 48
+    }
+  }
+}

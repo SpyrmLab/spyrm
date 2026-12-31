@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="/appearance.js"></script>
+<title>Spyrm · Lab Pass</title>
+<meta name="description" content="Compare two Tool router models, test your own messages and inspect the decisions behind a Spyrm experiment.">
+<link rel="icon" href="/art/icon.svg">
+<link rel="preload" href="/fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+<link rel="stylesheet" href="/regional.css">
+<link rel="stylesheet" href="/pass.css">
+<script type="module" src="/pass.mjs"></script>
+</head>
+<body>
+<a class="jump-main" data-text="skip" href="#main-content">Skip to main content</a>
+<header>
+ <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
+ <nav>
+  <a id="lab" data-label="lab" href="/"><i data-ic="arrow"></i><span data-text="lab"></span></a>
+  <a href="/playground.html" data-text="title">Playground</a>
+  <label class="icon"><i data-ic="globe"></i><span id="short">EN</span>
+   <select id="language" aria-label="Language">
+    <option value="en" lang="en-US">English (US)</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option>
+    <option value="pt" lang="pt-BR">Português (Brasil)</option><option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-CN">简体中文</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+   </select>
+  </label>
+  <label class="icon"><i data-ic="sun"></i><i data-ic="moon"></i>
+   <select id="theme" aria-label="Appearance"><option value="system" data-text="system"></option><option value="light" data-text="light"></option><option value="dark" data-text="dark"></option></select>
+  </label>
+ </nav>
+</header>
+<main id="main-content" tabindex="-1">
+ <div class="lead">
+  <div>
+    <p class="local"><i data-ic="lab"></i><span data-text="Tool router"></span></p>
+    <h1>Lab Pass</h1>
+    <p data-text="goal"></p>
+  </div>
+  <div id="echo" aria-hidden="true"><img alt="" src="/art/echo-start.webp" width="620" height="620" decoding="async"><canvas hidden></canvas></div>
+ </div>
+
+ <section id="admission" class="panel" hidden aria-labelledby="access">
+  <h2 id="access" data-text="access"></h2>
+  <div class="spread choose">
+   <label for="preference" data-text="specialist"></label>
+   <select id="preference" disabled>
+    <option value="Auto" data-text="auto"></option>
+    <option value="Mist">Mist</option>
+    <option value="Zip">Zip</option>
+    <option value="Drift">Drift</option>
+   </select>
+   <button id="request" type="button" disabled><i data-ic="play"></i><span data-text="request"></span></button>
+  </div>
+  <p class="note" data-text="sign"></p>
+  <dl>
+   <div><dt data-text="minimum"></dt><dd id="minimum"></dd></div>
+   <div><dt data-text="chain"></dt><dd id="chain"></dd></div>
+   <div><dt data-text="snapshot"></dt><dd id="snapshot"></dd></div>
+   <div><dt data-text="contract"></dt><dd id="contract"></dd></div>
+  </dl>
+  <p id="answer" role="status"></p>
+ </section>
+ <section id="activity" class="panel" hidden aria-labelledby="job">
+  <div class="spread">
+   <h2 id="job"></h2>
+   <a id="permalink"><i data-ic="forward"></i><span id="job-id"></span></a>
+  </div>
+  <p id="stage" role="status"></p>
+  <progress id="steps" aria-labelledby="stage" hidden></progress>
+  <a id="previous" data-text="previous" href="/pass.html"></a>
+ </section>
+ <div id="notice" role="status"><span data-text="loading"></span><button id="retry" data-text="retry" hidden></button></div>
+ <article id="workbench" hidden aria-labelledby="verdict-title">
+  <section class="sheet">
+   <div class="spread">
+    <p class="meta"><i data-ic="history"></i><span id="source"></span><time id="date"></time></p>
+    <a id="record" class="file" download><i data-ic="download"></i><span data-text="saveField"></span></a>
+   </div>
+   <h2 id="verdict-title"></h2>
+   <p class="note" data-text="conditions"></p>
+   <p id="reason" hidden></p>
+   <table id="results" aria-labelledby="verdict-title">
+    <thead>
+     <tr>
+      <td></td>
+      <th scope="col">A · <span data-text="baseline"></span><small id="name-a"></small></th>
+      <th scope="col">B · <span data-text="challenger"></span><small id="name-b"></small></th>
+     </tr>
+    </thead>
+    <tbody></tbody>
+   </table>
+   <details id="timeline" hidden>
+    <summary data-text="log"></summary>
+    <p class="note" id="strategy"></p>
+    <div id="events"></div>
+   </details>
+  </section>
+  <section class="sheet" aria-labelledby="compare-title">
+   <div class="spread">
+    <h2 id="compare-title" data-text="try"></h2>
+    <p class="note meta"><i data-ic="lock"></i><span data-text="private"></span></p>
+   </div>
+   <div class="input">
+    <textarea id="message" lang="en" dir="auto" rows="2" maxlength="512" data-label="try" data-hint="message" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="tools">
+     <button id="sample"><i data-ic="reset"></i><span data-text="sample"></span></button>
+     <span id="length"></span>
+     <button id="clear"><i data-ic="x"></i><span data-text="clear"></span></button>
+    </div>
+   </div>
+   <div class="pair" id="models" aria-live="polite" aria-atomic="true">
+    <div><strong data-text="baseline"></strong><p class="prediction"></p><p class="detail"></p></div>
+    <div><strong data-text="challenger"></strong><p class="prediction"></p><p class="detail"></p></div>
+   </div>
+   <div id="verdict"></div>
+   <p class="note" data-text="hint"></p>
+  </section>
+  <section class="sheet" aria-labelledby="field">
+   <div class="spread">
+    <h2 id="field">Field 01</h2><p class="meta"><span data-text="correctCount"></span><span id="field-count"></span></p>
+   </div>
+   <p class="note" data-text="fieldHint"></p>
+   <div id="strip"></div>
+   <p class="note" data-text="pick"></p>
+   <details>
+    <summary data-text="cases"></summary>
+    <div id="cases"></div>
+   </details>
+  </section>
+  <footer>
+   <strong data-text="weights"></strong>
+   <a class="file" id="file-a" download><i data-ic="download"></i><span data-text="baseline"></span> · JSON</a>
+   <a class="file" id="file-b" download><i data-ic="download"></i><span data-text="challenger"></span> · JSON</a>
+  </footer>
+ </article>
+ <footer>
+  <a href="/playground.html" data-text="title">Playground</a>
+  <a href="/source/" data-text="source"></a>
+  <!-- profile -->
+ </footer>
+</main>
+</body></html>
