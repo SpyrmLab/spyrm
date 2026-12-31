@@ -1,14 +1,22 @@
 name: Desktop rehearsal
 on:
   workflow_dispatch:
+    inputs:
+      builder:
+        description: Standard macOS host for cross-building the six archives
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-26
 
 permissions:
   contents: read
 
 jobs:
   preview:
-    # Cross-build both Mac archives on Intel. Every host receives these exact bytes.
-    runs-on: macos-15-intel
+    # Either standard Mac host can cross-build both architectures.
+    runs-on: ${{ inputs.builder == 'macos-26' && 'macos-26' || 'macos-15-intel' }}
     timeout-minutes: 30
     outputs:
       index_sha256: ${{ steps.index.outputs.sha256 }}

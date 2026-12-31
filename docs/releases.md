@@ -57,7 +57,7 @@ The check compares the archive against the allowlist and current file contents, 
 
 ## Check the host matrix
 
-The manual **Desktop rehearsal** workflow builds and checks all six archives on macOS. The other jobs use the same short-lived Actions artifact on [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) for both architectures of each OS. Each host tests the packaged runtime, including startup and a CPU training cycle. If a runner cannot acquire a machine, the job has no test result. Record any independent native rerun with its exact build digest. The workflow cannot create a public release.
+The manual **Desktop rehearsal** workflow builds and checks all six archives on macOS. Select the standard Intel or Apple silicon builder when starting it. This choice affects only the build job. The six host checks stay the same. The other jobs use the same short-lived Actions artifact on [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) for both architectures of each OS. Each host tests the packaged runtime, including startup and a CPU training cycle. If a runner cannot acquire a machine, the job has no test result. Record any independent native rerun with its exact build digest. The workflow cannot create a public release.
 
 The source lab and standalone browser trainer can ship independently. Desktop packages keep their preview label until the [desktop milestones](roadmap.md#desktop-preview-milestones) are met, including manual GUI, browser handoff and platform protection checks. Keep distinct results for each host.
 
