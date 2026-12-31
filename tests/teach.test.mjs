@@ -3,8 +3,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Worker} from 'node:worker_threads'
+import {runInNewContext} from 'node:vm'
+import {languages,translate} from '../public/play-text.mjs'
 import {parse,train,predict} from '../engine/index.mjs'
-import {teach} from '../engine/teach.mjs'
+import {teach,teachSplit} from '../engine/teach.mjs'
 import {packTraining} from '../engine/gpu-teach.mjs'
 
 const group=(name,n)=>Array.from({length:n},(_,i)=>[name+' request '+i,name])
@@ -85,8 +87,61 @@ test('worker reports actual optimizer steps only when requested and recovers aft
   const fit=await exchange({rows,progress:true})
   assert.equal(fit.steps.length,24)
   assert.ok(fit.steps.every((p,i)=>p.step===i+1&&p.total===24&&p.accuracy>=0&&p.accuracy<=1))
+  for(const point of fit.steps){
+    assert.equal(point.validationRows,fit.reply.report.counts.val)
+    assert.equal(point.correct/point.validationRows,point.accuracy)
+  }
   assert.equal(fit.reply.report.total,6)
   const quiet=await exchange({rows})
   assert.deepEqual(quiet.steps,[])
   assert.deepEqual(quiet.reply,fit.reply)
+})
+
+// Read the page's actual authored strings and starter sets. No duplicate
+// fixtures, browser requests or generated completions are needed.
+function table(name){
+  const source=readFileSync(new URL('../public/teach.mjs',import.meta.url),'utf8')
+  const start=source.indexOf('const '+name+'={')
+  assert.notEqual(start,-1)
+  const end=source.indexOf('\n}',start)
+  return runInNewContext(source.slice(start,end+2)+'\n'+name)
+}
+
+test('training guidance is translated across the language picker and preserves model mode names internally',()=>{
+  const words=table('words')
+  for(const [key,value] of Object.entries(words)){
+    const copy=value.split('|')
+    assert.equal(copy.length,languages.length,key)
+    assert(copy.every(text=>text.trim()),key)
+  }
+  for(const mode of ['Words','Pieces','Mixed'])assert.notEqual(translate('id',mode),mode)
+  const id=key=>words[key].split('|')[languages.indexOf('id')]
+  assert.match(id('privacy'),/JSON.*kosakata/)
+  assert.match(id('scope'),/tes kecil/)
+  assert.match(id('next'),/oos/)
+})
+
+test('the English and Indonesian starters use separate, reproducible examples and honest holdouts',()=>{
+  const examples=table('examples')
+  for(const [lang,expected] of [['en','Returns'],['id','Pengembalian']]){
+    const {groups,probe,outside}=examples[lang]
+    const rows=Object.entries(groups).flatMap(([label,texts])=>texts.map(text=>[text,label]))
+    const withOutside=[...rows,...outside.map(text=>[text,'oos'])]
+    assert(!withOutside.some(([text])=>text===probe))
+    const {model,report}=teach(rows)
+    const saved=JSON.parse(JSON.stringify(model))
+    assert.equal(predict(probe,saved).route,expected)
+    assert.equal(predict('???',saved).route,'oos')
+    assert.deepEqual(report.counts,{train:16,val:4,test:4})
+    assert.equal(report.unknown,0)
+    const {train,val,test}=teachSplit(withOutside)
+    assert.deepEqual(train,teachSplit(rows).train)
+    for(const set of [val,test])assert.equal(set.filter(([,label])=>label==='oos').length,4)
+    const expanded=teach(withOutside)
+    assert.equal(expanded.report.total,8)
+    assert.equal(expanded.report.unknown,4)
+    const {details,knownCorrect,unknown,unknownSent,correct}=expanded.report
+    assert.equal(correct,knownCorrect+unknown-unknownSent)
+    for(const item of details)assert.equal(item.route,predict(item.text,expanded.model).route)
+  }
 })

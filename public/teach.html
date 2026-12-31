@@ -39,7 +39,7 @@
 <main id="main-content" tabindex="-1">
  <div class="lead">
   <div>
-   <p class="local"><i data-ic="lock"></i><span data-text="private"></span></p>
+   <p class="local"><i data-ic="lock"></i><span data-text="localFit"></span></p>
    <h1 data-text="teach">Train a classifier</h1>
    <p data-text="sub"></p>
   </div>
@@ -53,11 +53,15 @@
     <button id="add"><i data-ic="plus"></i><span data-text="add"></span></button>
    </div>
    <p id="about" data-text="guide"></p>
+   <p id="data-language" class="note" data-text="originalData" hidden></p>
    <div id="groups"></div>
    <details id="outsiders">
     <summary><span data-text="outside"></span> <small>· 2–30</small></summary>
+    <p class="note" data-text="outsideHelp"></p>
+    <button type="button" id="outside-sample" data-text="addOutside" hidden></button>
     <div class="input"><textarea id="oos" dir="auto" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" maxlength="15400"></textarea></div>
    </details>
+   <p class="note" data-text="splitHelp"></p>
    <p id="issue" role="alert" hidden></p>
    <div class="action">
     <label class="fit-device"><span data-text="device"></span>
@@ -79,14 +83,18 @@
     <div><strong id="errors"></strong><span data-text="errors"></span></div>
     <div><strong id="held"></strong><span data-text="review"></span></div>
    </div>
+   <p class="note" id="coverage"></p>
    <p class="note" data-text="scope"></p>
    <details id="field-details">
-    <summary data-text="cases"></summary>
-    <div id="test-cases"></div>
+    <summary id="cases-title" data-text="cases"></summary>
+    <div id="test-cases" tabindex="0" role="region" aria-labelledby="cases-title"></div>
    </details>
-   <h2 class="task"><span>03</span><label for="message" data-text="try"></label></h2>
+   <div class="test-head">
+    <h2 class="task"><span>03</span><label for="message" data-text="try"></label></h2>
+    <button type="button" id="sample" data-text="sample" hidden></button>
+   </div>
    <div class="input">
-    <textarea id="message" rows="2" maxlength="512" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    <textarea id="message" aria-describedby="score-hint" rows="2" maxlength="512" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
     <div class="tools">
      <button id="clear"><i data-ic="x"></i><span data-text="clear"></span></button>
      <span id="length"></span>
@@ -95,12 +103,24 @@
    <div id="reply" role="status" aria-live="polite" aria-atomic="true" hidden>
     <strong id="route" dir="auto"></strong>
     <span id="confidence"></span>
+    <p id="decision"></p>
    </div>
-   <p class="note" data-text="hint"></p>
+   <p class="note" id="score-hint" data-text="scoreHelp"></p>
    <div class="action">
     <button id="save"><i data-ic="download"></i><span data-text="download"></span> JSON</button>
-    <p class="note" data-text="privacy"></p>
+    <p class="note" id="export-notice" data-text="privacy"></p>
    </div>
+   <details id="integrate">
+    <summary data-text="reuse"></summary>
+    <p class="note" data-text="reuseHelp"></p>
+    <pre><code>import { readFileSync } from 'node:fs'
+import { predict } from './engine/features.mjs'
+
+const model = JSON.parse(readFileSync('spyrm-classifier.json', 'utf8'))
+const { route } = predict(process.argv[2], model)
+console.log(route)</code></pre>
+    <p class="note" data-text="next"></p>
+   </details>
   </section>
  </section>
 </main>

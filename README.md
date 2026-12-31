@@ -120,7 +120,11 @@ Try inspecting the [selection score](engine/training.mjs) before you look at the
 
 The third prediction is a mistake. Add some unrelated examples and try again with **different** questions. A useful test includes messages that belong at neither desk.
 
-The hosted version serves one page over HTTPS. Your examples and the fitting process stay in the tab. The six-agent lab, document library and training history are separate tools.
+The hosted trainer includes Indonesian starter examples and optional off-topic checks. The v0.29.0 download predates these changes. On CPU, the original English starter scored 4/4 and the Indonesian starter 3/4 on their own tiny tests. Neither four-message test includes unrelated requests. These are different examples. Avoid ranking languages or predicting production performance from these numbers.
+
+The trainer fits a model in the tab. Reloading or editing clears it. HTML and JSON exports may reveal vocabulary, names or fragments of examples. Inspect exports before sharing. See the [browser traffic check and its limits](docs/tour.md#check-browser-traffic).
+
+For a research demo with existing models, use [Playground on a visitor site](docs/tour.md#follow-one-message). The [Indonesian and English Places checks](docs/places-check.md) show how high validation scores can coexist with many missed requests.
 
 ## Install the lab
 

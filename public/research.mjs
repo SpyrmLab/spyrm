@@ -400,7 +400,9 @@ function comparison(){
     add(row,'strong','',labels[i])
     const bar=add(row,'div','bar')
     add(bar,'i').style.width=(v/scale*100)+'%'
-    add(row,'span','',lower?num(v,4):num(100*v,1)+'%')
+    const outcome=add(row,'span','',lower?num(v,4):num(100*v,1)+'%')
+    // Count each selected run, even when multiple seeds repeat one prompt.
+    if(!lower)add(outcome,'small','attempt-count',num(total(g,key))+' / '+num(total(g,'count')))
   })
   const table=$('secondary')
   table.replaceChildren()
@@ -454,7 +456,7 @@ function comparison(){
   if(interval){
     const format=v=>num(v*(lower?1:100),lower?4:1)
     put('gap-size',format(interval.delta)+' '+(lower?'NLL':t('points')))
-    put('interval',t('interval')+'  ['+format(interval.low)+', '+format(interval.high)+']')
+    put('interval',t('interval')+'  ['+format(interval.low)+' – '+format(interval.high)+']')
   }
   const note=passages.includes(subject)?(subject==='koQA'||subject==='idQA'?'spanNote':'articlesNote'):subject+'Note'
   put('scope',t(lower?'lossNote':language?'recognitionNote':steps?'mathNote':note))

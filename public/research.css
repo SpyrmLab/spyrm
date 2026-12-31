@@ -13,21 +13,21 @@ h1{font-size:clamp(44px,4.5vw,64px);overflow-wrap:anywhere}
 h2{font-size:clamp(21px,2vw,26px);line-height:1.2;margin:0;font-weight:700;letter-spacing:-.028em}
 h2 .ic{width:22px;height:22px;color:var(--b)}
 h3{font-size:18px;font-weight:670;margin:0;letter-spacing:-.015em}
-#health,.mono,#participants small,.comparison-value,.measure,#seeds button{font:12px/1.6 var(--mono);color:var(--muted)}
+#health,.mono,#participants small,.comparison-value,.measure,#seeds button{font:13px/1.6 var(--mono);color:var(--muted)}
 #health{gap:7px}
 #health:before{content:"";height:6px;width:6px;flex-shrink:0;border-radius:50%;background:currentColor}
 #health.on{color:var(--a)}
 #health.on:before{box-shadow:0 0 12px var(--a)}
 #health.old{color:var(--warning)}
-.muted{font-size:14px;color:var(--muted);line-height:1.5;margin-top:9px;max-width:90ch}
+.muted{font-size:15px;color:var(--muted);line-height:1.5;margin-top:9px;max-width:90ch}
 #participants{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--line);margin-block:21px}
 #participants>div{display:flex;flex-direction:column;align-items:flex-start;padding:19px 12px 16px;position:relative;min-width:0;gap:6px}
 #participants>div+div{border-left:1px solid var(--line)}
 #participants strong{font-size:17px;display:flex;align-items:center;gap:9px;font-weight:675}
 #participants i{display:block;border-radius:52% 43% 56% 48%;width:21px;height:20px;transform:rotate(-12deg);background:url(/art/eyes.svg) 50% 50% / 65% auto no-repeat,radial-gradient(ellipse at 45% 61%,#021032 20%,#003e99 58%,#42e3ff 76%);box-shadow:inset 0 -1px 3px #42c5ff98}
 #participants>div:nth-child(2n) i{transform:rotate(14deg) scale(.93)}
-#participants span{color:var(--muted);font-size:13px}
-#participants small{font-size:11px}
+#participants span{color:var(--muted);font-size:14px}
+#participants small{font-size:13px}
 #participants>.engaged{background:linear-gradient(0deg,color-mix(in srgb,var(--a) 10%,transparent),transparent);box-shadow:inset 0 -2px var(--a)}
 #participants .engaged small{color:var(--a)}
 #participants .engaged i{animation:attend 2.6s ease-in-out infinite alternate}
@@ -42,15 +42,15 @@ body.calm #participants i{animation:none}
 #which .ic{width:15px}
 #trial-output{border-top:1px solid var(--line);margin-top:8px}
 #trial-output>.spread{padding-top:16px;gap:9px 18px}
-#trial-output .decision{color:var(--a);font:12px/1.6 var(--mono)}
+#trial-output .decision{color:var(--a);font:13px/1.6 var(--mono)}
 #trial-output .decision.held{color:var(--muted)}
 #trial-output .performance{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px}
 .performance strong{font-size:clamp(22px,2vw,29px);letter-spacing:-.025em;font-weight:660;line-height:1.3;font-variant-numeric:tabular-nums}
 .performance span{font-size:14px;color:var(--muted)}
 .performance .new{color:var(--b)}
 .advance{flex-wrap:wrap;gap:3px 19px;color:var(--muted);margin-top:10px}
-.advance span{font:12px/1.6 var(--mono)}
-.choices{margin-top:14px;font-size:14px}
+.advance span{font:13px/1.6 var(--mono)}
+.choices{margin-top:14px;font-size:15px}
 .choices summary{width:fit-content;cursor:pointer;color:var(--b);padding:5px 0;font-weight:625}
 .choices summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .choices dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:8px 0}
@@ -94,8 +94,8 @@ body.calm #participants i{animation:none}
  header{height:58px}nav a:not([href="#benchmark"]){display:none}
  .lead{padding:24px 3px 19px}#echo{width:25%;top:11%;right:0}
  h1{font-size:clamp(30px,8vw,42px)}
- .lead p:not(.local){font-size:14px}
- .lead .local{font-size:11px}
+ .lead p:not(.local){font-size:15px}
+ .lead .local{font-size:13px}
  main{width:calc(100% - 24px)}
  .panel{padding:19px 15px;margin-bottom:17px;border-radius:18px}
  .top{gap:9px}#health{font-size:11px}
@@ -103,21 +103,21 @@ body.calm #participants i{animation:none}
  #participants>div{padding:12px 7px;gap:3px}
  #participants strong{font-size:14px;gap:5px}
  #participants i{width:16px;height:16px}
- #participants span,#participants small{font-size:11px}
+ #participants span,#participants small{font-size:13px}
  #which{font-size:13px}
  .advance{gap:2px 12px}
- .advance span,#measure,#model{font-size:11px}
- .muted{font-size:13px}
+ .advance span,#measure,#model{font-size:13px}
+ .muted{font-size:14px}
  .bar-row{grid-template-columns:minmax(0,1fr) 76px;gap:4px;padding:8px 0}
  .bar-row .bar{grid-row:2;grid-column:1/-1;height:7px}
  .bar-row strong{font-size:15px}
- .measure{grid-template-columns:1.3fr repeat(3,1fr);font-size:10px;gap:5px}
+ .measure{grid-template-columns:1.3fr repeat(3,1fr);font-size:13px;gap:5px}
  #choose{gap:0 14px;margin:15px 0}
  #seeds button{min-height:33px}
 }
 @media(max-width:374px){
  #home img{width:76px}nav{gap:5px}.icon{min-width:34px}
- nav a{font-size:12px}
+ nav a{font-size:13px}
  #participants{grid-template-columns:repeat(2,minmax(0,1fr))}
  #participants>div:nth-child(n+3){border-top:1px solid var(--line)}
  #participants>div:nth-child(even){border-left:1px solid var(--line)}
@@ -129,14 +129,14 @@ body.calm #participants i{animation:none}
 .editions #model{margin:0}
 #gap{border-block:1px solid var(--line);padding:13px 0;display:flex;align-items:baseline;gap:6px 15px;flex-wrap:wrap;font-size:14px}
 #gap-size{font-size:16px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;font-weight:650}
-#interval{color:var(--muted);margin-left:auto;letter-spacing:-.015em;font-size:12px}
+#interval{color:var(--muted);margin-left:auto;letter-spacing:-.015em;font-size:13px}
 @media(max-width:850px){
- #interval{width:100%;margin:0;font-size:11px}
+ #interval{width:100%;margin:0;font-size:13px}
  #edition{font-size:13px}
 }
 @media(max-width:480px){
- .measure{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));gap:2px 10px;font-size:12px;padding-top:10px}
- .measure>span:first-child{grid-column:1/-1;font-size:13px}
+ .measure{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));gap:2px 10px;font-size:13px;padding-top:10px}
+ .measure>span:first-child{grid-column:1/-1;font-size:14px}
  .measure>span:nth-child(2){text-align:start}
  .measure>span:nth-child(3){text-align:center}
  .measure:first-child span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -145,7 +145,7 @@ body.calm #participants i{animation:none}
 }
 .distinct .measure{grid-template-columns:minmax(0,1fr) repeat(4,minmax(70px,120px))}
 @media(max-width:740px){
- .distinct .measure{grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;gap:4px 8px}
+ .distinct .measure{grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;gap:4px 8px}
  .distinct .measure>span:first-child{grid-column:1/-1}
  .distinct .measure>span:not(:first-child){text-align:start}
  .distinct .measure:first-child>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -209,7 +209,7 @@ body.calm #participants i{animation:none}
 
 #sample-hint{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.55;max-width:85ch;text-wrap:pretty}
 #sample-hint a{color:var(--b);white-space:nowrap;text-underline-offset:3px}
-.observations{list-style:none;padding:0;margin:14px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;font-size:13px;line-height:1.45;color:var(--muted)}
+.observations{list-style:none;padding:0;margin:14px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;font-size:14px;line-height:1.45;color:var(--muted)}
 .observations li{display:flex;gap:6px;align-items:baseline;min-width:0;min-height:0;font:inherit;text-align:start}
 .observations li span:last-child{color:inherit;text-align:start}
 .observations b{color:var(--a);font:600 15px/1 var(--mono)}
@@ -230,7 +230,7 @@ body.calm #participants i{animation:none}
 }
 
 /* Keep the active training indicator and the history selection independent. */
-#participants button{min-height:26px;gap:inherit;letter-spacing:inherit}
+#participants button{min-height:26px;gap:inherit;letter-spacing:inherit;padding-inline-end:4px}
 #participants button:disabled{opacity:1;cursor:default;color:var(--ink)}
 #participants button:enabled::after{content:"";position:absolute;inset:0}
 #participants button:enabled::before{content:"";order:1;width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
@@ -245,7 +245,7 @@ body.calm #participants i{animation:none}
 .skill-review :is(td,th){text-align:end;padding:10px 0 10px 10px;border-bottom:1px solid var(--line);line-height:1.45;vertical-align:middle}
 .skill-review th:first-child{text-align:start;padding-left:0;width:46%}
 .skill-review th{font-size:15px;font-weight:630}
-.skill-review small{display:block;font-size:12px;color:var(--muted);font-weight:480}
+.skill-review small{display:block;font-size:13px;color:var(--muted);font-weight:480}
 .skill-review td{font:13px/1.6 var(--mono);color:var(--muted)}
 .skill-review td :is(span,b){white-space:nowrap}
 .skill-review td b{color:var(--ink);font-weight:500}
@@ -253,13 +253,13 @@ body.calm #participants i{animation:none}
  .skill-review th:first-child{width:40%}
  .skill-review th{font-size:13px}
  .skill-review td{font-size:12px}
- .skill-review small{font-size:11px}
+ .skill-review small{font-size:13px}
 }
 @media(max-width:580px){
  .skill-review :is(td,th){padding:8px 0 8px 5px}
  .skill-review th:first-child{width:42%}
  .skill-review td :is(b,span){display:block}
- .skill-review td span{font-size:11px}
+ .skill-review td span{font-size:13px}
  .skill-review td b{font-size:13px}
  .ledger-heading{gap:1px 13px}
  #see-latest{font-size:13px}
@@ -287,7 +287,7 @@ body.calm #participants i{animation:none}
 #agent-exam{margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
 #agent-exam .muted{max-width:84ch;margin:9px 0 14px}
 #exam-switch{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px;background:var(--field);border-radius:12px}
-#exam-switch button{min-height:36px;border-radius:9px;font-size:14px;padding:6px 12px;color:var(--muted);overflow-wrap:anywhere}
+#exam-switch button{min-height:36px;border-radius:9px;font-size:15px;padding:6px 12px;color:var(--muted);overflow-wrap:anywhere}
 #exam-switch button[aria-pressed=true]{color:var(--ink);background:var(--line);font-weight:650}
 #exam-switch button:focus-visible{outline:2px solid var(--a);outline-offset:1px}
 #exam-table progress{display:block;appearance:none;border:0;overflow:hidden;border-radius:3px;width:100%;height:4px;background:var(--line);margin:7px 0 0}
@@ -303,7 +303,7 @@ body.calm #participants i{animation:none}
 #exam-table .strict-count span{display:inline;font-family:Tasa,var(--local-script,system-ui),sans-serif;white-space:normal}
 @media(max-width:580px){
  #exam-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;align-items:stretch}
- #exam-switch button{height:auto;font-size:12px;padding:5px 3px;justify-content:center}
+ #exam-switch button{height:auto;font-size:13px;padding:5px 3px;justify-content:center}
  #exam-table td b{font-size:clamp(11px,3vw,13px)}
  #exam-table progress{height:3px}
 }
@@ -373,7 +373,7 @@ body.calm #participants i{animation:none}
 #paired [data-result=all] td{color:var(--ink)}
 @media(min-width:721px){
  .bar-row{grid-template-columns:minmax(164px,18%) minmax(0,1fr) minmax(76px,max-content)}
- .measure{font-size:13px;padding-block:6px}
+ .measure{font-size:14px;padding-block:6px}
  .measure:not(:first-child){border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 }
 @media(max-width:720px){
@@ -418,3 +418,14 @@ body.calm #participants i{animation:none}
 #version-controls button[aria-pressed=true]{border-color:var(--b);color:var(--ink);background:var(--field);font-weight:630}
 #version-controls button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 @media(forced-colors:active){#version-controls button[aria-pressed=true]{outline:1px solid Highlight}}
+
+/* Each percentage stays next to the count of scored attempts. */
+.attempt-count{display:block;font-size:13px;color:var(--muted);white-space:nowrap}
+#secondary .measure span{min-width:0}
+#secondary .measure:not(:first-child) span:not(:first-child){color:var(--ink)}
+@media(max-width:680px){
+ .bar-row{grid-template-columns:minmax(0,1fr) max-content}
+ #secondary .measure{font-family:Tasa,sans-serif;font-variant-numeric:tabular-nums;font-size:14px}
+ #secondary.distinct .measure{gap:5px;font-size:13px}
+ #participants small{font-family:inherit;font-variant-numeric:tabular-nums}
+}

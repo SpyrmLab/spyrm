@@ -46,12 +46,22 @@
  <div id="notice" role="status"><span>…</span><button id="retry" data-text="retry" hidden></button></div>
  <section id="workbench" hidden>
   <div class="query">
+   <p class="step" data-guide="choose"></p>
    <div class="test-head"><label class="chooser task"><i data-ic="data"></i><span id="dataset-name"></span><i data-ic="down"></i><select id="dataset"></select></label>
     <button id="run-field" hidden aria-controls="field-results"><i data-ic="play"></i><span data-text="runField"></span></button>
    </div>
    <p id="about"></p>
+   <div class="test-head sample-head">
+    <label class="step" for="message" data-guide="enter"></label>
+    <div id="pair-samples" hidden>
+     <button id="try-id" data-guide="tryID"></button>
+     <button id="try-en" data-guide="tryEN"></button>
+    </div>
+   </div>
+   <p id="input-hint"></p>
    <div class="input">
-    <textarea id="message" dir="auto" rows="2" maxlength="512" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+    <span id="example-origin" hidden>Contoh bahasa Inggris</span>
+    <textarea id="message" aria-describedby="input-hint" dir="auto" rows="2" maxlength="512" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
     <div class="tools">
      <button id="sample"><i data-ic="reset"></i><span data-text="sample"></span></button>
      <span id="length"></span>
@@ -60,13 +70,26 @@
    </div>
   </div>
   <div id="compare">
+   <p class="step" data-guide="read"></p>
+   <p class="selection-note" data-guide="selection"></p>
    <div class="pair" id="models"></div>
    <div id="verdict" role="status" aria-live="polite" aria-atomic="true"></div>
+   <p id="action" hidden></p>
+   <details class="explain">
+    <summary data-guide="metrics"></summary>
+    <p data-guide="score"></p><p data-guide="threshold"></p><p data-guide="validation"></p>
+    <p id="raw"></p>
+   </details>
+   <div class="test-head" id="diagnostics" hidden>
+    <strong data-guide="moreChecks"></strong>
+    <div><button id="check-id" data-guide="id" aria-controls="field-results"></button>
+    <button id="check-en" data-guide="en" aria-controls="field-results"></button></div>
+   </div>
    <section id="field-results" hidden tabindex="-1" aria-labelledby="field-title">
     <div class="test-head"><strong id="field-title"></strong><button id="save-field"><i data-ic="download"></i><span data-text="saveField"></span></button></div>
-    <p data-text="fieldHint"></p>
-    <div id="counts"></div>
-    <details id="field-details"><summary data-text="cases"></summary><div id="test-cases"></div></details>
+    <p id="field-note"></p>
+    <div id="counts" role="table" aria-labelledby="field-title"></div>
+    <details id="field-details"><summary id="cases-title" data-text="cases"></summary><div id="test-cases" tabindex="0" role="region" aria-labelledby="cases-title"></div></details>
    </section>
    <div id="distribution" hidden>
     <div class="axis" aria-hidden="true"><span>A</span><span data-text="scores"></span><span>B</span></div>
@@ -75,6 +98,11 @@
     <p data-text="hint"></p>
    </div>
    <div id="weights" class="pair"></div>
+   <details class="explain" id="apply">
+    <summary data-guide="use"></summary>
+    <p data-guide="exports"></p><p data-guide="human"></p>
+    <p data-guide="privacy"></p><p id="pass-use" data-guide="pass"></p>
+   </details>
   </div>
   <footer><a id="pass-link" href="/pass.html" hidden>Lab Pass ↗</a><a id="train-own" href="/teach.html" data-text="teach" hidden>Train your own</a><i data-ic="data"></i><span data-text="source"></span><span id="source"></span><span id="license"></span></footer>
  </section>

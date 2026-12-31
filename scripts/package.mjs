@@ -91,6 +91,7 @@ export const manifest=[
   'engine/gpu-teach.mjs','engine/teach.mjs','engine/examples.mjs','public/teach-worker.mjs','tests/teach.test.mjs',
   'public/teach.html','public/teach.css','public/teach.mjs',
   'public/weekly.mjs','docs/roadmap.md',
+  'public/play-guide.mjs','public/play-labels.mjs','public/places-check.mjs','scripts/visitor-check.mjs','scripts/places-check.mjs','docs/places-check.md','tests/places-check.test.mjs','tests/locale-insights.test.mjs',
   'public/field-test.mjs','public/field-pack.mjs','scripts/field-test.mjs','tests/field.test.mjs','docs/field-tests.md','docs/field-lab.md','docs/field-benchmark.md','docs/language-study.md','docs/math-course.md','docs/instructor.md',
   'broadcast/assets.mjs','broadcast/build.mjs','broadcast/projection.mjs','broadcast/publish.mjs','broadcast/serve.mjs',
   'public/agents-view.mjs','public/live.html','public/watch.css','public/watch.mjs',

@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: MIT
 import {fieldKey,examine} from './field-test.mjs'
+import {examinePlaces} from './places-check.mjs'
+import {localLabel,sampleTexts} from './play-labels.mjs'
+import {guideText} from './play-guide.mjs'
 import {icons} from './icons.mjs'
 import {predict} from './predictor.mjs'
 import {selectPair,compare,modelUrl,checkedModel} from './play-models.mjs'
@@ -10,6 +13,8 @@ const root=document.documentElement, message=$('message'), dataset=$('dataset')
 const isStatic=root.hasAttribute('data-static')
 const language=$('language'),theme=$('theme')
 const dark=matchMedia('(prefers-color-scheme:dark)')
+const help=key=>guideText(key,language.value)
+const checks=['run-field','check-id','check-en'].map($)
 const t=key=>translate(language.value,key)
 let catalog=[],group,ids=[],cards=[],models=[],sequence=0,controller,expanded=false,previousSample=''
 let keys=[],percent,number,notice='loading',rowMap=new Map(),timer
@@ -29,12 +34,17 @@ function updateText(){
   document.title='Spyrm · '+t('title')
   $('short').textContent=code==='zh'?'简中':code.toUpperCase()
   for(const id of ['dataset','message','theme','language','lab'])$(id).setAttribute('aria-label',t(id))
+  for(const node of document.querySelectorAll('[data-guide]'))node.textContent=help(node.dataset.guide)
+  $('shelf-link').title=$('shelf-link').querySelector('span').textContent=help('books')
+  $('shelf-link').setAttribute('aria-label',help('books'))
+  $('pass-use').hidden=isStatic
+  if(code==='id'||code==='en')$('run-field').querySelector('span').textContent=help('field')
   message.placeholder=t('message')
   show(notice)
   if(group){
     for(const [i,option] of Array.from(dataset.options).entries())option.text=t(catalog[i].name)
     $('dataset-name').textContent=t(group.name)
-    $('about').textContent=t(group.description)
+    updateSamples()
     renderModels()
     renderResult()
     if(sheet)renderSheet()
@@ -57,15 +67,24 @@ function linkSource(){
   }
   $('license').textContent=[repo!==name&&repo,license,attribution].filter(Boolean).join(' · ')
 }
-const samples=()=>[...new Set([group.sample,...(group.samples||[])].filter(s=>typeof s==='string'&&s.trim()&&s.length<=512))]
+function samples(){
+  const authored=sampleTexts(group,language.value)
+  const original=[group.sample,...(group.samples||[])].filter(s=>typeof s==='string'&&s.trim()&&s.length<=512)
+  return [...new Set([...authored,...original])]
+}
+function updateSamples(){
+  const places=fieldKey(group)==='places'
+  $('pair-samples').hidden=!places
+  $('input-hint').textContent=help(places?'places':'input')
+  $('sample').querySelector('span').textContent=t('sample')
+  if(message.value===previousSample)message.value=previousSample=samples()[0]||''
+  $('sample').hidden=!samples().length
+  $('about').textContent=t(group.description)
+}
 function chooseGroup(){
   group=catalog.find(g=>g.id===dataset.value)
-  const keep=message.value&&message.value!==previousSample
-  previousSample=samples()[0]||''
-  if(!keep)message.value=previousSample
-  $('sample').hidden=!samples().length
+  updateSamples()
   $('dataset-name').textContent=t(group.name)
-  $('about').textContent=t(group.description)
   linkSource()
   ids=selectPair(group.models)
   expanded=false
@@ -125,8 +144,8 @@ function renderModels(){
     if(!isStatic){
       const open=document.createElement('a')
       open.href='/library#model='+id
-      open.textContent='Library ↗'
-      open.setAttribute('aria-label','Echo Library · '+slot)
+      open.textContent=help('books')+' ↗'
+      open.setAttribute('aria-label',help('books')+' · '+slot)
       links.append(open)
     }
     $('weights').append(links)
@@ -134,7 +153,7 @@ function renderModels(){
   })
   icons()
 }
-const label=value=>value==='oos'?t('review'):value.replaceAll('_',' ')
+const label=value=>value==='oos'&&language.value!=='id'?t('review'):localLabel(value,language.value)
 // Break imported names at word boundaries. Keep the route value intact in
 // the model, exports and case comparisons, even on a narrow touch screen.
 function showRoute(node,value){
@@ -154,12 +173,22 @@ function renderResult(){
     const r=results[i]
     showRoute(article.querySelector('.prediction'),r?.route)
     article.querySelector('.detail').textContent=r?
-      (r.features?percent(r.score)+' '+t('score'):t('unseen'))+' · '+t('cut')+' '+percent(models[i].cut):''
+      (r.features?t('score')+' '+percent(r.score):t('unseen'))+' · '+t('cut')+' '+percent(models[i].cut):''
   })
   $('distribution').hidden=!ok
+  const original=language.value==='id'&&message.value&&message.value===previousSample&&!sampleTexts(group,'id').includes(previousSample)
+  $('example-origin').hidden=!original
+  $('verdict').removeAttribute('aria-label')
   $('verdict').textContent=!ok?t(notice||(models.length?'message':'loading')):results.length===1?t('one'):
     t(results[0].route===results[1].route?'agree':'differ')
+  $('action').hidden=!ok
+  $('raw').textContent=''
   if(!ok)return
+  $('verdict').setAttribute('aria-label',results.map((r,i)=>(i?'B':'A')+' · '+label(r.route)).join(', '))
+  const hold=results.some(r=>r.route==='oos')
+  const advice=hold?'hold':results.length===1?'single':results[0].route===results[1].route?'verify':'mismatch'
+  $('action').textContent=help(advice)
+  $('raw').textContent=help('raw')+' · '+results.map((r,i)=>(i?'B':'A')+' = '+r.route).join(' · ')
   const graph=$('graph')
   // Keep each label's bar mounted so keystrokes only alter transforms.
   for(const [i,entry] of list.entries()){
@@ -194,6 +223,7 @@ async function loadModels(){
   sheet=null
   examining=false
   $('run-field').hidden=true
+  $('diagnostics').hidden=true
   $('field-results').hidden=true
   $('field-details').open=false
   controller?.abort()
@@ -210,7 +240,8 @@ async function loadModels(){
     if(step!==sequence)return
     keys=ids.slice()
     models=pair.map((m,i)=>checkedModel(m,group.models.find(item=>item.id===ids[i]),group.labels))
-    $('run-field').disabled=false
+    checks.forEach(button=>{button.disabled=false})
+    $('diagnostics').hidden=fieldKey(group)!=='places'
     $('run-field').hidden=!fieldKey(group)
     renderResult()
   }catch{
@@ -226,9 +257,11 @@ function renderSheet(){
   const box=$('field-results'),cases=$('test-cases'),counts=$('counts')
   function line(node,values,hits=[]){
     const row=document.createElement('div')
+    if(node===counts)row.setAttribute('role','row')
     for(const [index,value] of values.entries()){
       const el=document.createElement('span')
       el.textContent=value
+      if(node===counts)el.setAttribute('role',!node.childElementCount?'columnheader':index===0?'rowheader':'cell')
       if(hits[index]===false)el.className='miss'
       row.append(el)
     }
@@ -236,29 +269,52 @@ function renderSheet(){
   }
   const cols=sheet.checkpoints
   box.classList.toggle('solo',cols.length===1)
-  $('field-title').textContent=sheet.edition.toUpperCase()+'  /  '+t(group.name)
+  const extended=sheet.edition==='places-01'
+  const lang=extended?sheet.language:'en'
+  const tongue=language.value==='id'?(lang==='en'?'Inggris':'Indonesia'):(lang==='en'?'English':'Indonesian')
+  $('field-title').textContent=[sheet.edition.toUpperCase(),t(group.name),number(sheet.total)+' · '+tongue].join(' / ')
+  const allHeld=cols.every(c=>c.held===sheet.inScope&&!c.falseForwards&&(!extended||c.ambiguousHeld===sheet.ambiguous))
+  $('field-note').textContent=[allHeld?help('allHeld'):'',extended?'':t('fieldHint'),help('limit')].filter(Boolean).join(' ')
   cases.replaceChildren()
   counts.replaceChildren()
-  line(counts,['',...cols.map((c,i)=>(i?'B':'A')+' · '+t(c.mode))])
-  for(const [key,attr,total] of [['correctCount','correct','total'],['known','routed','inScope'],['falseForwards','falseForwards','outside']]){
-    line(counts,[t(key),...cols.map(c=>number(c[attr])+' / '+number(sheet[total]))])
+  line(counts,[help('measure'),...cols.map((c,i)=>i?'B':'A')])
+  cols.forEach((c,i)=>{
+    const name=document.createElement('small')
+    name.textContent=t(c.mode)
+    counts.firstChild.children[i+1].append(name)
+  })
+  const breakdown=[
+    [help('routed'),'routed','inScope'],
+    [help('held'),'held','inScope'],
+    [help('wrong'),'wrong','inScope']
+  ]
+  if(extended){
+    breakdown.splice(1,0,[help('directions'),'directionsCorrect','directions'])
+    breakdown.push([help('ambiguous'),'ambiguousHeld','ambiguous'])
+  }
+  breakdown.push([help('outside'),'falseForwards','outside'],[t('correctCount'),'correct','total'])
+  for(const [name,attr,total] of breakdown){
+    line(counts,[name,...cols.map(c=>number(c[attr])+' / '+number(sheet[total]))])
   }
   for(const item of sheet.cases){
     line(cases,[item.text,...item.routes.map((v,i)=>(i?'B':'A')+' '+(v===item.expected?'✓ ':'× ')+label(v))],
       [true,...item.routes.map(v=>v===item.expected)])
     const target=document.createElement('small')
-    target.textContent=t('expected')+' · '+label(item.expected)
+    const kind=item.kind==='ambiguous'?help('ambiguousCase'):item.expected==='oos'?help('outsideCase'):''
+    target.textContent=[kind,t('expected'),label(item.expected)].filter(Boolean).join(' · ')
+    target.lang=root.lang
+    cases.lastChild.firstChild.lang=lang
     cases.lastChild.firstChild.append(target)
   }
   box.hidden=false
 }
-$('run-field').onclick=async()=>{
+async function runChecks(lang){
   if(!models.length||examining)return
   const step=sequence
   examining=true
-  $('run-field').disabled=true
+  checks.forEach(button=>{button.disabled=true})
   try{
-    const result=await examine(fieldKey(group),models,predict)
+    const result=lang?await examinePlaces(lang,models,predict):await examine(fieldKey(group),models,predict)
     if(step!==sequence)return
     sheet=result
     renderSheet()
@@ -266,7 +322,17 @@ $('run-field').onclick=async()=>{
     el.focus({preventScroll:true})
     el.scrollIntoView({block:'nearest',behavior:document.body.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }catch{if(step===sequence)show('failed')}
-  finally{if(step===sequence){examining=false;$('run-field').disabled=false}}
+  finally{if(step===sequence){examining=false;checks.forEach(button=>{button.disabled=false})}}
+}
+$('run-field').onclick=()=>runChecks()
+for(const lang of ['id','en']){
+  $('check-'+lang).onclick=()=>runChecks(lang)
+  $('try-'+lang).onclick=()=>{
+    if(fieldKey(group)!=='places')return
+    previousSample=message.value=sampleTexts(group,lang)[0]
+    renderResult()
+    message.focus({preventScroll:true})
+  }
 }
 $('save-field').onclick=()=>{
   if(!sheet)return
@@ -315,6 +381,10 @@ async function refresh(){
     if(!catalog.length)return show('empty')
     dataset.replaceChildren(...catalog.map(g=>new Option(t(g.name),g.id)))
     if(catalog.some(g=>g.id===previous))dataset.value=previous
+    else if(new URLSearchParams(location.search).get('example')==='places'){
+      const example=catalog.find(g=>fieldKey(g)==='places')
+      if(example)dataset.value=example.id
+    }
     $('workbench').hidden=false
     chooseGroup()
   }catch{
@@ -333,11 +403,13 @@ $('expand').onclick=()=>{expanded=!expanded;renderResult()}
 $('retry').onclick=()=>{attempt=0;refresh()}
 $('sample').onclick=()=>{
   const list=samples()
+  if(!list.length)return
   previousSample=message.value=list[(list.indexOf(message.value)+1)%list.length]
   renderResult()
 }
-$('clear').onclick=()=>{message.value='';renderResult();message.focus()}
+$('clear').onclick=()=>{message.value=previousSample='';renderResult();message.focus()}
 message.oninput=e=>{
+  previousSample=null
   clearTimeout(timer)
   if(!e.isComposing)timer=setTimeout(renderResult,95)
 }

@@ -137,3 +137,19 @@ a{text-decoration:none}
 @media(prefers-reduced-motion:no-preference){#lead-name[data-actor]{transition:opacity .3s ease}}
 @media(max-width:760px){#lead-name{right:0;bottom:auto;top:calc(50% + 52px);font-size:13px}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#lead-name{background:#031322}}
+
+#library p[data-copy]{max-width:70ch;margin-bottom:10px}
+#library .pass-note{margin-bottom:24px;font-size:1rem}
+#examples small,#live-lesson small,#crew button small{font-size:.875rem;line-height:1.45}
+#lab .setup .intro{max-width:52ch;line-height:1.52}
+#lab .auto-actions .primary span{white-space:normal}
+#lab .setup .auto-actions{margin-top:14px}
+#lab .setup .first-actions{margin-bottom:6px}
+#lab .setup .auto-actions :is(.primary,.btn){font-size:.9375rem;line-height:1.35}
+#lab .setup .btn{background:color-mix(in srgb,var(--paper) 78%,transparent);transition:border-color .16s}
+#lab .setup .btn:hover{background:color-mix(in srgb,var(--paper) 90%,transparent)}
+#lab .setup #crew-engine,#lab .setup .auto-stage span{font-size:.875rem}
+@media(max-width:540px){
+ #lab .setup .auto-actions :is(.primary,.btn){font-size:.875rem}
+ .top .topin nav a{font-size:.875rem}
+}

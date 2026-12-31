@@ -103,22 +103,24 @@
     <h1 id="initial-title" data-copy="headline">Echo’s lab</h1>
     <p class="intro" data-copy="offlineIntro"></p>
     <div class="auto-actions">
-     <a class="primary" href="/playground.html"><i data-ic="play"></i>Playground</a>
+     <a class="primary" href="/playground.html?example=places"><i data-ic="play"></i><span data-copy="start">Try one message</span></a>
      <a class="btn" href="/teach.html" data-copy="teach">Train your own</a>
-     <a class="btn shelf-link" href="/library"><i data-ic="book"></i> Echo Library</a>
+     <a class="btn shelf-link" href="/library"><i data-ic="book"></i><span data-copy="books">Echo Library</span></a>
     </div>
    </div>
    <div id="autopilot" hidden>
     <div class="auto-intro"><span id="crew-engine" data-copy="classification">Classification</span><i></i><strong id="crew-state"></strong><span id="crew-cycle"></span></div>
     <h1 id="crew-title"></h1>
     <p class="intro" data-copy="intro"></p>
+    <div class="auto-actions first-actions">
+     <a class="primary" href="/playground.html?example=places"><i data-ic="play"></i><span data-copy="start">Try one message</span></a>
+     <a class="btn" href="/teach.html" data-copy="teach">Train your own</a>
+    </div>
     <div class="auto-stage"><strong id="crew-name"></strong><span id="crew-count"></span></div>
     <div id="crew-progress" aria-hidden="true"></div>
     <div id="crew"></div>
     <div class="auto-actions">
-     <a class="primary" href="/playground.html"><i data-ic="play"></i>Playground</a>
-     <a class="btn" href="/teach.html" data-copy="teach">Train your own</a>
-     <a class="btn shelf-link" href="/library"><i data-ic="book"></i> Echo Library</a>
+     <a class="btn shelf-link" href="/library"><i data-ic="book"></i><span data-copy="books">Echo Library</span></a>
      <button id="crew-activity" class="btn"></button>
     </div>
     <p id="crew-problem" role="status" hidden></p>
@@ -161,19 +163,20 @@
   <a class="lens-link" href="/playground.html"><span data-copy="browse">All models</span> ↗</a>
  </div>
  <p data-copy="private"></p>
+ <p class="pass-note" data-copy="passHelp"></p>
  <div id="examples"></div>
 </section>
 </main>
 <footer><div class="wrap footin">
 <a href="#lab" class="logo" aria-label="Spyrm lab"><img alt="spyrm" src="/art/spyrm-ink.svg"></a>
  <a href="/research.html"><i data-ic="lab"></i><span data-copy="research">Language lab</span></a>
- <a href="/library"><i data-ic="book"></i>Echo Library</a>
+ <a href="/library"><i data-ic="book"></i><span data-copy="books">Echo Library</span></a>
  <a href="/pass.html">Lab Pass</a>
- <a href="/source/"><i data-ic="code"></i>Open source</a>
+ <a href="/source/"><i data-ic="code"></i><span data-copy="openSource">Open source</span></a>
  <a href="/spyrm-source.zip" download><i data-ic="download"></i><span data-copy="archive">Source ZIP</span></a>
  <!-- profile -->
  <span>MIT</span>
-<a href="/studio.html">Model Arena</a>
+<a href="/studio.html" data-copy="arena">Model Arena</a>
 <a class="return" href="#lab" aria-label="Back to top" title="Back to top"><i data-ic="up"></i></a>
 </div></footer>
 <dialog id="dialog"></dialog>

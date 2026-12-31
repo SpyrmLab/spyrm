@@ -12,6 +12,36 @@ Watch the [read-only lab](public-site.md). Follow live classifier decisions and 
 
 Choose **Train your own** for a classifier trained entirely in your browser. Edit the example groups, fit the model and review its mistakes. For side-by-side comparisons of existing checkpoints, open **Playground** and choose **Run 24 checks**. The [field test guide](field-tests.md) explains how to replay the result from the JSON weights.
 
+### Follow one message
+
+**Try one message** opens Places & directions when that task is available. Switch between the English and Indonesian examples. A classifier assigns a category to a message. For “Where is the nearest restaurant?” the intended category is `SearchPlace`. “How do I get to the station?” asks for `GetDirections`. The demo does not call a map, answer the question or place a booking.
+
+A score measures the match to one category on this input. A threshold is the minimum score to suggest a category. Review (`oos`) means no feature matched or the top score fell below the threshold. Ask the sender to clarify if needed. Check sensitive requests and disagreements manually. Matching predictions can both be wrong.
+
+Validation helps choose a checkpoint. To estimate accuracy on your own traffic, test on a separate set of new messages, label them first, and count mistakes in each language. In the [paired Places diagnostic](places-check.md), two English-trained models held every Indonesian message for review. Switch the interface to Bahasa Indonesia to read the label names. Messages typed by visitors and the codes returned by the model stay unchanged.
+
+To integrate, download a model JSON. Use the [browser trainer example](../README.md#train-in-the-browser) and the code under **Use the JSON in your app** in the trainer. Start with suggestions a person can override. Check exported vocabulary before sharing a model.
+
+### Check browser traffic
+
+[The optional visitor check](../scripts/visitor-check.mjs) runs against a [local visitor site](public-site.md) with Places available. With Playwright and its browsers installed in a test environment, run this from the source folder. Set the origin to the actual visitor port.
+
+```sh
+node --input-type=module <<'JS'
+import {chromium, webkit} from 'playwright'
+import {visitorCheck} from './scripts/visitor-check.mjs'
+for (const engine of [chromium, webkit]) {
+  const browser = await engine.launch()
+  try { console.log(await visitorCheck(browser, 'http://127.0.0.1:4940')) }
+  finally { await browser.close() }
+}
+JS
+```
+
+The check inserts a synthetic marker in Playground, training rows and the trained model's input. It inspects HTTP request URLs, available headers and bodies observed by Playwright, page WebSocket creation, local and session storage and two downloaded JSON files. In local Chrome and WebKit checks the requests observed were same-origin GETs. The marker was absent from those requests, Web Storage and the Places test report. The exported Pieces model contained fragments of the training word.
+
+Model files, scripts and interface assets still require network requests. These observations cover this build and these interactions only. They cannot rule out transformed data, unobserved browser traffic, extensions, persistence elsewhere, other features or changes to hosting. Use non-sensitive examples. No independent security audit has been performed.
+
 ## Lab Pass
 
 [Compare a real Tool router trial](http://127.0.0.1:4940/pass.html) in the visitor preview. Try both models locally, inspect all 24 diagnostic messages and download the weights. The recorded trial failed its goal despite gaining one correct decision overall.

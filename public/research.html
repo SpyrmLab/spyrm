@@ -15,7 +15,7 @@
 <script type="module" src="/research.mjs"></script>
 </head>
 <body>
-<a class="jump-main" href="#main-content">Skip to main content</a>
+<a class="jump-main" data-text="skip" href="#main-content">Skip to main content</a>
 <header>
  <a id="home" href="/" aria-label="Spyrm"><img width="119" height="28" alt="spyrm" src="/art/spyrm.svg"></a>
  <nav>
@@ -149,7 +149,7 @@
     </div>
     <div class="spread">
       <strong id="test-name"></strong>
-      <div id="seeds" role="group" aria-label="Seed"><button data-seed="0" aria-pressed="true" data-text="both"></button><button data-seed="42" aria-pressed="false">42</button><button data-seed="91" aria-pressed="false">91</button></div>
+      <div id="seeds" role="group" data-label="seed"><button data-seed="0" aria-pressed="true" data-text="both"></button><button data-seed="42" aria-pressed="false">42</button><button data-seed="91" aria-pressed="false">91</button></div>
     </div>
     <details class="choices" id="retest" hidden>
       <summary id="version-title"><span data-text="compareVersions"></span> · Pythia 1.5.0</summary>

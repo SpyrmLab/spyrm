@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // A read-only entry point. All six actors and the gallery are driven by
 // observations from the lab, independently of the animation clock.
+import {sampleTexts} from './play-labels.mjs'
 import {icons,icon} from './icons.mjs'
 import {preferences,locale,t,number} from './i18n.mjs'
 import {agentView,connectView,select} from './agents-view.mjs'
@@ -13,6 +14,14 @@ import {draftWords} from './lang/draft.mjs'
 
 const $=id=>document.getElementById(id)
 const languages=['en','es','fr','de','pt','ja','ko','zh','id']
+const guidance={
+  intro:['Spyrm is a research lab for teams sorting customer messages. Watch Echo and five agents train small models. Playground suggests a category. It can’t reply, look up restaurants or make bookings.','Spyrm adalah lab riset untuk tim layanan pelanggan. Echo dan lima agen belajar memilah pesan. Di Playground, model menyarankan kategori tanpa membalas, mencari restoran, atau memesan meja.'],
+  offlineIntro:['Test how small models sort customer messages. This research demo suggests categories without replying, searching or booking.','Coba pilah pesan pelanggan dengan model kecil. Demo riset ini hanya menyarankan kategori. Ia tidak membalas, mencari tempat, atau memesan apa pun.'],
+  start:['Try one message','Coba satu pesan'],books:['Echo Library','Pustaka Echo'],openSource:['Open source','Kode sumber terbuka'],
+  arena:['Model Arena','Arena model'],
+  private:['Pick a task to try an example in your browser. Validation counts correct decisions on data used to choose a model. Test on fresh messages before using it with customers.','Pilih tugas untuk mencoba contoh di peramban. Validasi menghitung keputusan benar pada data untuk memilih model. Uji lagi dengan pesan baru sebelum dipakai untuk pelanggan.'],
+  passHelp:['Lab Pass shows which experiments met their targets and which fell short.','Lab Pass mencatat eksperimen yang mencapai sasaran dan yang gagal.']
+}
 const phrases={
   classification:'Classification|Clasificación|Classification|Klassifizierung|Classificação|テキスト分類|텍스트 분류|文本分类|Klasifikasi',
   research:'Language lab|Lab de idioma|Labo de langues|Sprachlabor|Lab de idiomas|言語ラボ|언어 연구실|语言实验室|Lab bahasa',
@@ -30,7 +39,15 @@ const phrases={
   browse:'All models|Todos los modelos|Tous les modèles|Alle Modelle|Todos os modelos|全モデル|모든 모델|全部模型|Semua model',
   private:'Pick a task and try your own text. Predictions run in your browser.|Elige una tarea y prueba tu texto. Las predicciones se ejecutan en tu navegador.|Choisissez une tâche et testez votre texte. Les prédictions sont faites dans votre navigateur.|Wähle eine Aufgabe und teste deinen Text. Dein Browser berechnet die Vorhersagen.|Escolha uma tarefa e teste seu texto. As previsões rodam no navegador.|タスクを選び、自分の文章で試せます。予測はブラウザ内で行われます。|작업을 선택하고 직접 텍스트를 입력하세요. 예측은 브라우저에서 실행됩니다.|选择任务并输入自己的文本。预测在浏览器中运行。|Pilih tugas dan coba teksmu sendiri. Prediksi dijalankan di browser.'
 }
-const copy=key=>phrases[key]?.split('|')[languages.indexOf(locale().slice(0,2))]??word(key)
+function copy(key){
+  const lang=locale().slice(0,2)
+  const original=phrases[key]?.split('|')[languages.indexOf(lang)]
+  if(Object.hasOwn(guidance,key)){
+    if(lang==='id')return guidance[key][1]
+    if(!original||lang==='en')return guidance[key][0]
+  }
+  return original??word(key)
+}
 const header=document.querySelector('.top'),nav=header.querySelector('nav')
 const links=[...nav.querySelectorAll('a[href^="#"]')]
 let queued=false,tab='events',first=true,failed=false,catalog=[],galleryKey,galleryRetry,request=0
@@ -157,7 +174,8 @@ function examples(){
     a.dataset.actor=actors.includes(best.actor)?best.actor:'Echo'
     a.innerHTML='<strong></strong><span translate="no"></span><small></small>'+icon('forward')
     a.children[0].textContent=t(dataset.name)
-    a.children[1].textContent=dataset.sample
+    const prompts=sampleTexts(dataset,locale().slice(0,2))
+    a.children[1].textContent=prompts[0]||dataset.sample
     a.children[2].textContent=t('Validation')+'  '+number(best.correct)+' / '+number(best.total)
     el.append(a)
   }
@@ -226,7 +244,7 @@ function placeLesson(connected){
   const lesson=$('live-lesson')
   if(lesson.parentElement===slot)return
   const focused=document.activeElement===lesson
-  slot.querySelector('.intro').after(lesson)
+  slot.querySelector('.first-actions,.auto-actions').after(lesson)
   if(focused)lesson.focus({preventScroll:true})
 }
 function status(snapshot,online){
@@ -253,6 +271,9 @@ function status(snapshot,online){
 }
 function translate(){
   for(const el of document.querySelectorAll('[data-copy]'))el.textContent=copy(el.dataset.copy)
+  const library=document.querySelector('.library-entry')
+  library.title=library.ariaLabel=copy('books')
+  library.querySelector('span').textContent=locale()==='id-ID'?'Pustaka':'Library'
   const download=document.querySelector('.download-entry')
   if(download)download.title=download.ariaLabel=copy('getApp')+' Spyrm'
   document.title='Spyrm · '+copy('lab')

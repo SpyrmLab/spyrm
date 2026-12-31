@@ -28,7 +28,7 @@ export const assets=[
   'trace.mjs','i18n.mjs','icons.mjs','appearance.js','pond.mjs','pond-life.mjs',
   'observatory.mjs','echo-glass.mjs','echo-shape.mjs','echo-motion.mjs','swim.mjs',
   'relay.mjs','school.mjs','school-view.mjs','water-light.mjs','vendor/three.js','vendor/three-core.js',
-  'playground.html','field-test.mjs','field-pack.mjs','playground.css','playground.mjs','play-models.mjs','play-echo.mjs',
+  'playground.html','field-test.mjs','field-pack.mjs','places-check.mjs','play-labels.mjs','play-guide.mjs','playground.css','playground.mjs','play-models.mjs','play-echo.mjs',
   'current-path.mjs','shoal.mjs','shoal-render.mjs','echo-render.mjs','play-text.mjs','lang/catalog.mjs',
   'lab.css','collection.css','observatory.css','current.css','studio.css','opening.css','trace.css','team.css',
   'regional.css','fonts/spyrm-ui-sc.woff2','fonts/spyrm-ui-jp.woff2','fonts/spyrm-ui-kr.woff2',

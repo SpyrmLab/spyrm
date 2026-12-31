@@ -8,3 +8,9 @@ $('save-tool').onclick=()=>{
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),15000)
 }
+
+const pause=$('pause-school')
+pause.hidden=calm
+pause.onclick=()=>{
+  pause.setAttribute('aria-pressed',String(pause.getAttribute('aria-pressed')!=='true'))
+}

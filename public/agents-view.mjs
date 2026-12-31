@@ -3,13 +3,15 @@ import {t,locale,number} from './i18n.mjs'
 import {icon} from './icons.mjs'
 import {agentText} from './lang/agents.mjs'
 import {teamText} from './lang/team.mjs'
-import {createLens,word,actors as names} from './agents-observe.mjs'
+import {createLens,word,duration,actors as names} from './agents-observe.mjs'
+import {localLabel} from './play-labels.mjs'
 import {drawTrace} from './trace.mjs'
 
 const $=id=>document.getElementById(id)
 
 const languages=['en','es','fr','de','pt','ja','ko','zh','id']
 const tr=key=>teamText[key]?.split('|')[languages.indexOf(locale().slice(0,2))]??t(key)
+const displayLabel=label=>locale()==='id-ID'&&typeof label==='string'?localLabel(label,'id'):label
 const title=id=>{
   if(!id)return ''
   const builtIn={inbox:'Support inbox',tools:'Tool router',travel:'Travel desk'}[id]
@@ -30,7 +32,8 @@ function action(id,dataset,topics){
   const choice=id.match(/^(.+)_(balanced|safe)$/)
   if(!choice)return txt(id)
   const field=choice[1].match(/^field_([a-z])$/)
-  const topic=field?(topics?.[field[1].charCodeAt(0)-97]||title(dataset)):title(choice[1])
+  const source=field&&topics?.[field[1].charCodeAt(0)-97]
+  const topic=source?t(source):title(field?dataset:choice[1])
   return [topic,txt(choice[2])].filter(Boolean).join(' · ')
 }
 function clock(ms){
@@ -64,16 +67,16 @@ const task=k=>txt(k==='prioritize'?'priority':k)
 function info(e){
   const bits=[]
   if(e.action)bits.push(action(e.action,null,e.topics))
-  if(e.label&&Number.isFinite(e.missed))bits.push(e.label+' · '+word('mistakes')+' '+number(e.missed)+' / '+number(e.total))
+  if(e.label&&Number.isFinite(e.missed))bits.push(displayLabel(e.label)+' · '+word('mistakes')+' '+number(e.missed)+' / '+number(e.total))
   if(e.mode)bits.push(t(e.mode))
-  if(e.name)bits.push(e.name)
+  if(e.name)bits.push(t(e.name))
   if(Number.isFinite(e.count))bits.push(number(e.count))
   if(e.total&&Number.isFinite(e.done))bits.push(number(e.done)+' / '+number(e.total))
   if(Number.isFinite(e.rows))bits.push(number(e.rows)+' '+tr('rows').toLowerCase())
   if(e.accuracy!=null)bits.push(pct(e.accuracy))
-  if(e.ms)bits.push((e.ms/1000).toFixed(2)+' s')
+  if(e.ms)bits.push(duration(e.ms,2))
   if(e.topics?.length&&!e.action){
-    bits.push(e.topics.join(', '))
+    bits.push(e.topics.map(name=>t(name)).join(', '))
     if(e.options)bits.push(txt('balanced')+' / '+txt('safe'))
   }else if(e.options)bits.push(e.options.map(option=>action(option)).join(' · '))
   if(e.problem)bits.push(e.problem)
@@ -260,7 +263,7 @@ function benchmark(refresh){
   const choice=h.improved?h.chosen:txt('previous')
   const picked=h.rows.find(r=>r.reason==='promoted')||h.before
   el(name,'b',title(h.dataset)+' · '+choice)
-  el(name,'small',txt('cycle')+' '+h.cycle+'  /  '+(h.duration/1000).toFixed(1)+' s  /  '+txt(h.goal))
+  el(name,'small',txt('cycle')+' '+h.cycle+'  /  '+duration(h.duration)+'  /  '+txt(h.goal))
   const test=el(hero,'div')
   el(test,'strong',h.test.correct+' / '+h.test.total+'  ·  '+pct(h.test.accuracy))
   el(test,'small',h.test.fresh?t('Test accuracy'):txt('unchanged'))
@@ -276,11 +279,12 @@ function benchmark(refresh){
   picker.onchange=()=>{activeCycle=+picker.value;benchmark(true)}
   if(h.events?.length)button(controls,word('playback')+' ↗',()=>lens.showReplay(h.cycle))
   if(controller.inspect)button(controls,txt('inspect')+' ↗',()=>controller.inspect(h.id))
+  el(host,'p',word('splitGuide'),'lens-guide')
   if(h.weak?.errors){
     const audit=el(host,'div',null,'lens-diagnosis')
     audit.dataset.actor='Kip'
     el(audit,'b','Kip · '+word('weak'))
-    el(audit,'strong',h.weak.label)
+    el(audit,'strong',displayLabel(h.weak.label)).title=h.weak.label
     el(audit,'small',word('mistakes')+'   '+number(h.weak.errors)+' / '+number(h.weak.total))
   }
   const wrap=el(host,'div',null,'ob-scroll'),table=el(wrap,'table')
@@ -298,7 +302,7 @@ function benchmark(refresh){
   const play=el(host,'a',word('tryModel')+' ↗','lens-link')
   play.href='/playground.html?dataset='+encodeURIComponent(h.dataset)
   const falseAccepts=h.test.unknown?'   ·   '+t('False accepts')+'  '+h.test.unknownSent+' / '+h.test.unknown:''
-  el(host,'p',t('Centroid baseline')+' '+pct(h.test.baseline)+falseAccepts+'   ·   '+tr('choices'))
+  el(host,'p',word('centroid')+' '+pct(h.test.baseline)+' (n = '+number(h.test.total)+')'+falseAccepts+'   ·   '+tr('choices'))
 }
 function network(rebuild){
   const host=$('ob-trace')

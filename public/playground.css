@@ -262,3 +262,54 @@ main>:is(.foot,footer):last-child:before{
  body:not(.calm) main#main-content{width:calc(100% - 36px);margin-left:9px}
 }
 @media print{#shoal,#pause-school{display:none}}
+
+/* Guided comparison. Keep contrast against the existing translucent surface. */
+#workbench .step{font-weight:670;font-size:1rem;color:var(--ink);margin:0}
+#workbench .sample-head{margin:12px 0 2px}
+#workbench #about,#input-hint,#workbench #distribution p,#workbench footer,#workbench .metric,#workbench .detail,#workbench #field-results :is(p,small){color:var(--muted);font-size:.9375rem;line-height:1.5}
+#input-hint{margin:0 0 12px;max-width:78ch}
+#workbench .test-head button{font-size:.9375rem;min-height:42px}
+#pair-samples,#diagnostics>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px}
+#workbench #pair-samples button,#diagnostics button{color:var(--b);text-decoration:underline;text-underline-offset:4px}
+#workbench #compare>.step{margin:20px 0 10px}
+#workbench #models{margin-top:0}
+#workbench #verdict{font-size:1rem;margin:14px 0 4px}
+#action{font-size:1rem;line-height:1.5;margin:0 auto 10px;text-align:center;max-width:68ch;text-wrap:pretty}
+#workbench .explain{border-block:1px solid var(--line);padding:2px 0;margin:14px 0}
+#workbench .explain summary{cursor:pointer;font-weight:650;color:var(--b);padding:10px 0;font-size:1rem}
+#workbench .explain p{font-size:1rem;max-width:78ch;line-height:1.55;margin-bottom:12px;overflow-wrap:anywhere}
+#workbench #apply{border-bottom:0;margin:0 0 10px}
+#workbench #diagnostics{margin-bottom:12px;font-size:1rem}
+#workbench #field-note{margin-top:8px;max-width:76ch}
+#workbench :is(.axis,li,.download,.download a,#length,#counts span+span,#test-cases span+span){font-size:.875rem}
+#workbench :is(li strong,#counts,#test-cases){font-size:.9375rem;line-height:1.38}
+#workbench .tools{flex-wrap:wrap}
+#workbench .tools button{min-height:34px}
+#workbench .detail{font-size:.875rem}
+#workbench .metric,#workbench .detail,#workbench h2{hyphens:auto}
+#workbench .detail{overflow-wrap:anywhere}
+#workbench .metric{margin-top:6px}
+#workbench .input:focus-within,#workbench #test-cases:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media(max-width:680px){
+ #workbench .pair{gap:22px}
+ #workbench #models h2{font-size:clamp(1.12rem,5vw,1.5rem)}
+ #workbench #models .detail,#workbench #models .metric{font-size:.875rem}
+ #workbench #graph li{--percent:3.65em;gap:4px}
+ #workbench #graph li strong{font-size:.875rem}
+ #workbench #length{font-size:.8125rem}
+ #workbench .tools{padding:0 9px 5px;gap:4px}
+ #workbench .test-head{gap:4px}
+ #workbench .test-head .task{width:100%}
+ #workbench #counts>div{grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr));gap:6px}
+ #workbench .solo #counts>div{grid-template-columns:2fr 1fr}
+ #workbench .test-head button{font-size:.9rem}
+}
+#workbench .selection-note{margin:-4px 0 10px;font-size:.9375rem;color:var(--muted)}
+#example-origin{display:block;margin:8px 12px 0;color:var(--muted);font-size:.875rem}
+#counts>div:last-child{border-top:1px solid var(--line)}
+#workbench #counts [role=columnheader] small{font:500 .875rem/1.4 Tasa,sans-serif}
+#workbench #counts [role=columnheader]{font-weight:650}
+@media(max-width:450px){
+ #workbench #counts [role=columnheader] small{display:none}
+ #workbench #counts>div:nth-child(2){font-size:1rem}
+}

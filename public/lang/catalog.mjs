@@ -37,6 +37,13 @@ const index=new Map(rows.map(text=>{
   const row=text.split('|')
   return [row[0],row]
 }))
+const extraID={
+  'Card requests':'Kendala kartu','Top up requests':'Isi ulang saldo',
+  'Transfer requests':'Transfer dana','Time off requests':'Cuti','List requests':'Daftar belanja dan tugas',
+  'Compare 4 intents grouped by a shared term in the live catalog.':'Bedakan empat maksud pesan dengan istilah yang serupa.',
+  'Compare 5 intents grouped by a shared term in the live catalog.':'Bedakan lima maksud pesan dengan istilah yang serupa.'
+}
 export function catalogText(lang,key){
+  if(lang==='id'&&Object.hasOwn(extraID,key))return extraID[key]
   return index.get(key)?.[columns.indexOf(lang)]||key
 }

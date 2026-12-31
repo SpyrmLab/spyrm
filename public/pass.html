@@ -83,9 +83,9 @@
     <a id="record" class="file" download><i data-ic="download"></i><span data-text="saveField"></span></a>
    </div>
    <h2 id="verdict-title"></h2>
-   <p class="note" data-text="conditions"></p>
+   <p class="note" id="criteria" data-text="conditions"></p>
    <p id="reason" hidden></p>
-   <table id="results" aria-labelledby="verdict-title">
+   <table id="results" aria-labelledby="verdict-title" aria-describedby="criteria limits">
     <thead>
      <tr>
       <td></td>
@@ -95,9 +95,11 @@
     </thead>
     <tbody></tbody>
    </table>
+   <p class="note" id="limits" data-text="limits"></p>
    <details id="timeline" hidden>
     <summary data-text="log"></summary>
     <p class="note" id="strategy"></p>
+    <p class="note" id="splits"></p>
     <div id="events"></div>
    </details>
   </section>
@@ -107,7 +109,7 @@
     <p class="note meta"><i data-ic="lock"></i><span data-text="private"></span></p>
    </div>
    <div class="input">
-    <textarea id="message" lang="en" dir="auto" rows="2" maxlength="512" data-label="try" data-hint="message" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <textarea id="message" lang="en" dir="auto" rows="2" maxlength="512" data-label="try" data-hint="message" aria-describedby="scoring" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
     <div class="tools">
      <button id="sample"><i data-ic="reset"></i><span data-text="sample"></span></button>
      <span id="length"></span>
@@ -119,13 +121,13 @@
     <div><strong data-text="challenger"></strong><p class="prediction"></p><p class="detail"></p></div>
    </div>
    <div id="verdict"></div>
-   <p class="note" data-text="hint"></p>
+   <p class="note" id="scoring" data-text="scoring"></p>
   </section>
   <section class="sheet" aria-labelledby="field">
    <div class="spread">
     <h2 id="field">Field 01</h2><p class="meta"><span data-text="correctCount"></span><span id="field-count"></span></p>
    </div>
-   <p class="note" data-text="fieldHint"></p>
+   <p class="note" data-text="fieldScope"></p>
    <div id="strip"></div>
    <p class="note" data-text="pick"></p>
    <details>

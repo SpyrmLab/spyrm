@@ -70,3 +70,25 @@ test('Playground and the live view translate the authored catalog and preserve a
   assert.equal(translate('id','Places & directions'),'Tempat dan rute')
   assert.equal(translate('id','Support inbox'),'Kotak bantuan')
 })
+
+test('Indonesian guidance explains review without altering the raw route or example',async()=>{
+  const {localLabel,sampleTexts}=await import('../public/play-labels.mjs')
+  const {guideText}=await import('../public/play-guide.mjs')
+  const shell=readFileSync(new URL('../public/playground.html',import.meta.url),'utf8')
+  for(const [,key] of shell.matchAll(/data-guide="([^"]+)"/g)){
+    for(const lang of ['id','en'])assert.ok(guideText(key,lang)?.trim(),key)
+  }
+  assert.match(guideText('hold','id'),/manual/)
+  assert.match(guideText('score','id'),/80 dari 100/)
+  const group={source:{key:'places'},sample:'Original'}
+  assert.equal(sampleTexts(group,'id')[0],'Di mana restoran terdekat?')
+  assert.equal(sampleTexts(group,'en')[0],'Where is the nearest restaurant?')
+  assert.equal(group.sample,'Original')
+  assert.equal(localLabel('oos','id'),translate('id','review'))
+  assert.equal(localLabel('SearchPlace','id'),'Cari tempat')
+  assert.equal(localLabel('GetDirections','id'),'Petunjuk jalan')
+  assert.equal(localLabel('SearchPlace','en'),'SearchPlace')
+  assert.equal(localLabel('constructor','id'),'constructor')
+  for(const name of ['Card requests','Top up requests','Time off requests','Transfer requests','List requests'])
+    assert.notEqual(translate('id',name),name)
+})

@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: MIT
 import {shell} from './locale-shell.mjs'
 import {passCopy} from './lang/pass.mjs'
+import {localLabel} from './play-labels.mjs'
 import {predict} from './predictor.mjs'
 import {examine} from './field-test.mjs'
 import {checkedModel} from './play-models.mjs'
 
-const {t,$}=shell(passCopy)
+const {t,$,lang}=shell(passCopy)
 const message=$('message'),choice=$('preference')
 const valid=id=>typeof id==='string'&&/^[a-f0-9]{32}$/.test(id)
 const link=id=>'/pass.html?job='+id
-const label=value=>value==='oos'?t('review'):value
+const label=value=>value==='oos'?t('review'):localLabel(value,lang.value)
 const format=n=>new Intl.NumberFormat(document.documentElement.lang,{style:'percent',maximumFractionDigits:1}).format(n)
 const option=name=>name==='Auto'?t('auto'):name+' · '+t(({Mist:'Words',Zip:'Pieces',Drift:'Mixed'})[name])
 function node(tag,text,cls=''){
@@ -60,6 +61,8 @@ function log(){
   if(!events?.length)return
   $('timeline').hidden=false
   $('strategy').textContent=t('specialist')+' · '+option(report.preference||'Auto')
+  $('splits').textContent=[t('training')+' '+report.trainCount,t('validation')+' '+report.validationCount,
+    t('testing')+' '+report.test.total].join(' · ')
   // Show each contiguous stage's last recorded count, including repeats.
   const rows=events.filter((e,i)=>e.step>0&&(e.actor!==events[i+1]?.actor||e.stage!==events[i+1]?.stage))
   $('events').replaceChildren(...rows.map(e=>{
@@ -77,9 +80,17 @@ function results(){
   $('verdict-title').textContent=t(r.pass?'passed':'missed')
   $('name-a').textContent=(r.baselineSource==='builtin'?'Zip · ':'')+t(baseline.mode)
   $('name-b').textContent=r.actor+' · '+t(challenger.mode)
-  const rows=[['correctCount','correct','total'],['known','routed','inScope'],['wrong','wrong','inScope'],['falseForwards','falseForwards','outside']]
+  const rows=[
+    ['correctCount','correct','total'],['known','routed','inScope'],['wrong','wrong','inScope'],
+    ['held','held','inScope'],['falseForwards','falseForwards','outside']
+  ]
   const [a,b]=r.test.checkpoints
-  const unmet=rows.filter(([,key])=>key==='wrong'?b.wrong>a.wrong:key==='falseForwards'?b.falseForwards>=a.falseForwards:b[key]<a[key])
+  const unmet=rows.filter(([,key])=>{
+    if(key==='held')return false // Diagnostic only, outside the four pass criteria.
+    if(key==='wrong')return b.wrong>a.wrong
+    if(key==='falseForwards')return b.falseForwards>=a.falseForwards
+    return b[key]<a[key]
+  })
   $('reason').hidden=!unmet.length
   $('reason').textContent=[t('unmet'),...unmet.map(([label,k])=>t(label)+' ('+a[k]+' → '+b[k]+')')].join(' · ')
   $('results').tBodies[0].replaceChildren(...rows.map(([key,n,d])=>{
@@ -110,11 +121,15 @@ function examples(){
     button.onclick=sample.onclick=()=>select(i,true)
     sample.lang='en'
     const prompt=node('div','')
-    prompt.append(sample,node('small',t('expected')+' · '+label(expected)))
+    const target=node('small',t('expected')+' · '+label(expected))
+    target.title=expected
+    prompt.append(sample,target)
     row.append(prompt)
     routes.forEach((route,j)=>{
       const cls=route===expected?'hit':'miss'
-      row.append(node('span',detail[j],cls))
+      const result=node('span',detail[j],cls)
+      result.title=route
+      row.append(result)
       button.append(node('span',cls==='hit'?'✓':'×',cls))
     })
     $('strip').append(button)
@@ -129,7 +144,9 @@ function compare(){
     const card=$('models').children[i]
     const p=q?predict(q,m):null
     card.querySelector('strong').textContent=(i?'B · ':'A · ')+t(i?'challenger':'baseline')
-    card.querySelector('.prediction').textContent=p?label(p.route):'—'
+    const prediction=card.querySelector('.prediction')
+    prediction.textContent=p?label(p.route):'—'
+    prediction.title=p?.route||''
     card.querySelector('.detail').textContent=p?(p.features?t('score')+' '+format(p.score):t('unseen'))+' · '+t('cut')+' '+format(m.cut):''
     routes.push(p?.route)
   }

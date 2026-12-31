@@ -8,6 +8,15 @@ export const actors=['Echo','Pip','Mist','Zip','Drift','Kip']
 const trainers=actors.slice(2,5)
 const $=id=>document.getElementById(id)
 const date=ms=>new Date(ms).toLocaleString(locale(),{dateStyle:'medium',timeStyle:'short'})
+// Replay and live activity share the same locale-aware elapsed-time labels.
+const durations=new Map()
+export function duration(ms,digits=1){
+  const lang=locale(),key=lang+'/'+digits
+  if(!durations.has(key))durations.set(key,new Intl.NumberFormat(lang,{
+    style:'unit',unit:'second',minimumFractionDigits:digits,maximumFractionDigits:digits
+  }))
+  return durations.get(key).format(ms/1000)
+}
 const set=(e,v)=>{if(e.textContent!==v)e.textContent=v}
 const pct=n=>(n*100).toLocaleString(locale(),{maximumFractionDigits:1})+'%'
 function add(node,kind,text,cls){
@@ -206,7 +215,7 @@ export function createLens({txt,task,info,title,action,clock,select,isWorking,ap
       for(const item of latest)add(picker,'option',label(item)).value=item.cycle
       picker.value=h.cycle
     }
-    add(head,'small',word('archive')+' · '+date(h.time)+' · '+(h.duration/1000).toFixed(1)+' s')
+    add(head,'small',word('archive')+' · '+date(h.time)+' · '+duration(h.duration))
     if(h.test)btn(head,txt('benchmark')+' ↗',()=>inspectCycle(h.cycle))
     if(!h.events?.length){add(region,'p',word('noRecording'));return}
     const events=h.events
@@ -245,7 +254,7 @@ export function createLens({txt,task,info,title,action,clock,select,isWorking,ap
       pos=Math.min(events.length-1,Math.max(0,i))
       const e=events[pos],tasks=frame(events,pos)
       current.dataset.actor=e.actor
-      set(stamp,clock(e.time)+'   /   '+((e.time-(h.started||events[0].time))/1000).toFixed(2)+' s')
+      set(stamp,clock(e.time)+'   /   '+duration(e.time-(h.started||events[0].time),2))
       set(summary,e.actor+' · '+task(e.task))
       set(more,info(e))
       const desc=name=>tasks[name]?task(tasks[name]):'—'
@@ -300,6 +309,7 @@ export function createLens({txt,task,info,title,action,clock,select,isWorking,ap
     add(summary,'h3',word('success'))
     const counts=testCounts(day,data.cycles)
     if(counts)add(summary,'small',word('evaluated')+' '+number(counts.fresh)+' · '+word('reused')+' '+number(counts.reused))
+    add(region,'p',word('testGuide'),'lens-guide')
     const table=add(region,'table',null,'lens-tests')
     const headings=[t('Dataset'),word('inScope'),word('outsideSent'),word('overall')]
     const header=add(add(table,'thead'),'tr')
@@ -337,10 +347,11 @@ export function createLens({txt,task,info,title,action,clock,select,isWorking,ap
     }
     if(snapshot.networkDiscovery===false)add(region,'p',word('inactive'))
     else if(!data.sources.length)add(region,'p',word('noSources'))
+    if(data.sources.length)add(region,'p',word('splitGuide'),'lens-guide')
     for(const src of data.sources){
       const row=add(region,'div',null,'lens-source')
       const label=add(row,'div')
-      add(label,'h3',t(src.name))
+      add(label,'h3',t(src.name)).title=src.name
       add(label,'p',t(src.description||''))
       if(src.attribution)add(label,'small',src.attribution+' · ')
       if(/^https:\/\//.test(src.url)){
@@ -355,7 +366,7 @@ export function createLens({txt,task,info,title,action,clock,select,isWorking,ap
       const proof=add(stats,'details')
       add(proof,'summary','SHA-256 · '+src.digest.slice(0,10)+'…')
       add(proof,'code',src.digest)
-      if(src.revision)add(proof,'code','Revision · '+src.revision)
+      if(src.revision)add(proof,'code',word('revision')+' · '+src.revision)
       if(completed().some(c=>c.dataset===src.id))link(stats,word('tryModel')+' ↗','/playground.html?dataset='+encodeURIComponent(src.id))
     }
   }
