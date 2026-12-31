@@ -4,6 +4,8 @@
 
 We trained 54 adapters from scratch on two model sizes. Each job used 48 training pairs, 12 validation pairs and 48 test prompts for one task. The test prompts include the original 24 and [24 more](transfer-030.md). Three tasks give 144 distinct English test prompts. Each one appears under three training seeds. The comparison measures short, exact replies. It cannot predict performance on Indonesian, open-ended writing, unfamiliar categories or real support traffic.
 
+[Follow-up on 48 additional CPU prompts](cpu-followup.md) · Both Spyrm schedules matched 125 of 144 attempts. Langrad matched 122. This separate test covers only tickets and travel.
+
 ## Exact answers
 
 **With Qwen on Metal, Spyrm matched 416 of 432 answers and Langrad matched 413.** Both matched 207 of 216 on the new prompts. With SmolLM2 on CPU, Langrad led by nine replies overall. Changing the Spyrm ordering on CPU gained two answers on the original set and lost two on the new set. We kept the standard training mode available.

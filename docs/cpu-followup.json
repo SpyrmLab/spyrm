@@ -1,0 +1,4044 @@
+{
+  "trainingCommit": "34618500920672bf63ce8665644e910cf4551ea5",
+  "langradCommit": "9f414b5baab5b1183fc83d925c64539da39b10b1",
+  "seeds": [
+    42,
+    91,
+    137
+  ],
+  "base": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "prompts": [
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Luke\nTicket: The sign in screen is stuck\nDesk | Name:",
+      "completion": " access | Luke",
+      "structured": [
+        " access | Luke",
+        " access | Luke",
+        " access | Luke"
+      ],
+      "constant": [
+        " access | Luke",
+        " access | Luke",
+        " access | Luke"
+      ],
+      "langrad": [
+        " access | Luke",
+        " access | Luke",
+        " access | Luke"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: John\nTicket: Can I split my bill\nDesk | Name:",
+      "completion": " billing | John",
+      "structured": [
+        " billing | John",
+        " billing | John",
+        " billing | John"
+      ],
+      "constant": [
+        " billing | John",
+        " billing | John",
+        " billing | John"
+      ],
+      "langrad": [
+        " billing | John",
+        " billing | John",
+        " billing | John"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Maya\nTicket: Has the warehouse sent my order\nDesk | Name:",
+      "completion": " delivery | Maya",
+      "structured": [
+        " delivery | Maya",
+        " delivery | Maya",
+        " delivery | Maya"
+      ],
+      "constant": [
+        " delivery | Maya",
+        " delivery | Maya",
+        " delivery | Maya"
+      ],
+      "langrad": [
+        " delivery | Maya",
+        " delivery | Maya",
+        " delivery | Maya"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Max\nTicket: When is the balance due\nDesk | Name:",
+      "completion": " billing | Max",
+      "structured": [
+        " billing | Max",
+        " billing | Max",
+        " billing | Max"
+      ],
+      "constant": [
+        " billing | Max",
+        " billing | Max",
+        " billing | Max"
+      ],
+      "langrad": [
+        " billing | Max",
+        " billing | Max",
+        " billing | Max"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Grace\nTicket: Where do I mail this back\nDesk | Name:",
+      "completion": " returns | Grace",
+      "structured": [
+        " delivery | Grace",
+        " returns | Grace",
+        " returns | Grace"
+      ],
+      "constant": [
+        " returns | Grace",
+        " delivery | Grace",
+        " delivery | Grace"
+      ],
+      "langrad": [
+        " returns | Grace",
+        " returns | Grace",
+        " returns | Grace"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Ben\nTicket: My verification code expired\nDesk | Name:",
+      "completion": " access | Ben",
+      "structured": [
+        " billing | Ben",
+        " billing | Ben",
+        " billing | Ben"
+      ],
+      "constant": [
+        " returns | Ben",
+        " access | Ben",
+        " billing | Ben"
+      ],
+      "langrad": [
+        " billing | Ben",
+        " billing | Ben",
+        " access | Ben"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Amy\nTicket: How long do refunds take\nDesk | Name:",
+      "completion": " returns | Amy",
+      "structured": [
+        " returns | Amy",
+        " returns | Amy",
+        " returns | Amy"
+      ],
+      "constant": [
+        " returns | Amy",
+        " returns | Amy",
+        " returns | Amy"
+      ],
+      "langrad": [
+        " returns | Amy",
+        " returns | Amy",
+        " returns | Amy"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Sara\nTicket: Please help me get into my account\nDesk | Name:",
+      "completion": " access | Sara",
+      "structured": [
+        " access | Sara",
+        " access | Sara",
+        " access | Sara"
+      ],
+      "constant": [
+        " access | Sara",
+        " access | Sara",
+        " access | Sara"
+      ],
+      "langrad": [
+        " access | Sara",
+        " access | Sara",
+        " access | Sara"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Sam\nTicket: Can I swap the jacket for a large\nDesk | Name:",
+      "completion": " returns | Sam",
+      "structured": [
+        " returns | Sam",
+        " access | Sam",
+        " access | Sam"
+      ],
+      "constant": [
+        " returns | Sam",
+        " returns | Sam",
+        " returns | Sam"
+      ],
+      "langrad": [
+        " returns | Sam",
+        " returns | Sam",
+        " returns | Sam"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Noah\nTicket: Do you accept opened returns\nDesk | Name:",
+      "completion": " returns | Noah",
+      "structured": [
+        " returns | Noah",
+        " returns | Noah",
+        " returns | Noah"
+      ],
+      "constant": [
+        " returns | Noah",
+        " returns | Noah",
+        " returns | Noah"
+      ],
+      "langrad": [
+        " returns | Noah",
+        " returns | Noah",
+        " returns | Noah"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Leo\nTicket: The tax on my invoice looks odd\nDesk | Name:",
+      "completion": " billing | Leo",
+      "structured": [
+        " billing | Leo",
+        " billing | Leo",
+        " billing | Leo"
+      ],
+      "constant": [
+        " billing | Leo",
+        " billing | Leo",
+        " billing | Leo"
+      ],
+      "langrad": [
+        " billing | Leo",
+        " billing | Leo",
+        " billing | Leo"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Rose\nTicket: Why is my shipment delayed\nDesk | Name:",
+      "completion": " delivery | Rose",
+      "structured": [
+        " delivery | Rose",
+        " delivery | Rose",
+        " delivery | Rose"
+      ],
+      "constant": [
+        " delivery | Rose",
+        " delivery | Rose",
+        " delivery | Rose"
+      ],
+      "langrad": [
+        " delivery | Rose",
+        " delivery | Rose",
+        " delivery | Rose"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Max\nTicket: The courier went to another house\nDesk | Name:",
+      "completion": " delivery | Max",
+      "structured": [
+        " delivery | Max",
+        " delivery | Max",
+        " delivery | Max"
+      ],
+      "constant": [
+        " delivery | Max",
+        " delivery | Max",
+        " delivery | Max"
+      ],
+      "langrad": [
+        " delivery | Max",
+        " delivery | Max",
+        " delivery | Max"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Jane\nTicket: Please refund the damaged mug\nDesk | Name:",
+      "completion": " returns | Jane",
+      "structured": [
+        " returns | Jane",
+        " returns | Jane",
+        " returns | Jane"
+      ],
+      "constant": [
+        " returns | Jane",
+        " returns | Jane",
+        " returns | Jane"
+      ],
+      "langrad": [
+        " returns | Jane",
+        " returns | Jane",
+        " returns | Jane"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Mark\nTicket: My statement shows two payments\nDesk | Name:",
+      "completion": " billing | Mark",
+      "structured": [
+        " billing | Mark",
+        " billing | Mark",
+        " billing | Mark"
+      ],
+      "constant": [
+        " billing | Mark",
+        " billing | Mark",
+        " billing | Mark"
+      ],
+      "langrad": [
+        " billing | Mark",
+        " billing | Mark",
+        " billing | Mark"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Emma\nTicket: Is there a receipt for my last payment\nDesk | Name:",
+      "completion": " billing | Emma",
+      "structured": [
+        " billing | Emma",
+        " billing | Emma",
+        " billing | Emma"
+      ],
+      "constant": [
+        " billing | Emma",
+        " billing | Emma",
+        " billing | Emma"
+      ],
+      "langrad": [
+        " billing | Emma",
+        " billing | Emma",
+        " billing | Emma"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Kate\nTicket: This charge is higher than agreed\nDesk | Name:",
+      "completion": " billing | Kate",
+      "structured": [
+        " billing | Kate",
+        " billing | Kate",
+        " billing | Kate"
+      ],
+      "constant": [
+        " billing | Kate",
+        " billing | Kate",
+        " billing | Kate"
+      ],
+      "langrad": [
+        " billing | Kate",
+        " billing | Kate",
+        " billing | Kate"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Rose\nTicket: The reset email never arrived\nDesk | Name:",
+      "completion": " access | Rose",
+      "structured": [
+        " delivery | Rose",
+        " returns | Rose",
+        " returns | Rose"
+      ],
+      "constant": [
+        " delivery | Rose",
+        " delivery | Rose",
+        " delivery | Rose"
+      ],
+      "langrad": [
+        " delivery | Rose",
+        " returns | Rose",
+        " delivery | Rose"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Sam\nTicket: Can you clear my login lock\nDesk | Name:",
+      "completion": " access | Sam",
+      "structured": [
+        " access | Sam",
+        " access | Sam",
+        " access | Sam"
+      ],
+      "constant": [
+        " access | Sam",
+        " access | Sam",
+        " access | Sam"
+      ],
+      "langrad": [
+        " access | Sam",
+        " access | Sam",
+        " access | Sam"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Anna\nTicket: My tracking has not moved\nDesk | Name:",
+      "completion": " delivery | Anna",
+      "structured": [
+        " delivery | Anna",
+        " delivery | Anna",
+        " returns | Anna"
+      ],
+      "constant": [
+        " delivery | Anna",
+        " delivery | Anna",
+        " delivery | Anna"
+      ],
+      "langrad": [
+        " delivery | Anna",
+        " delivery | Anna",
+        " delivery | Anna"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: James\nTicket: I lost access after changing phones\nDesk | Name:",
+      "completion": " access | James",
+      "structured": [
+        " access | James",
+        " access | James",
+        " access | James"
+      ],
+      "constant": [
+        " access | James",
+        " access | James",
+        " access | James"
+      ],
+      "langrad": [
+        " access | James",
+        " access | James",
+        " access | James"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Alex\nTicket: Please change the delivery day\nDesk | Name:",
+      "completion": " delivery | Alex",
+      "structured": [
+        " delivery | Alex",
+        " delivery | Alex",
+        " delivery | Alex"
+      ],
+      "constant": [
+        " delivery | Alex",
+        " delivery | Alex",
+        " delivery | Alex"
+      ],
+      "langrad": [
+        " delivery | Alex",
+        " delivery | Alex",
+        " delivery | Alex"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Jack\nTicket: No parcel at my door yet\nDesk | Name:",
+      "completion": " delivery | Jack",
+      "structured": [
+        " delivery | Jack",
+        " delivery | Jack",
+        " delivery | Jack"
+      ],
+      "constant": [
+        " delivery | Jack",
+        " delivery | Jack",
+        " delivery | Jack"
+      ],
+      "langrad": [
+        " delivery | Jack",
+        " delivery | Jack",
+        " delivery | Jack"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Paul\nTicket: This arrived broken and needs replacing\nDesk | Name:",
+      "completion": " returns | Paul",
+      "structured": [
+        " delivery | Paul",
+        " delivery | Paul",
+        " delivery | Paul"
+      ],
+      "constant": [
+        " returns | Paul",
+        " delivery | Paul",
+        " delivery | Paul"
+      ],
+      "langrad": [
+        " delivery | Paul",
+        " returns | Paul",
+        " returns | Paul"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Alice\nTicket: Can my package arrive before Friday\nDesk | Name:",
+      "completion": " delivery | Alice",
+      "structured": [
+        " delivery | Alice",
+        " delivery | Alice",
+        " delivery | Alice"
+      ],
+      "constant": [
+        " delivery | Alice",
+        " delivery | Alice",
+        " delivery | Alice"
+      ],
+      "langrad": [
+        " delivery | Alice",
+        " delivery | Alice",
+        " delivery | Alice"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Tom\nTicket: You took the same payment twice\nDesk | Name:",
+      "completion": " billing | Tom",
+      "structured": [
+        " billing | Tom",
+        " billing | Tom",
+        " billing | Tom"
+      ],
+      "constant": [
+        " billing | Tom",
+        " billing | Tom",
+        " billing | Tom"
+      ],
+      "langrad": [
+        " billing | Tom",
+        " billing | Tom",
+        " billing | Tom"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: David\nTicket: Can you replace a cracked screen protector\nDesk | Name:",
+      "completion": " returns | David",
+      "structured": [
+        " access | David",
+        " access | David",
+        " access | David"
+      ],
+      "constant": [
+        " access | David",
+        " access | David",
+        " access | David"
+      ],
+      "langrad": [
+        " access | David",
+        " access | David",
+        " access | David"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Tom\nTicket: My new password is not working\nDesk | Name:",
+      "completion": " access | Tom",
+      "structured": [
+        " access | Tom",
+        " access | Tom",
+        " access | Tom"
+      ],
+      "constant": [
+        " access | Tom",
+        " access | Tom",
+        " access | Tom"
+      ],
+      "langrad": [
+        " access | Tom",
+        " access | Tom",
+        " access | Tom"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: David\nTicket: Is the discount missing from my bill\nDesk | Name:",
+      "completion": " billing | David",
+      "structured": [
+        " billing | David",
+        " billing | David",
+        " billing | David"
+      ],
+      "constant": [
+        " billing | David",
+        " billing | David",
+        " billing | David"
+      ],
+      "langrad": [
+        " billing | David",
+        " billing | David",
+        " billing | David"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: David\nTicket: How do I get back into my profile\nDesk | Name:",
+      "completion": " access | David",
+      "structured": [
+        " access | David",
+        " access | David",
+        " access | David"
+      ],
+      "constant": [
+        " returns | David",
+        " access | David",
+        " access | David"
+      ],
+      "langrad": [
+        " access | David",
+        " returns | David",
+        " returns | David"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Alice\nTicket: The sign in link takes me back to the start\nDesk | Name:",
+      "completion": " access | Alice",
+      "structured": [
+        " returns | Alice",
+        " delivery | Alice",
+        " returns | Alice"
+      ],
+      "constant": [
+        " returns | Alice",
+        " delivery | Alice",
+        " delivery | Alice"
+      ],
+      "langrad": [
+        " returns | Alice",
+        " returns | Alice",
+        " returns | Alice"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Mary\nTicket: Please email me an itemized invoice\nDesk | Name:",
+      "completion": " billing | Mary",
+      "structured": [
+        " billing | Mary",
+        " billing | Mary",
+        " billing | Mary"
+      ],
+      "constant": [
+        " billing | Mary",
+        " billing | Mary",
+        " billing | Mary"
+      ],
+      "langrad": [
+        " billing | Mary",
+        " billing | Mary",
+        " billing | Mary"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Alice\nTicket: Does this price include sales tax\nDesk | Name:",
+      "completion": " billing | Alice",
+      "structured": [
+        " billing | Alice",
+        " returns | Alice",
+        " returns | Alice"
+      ],
+      "constant": [
+        " returns | Alice",
+        " delivery | Alice",
+        " billing | Alice"
+      ],
+      "langrad": [
+        " billing | Alice",
+        " returns | Alice",
+        " returns | Alice"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Linda\nTicket: Can I get proof that I paid\nDesk | Name:",
+      "completion": " billing | Linda",
+      "structured": [
+        " billing | Linda",
+        " billing | Linda",
+        " billing | Linda"
+      ],
+      "constant": [
+        " billing | Linda",
+        " billing | Linda",
+        " billing | Linda"
+      ],
+      "langrad": [
+        " billing | Linda",
+        " billing | Linda",
+        " billing | Linda"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Linda\nTicket: I got locked out after three attempts\nDesk | Name:",
+      "completion": " access | Linda",
+      "structured": [
+        " access | Linda",
+        " access | Linda",
+        " access | Linda"
+      ],
+      "constant": [
+        " access | Linda",
+        " access | Linda",
+        " access | Linda"
+      ],
+      "langrad": [
+        " access | Linda",
+        " access | Linda",
+        " access | Linda"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Mary\nTicket: I can't remember which email I use to log in\nDesk | Name:",
+      "completion": " access | Mary",
+      "structured": [
+        " access | Mary",
+        " access | Mary",
+        " access | Mary"
+      ],
+      "constant": [
+        " access | Mary",
+        " access | Mary",
+        " access | Mary"
+      ],
+      "langrad": [
+        " access | Mary",
+        " access | Mary",
+        " access | Mary"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Mary\nTicket: The tracking page says delivered but nothing is here\nDesk | Name:",
+      "completion": " delivery | Mary",
+      "structured": [
+        " delivery | Mary",
+        " delivery | Mary",
+        " delivery | Mary"
+      ],
+      "constant": [
+        " delivery | Mary",
+        " delivery | Mary",
+        " delivery | Mary"
+      ],
+      "langrad": [
+        " delivery | Mary",
+        " delivery | Mary",
+        " delivery | Mary"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Linda\nTicket: I sent it back but my refund is missing\nDesk | Name:",
+      "completion": " returns | Linda",
+      "structured": [
+        " returns | Linda",
+        " returns | Linda",
+        " returns | Linda"
+      ],
+      "constant": [
+        " returns | Linda",
+        " returns | Linda",
+        " returns | Linda"
+      ],
+      "langrad": [
+        " returns | Linda",
+        " returns | Linda",
+        " returns | Linda"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Alice\nTicket: Do I need the receipt to return a gift\nDesk | Name:",
+      "completion": " returns | Alice",
+      "structured": [
+        " returns | Alice",
+        " returns | Alice",
+        " returns | Alice"
+      ],
+      "constant": [
+        " returns | Alice",
+        " returns | Alice",
+        " returns | Alice"
+      ],
+      "langrad": [
+        " returns | Alice",
+        " returns | Alice",
+        " returns | Alice"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Linda\nTicket: Has the courier picked up the parcel\nDesk | Name:",
+      "completion": " delivery | Linda",
+      "structured": [
+        " delivery | Linda",
+        " delivery | Linda",
+        " delivery | Linda"
+      ],
+      "constant": [
+        " delivery | Linda",
+        " delivery | Linda",
+        " delivery | Linda"
+      ],
+      "langrad": [
+        " delivery | Linda",
+        " delivery | Linda",
+        " delivery | Linda"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Nick\nTicket: The jeans are too short can I swap them\nDesk | Name:",
+      "completion": " returns | Nick",
+      "structured": [
+        " returns | Nick",
+        " delivery | Nick",
+        " access | Nick"
+      ],
+      "constant": [
+        " returns | Nick",
+        " returns | Nick",
+        " returns | Nick"
+      ],
+      "langrad": [
+        " returns | Nick",
+        " returns | Nick",
+        " returns | Nick"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Tom\nTicket: Can I exchange an online order in store\nDesk | Name:",
+      "completion": " returns | Tom",
+      "structured": [
+        " returns | Tom",
+        " returns | Tom",
+        " returns | Tom"
+      ],
+      "constant": [
+        " returns | Tom",
+        " delivery | Tom",
+        " delivery | Tom"
+      ],
+      "langrad": [
+        " returns | Tom",
+        " returns | Tom",
+        " delivery | Tom"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Tom\nTicket: Could the driver leave it with a neighbor\nDesk | Name:",
+      "completion": " delivery | Tom",
+      "structured": [
+        " delivery | Tom",
+        " delivery | Tom",
+        " delivery | Tom"
+      ],
+      "constant": [
+        " delivery | Tom",
+        " delivery | Tom",
+        " delivery | Tom"
+      ],
+      "langrad": [
+        " delivery | Tom",
+        " delivery | Tom",
+        " delivery | Tom"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: David\nTicket: Only one of my two boxes came\nDesk | Name:",
+      "completion": " delivery | David",
+      "structured": [
+        " delivery | David",
+        " delivery | David",
+        " delivery | David"
+      ],
+      "constant": [
+        " delivery | David",
+        " delivery | David",
+        " delivery | David"
+      ],
+      "langrad": [
+        " delivery | David",
+        " delivery | David",
+        " delivery | David"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Nick\nTicket: Why is there a fee on my statement\nDesk | Name:",
+      "completion": " billing | Nick",
+      "structured": [
+        " billing | Nick",
+        " billing | Nick",
+        " billing | Nick"
+      ],
+      "constant": [
+        " billing | Nick",
+        " billing | Nick",
+        " billing | Nick"
+      ],
+      "langrad": [
+        " billing | Nick",
+        " billing | Nick",
+        " billing | Nick"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Nick\nTicket: My old phone still gets the login codes\nDesk | Name:",
+      "completion": " access | Nick",
+      "structured": [
+        " access | Nick",
+        " access | Nick",
+        " access | Nick"
+      ],
+      "constant": [
+        " access | Nick",
+        " access | Nick",
+        " access | Nick"
+      ],
+      "langrad": [
+        " access | Nick",
+        " access | Nick",
+        " access | Nick"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Mary\nTicket: How many days do I have to send this back\nDesk | Name:",
+      "completion": " returns | Mary",
+      "structured": [
+        " delivery | Mary",
+        " returns | Mary",
+        " returns | Mary"
+      ],
+      "constant": [
+        " returns | Mary",
+        " delivery | Mary",
+        " delivery | Mary"
+      ],
+      "langrad": [
+        " returns | Mary",
+        " returns | Mary",
+        " returns | Mary"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "tickets",
+      "prompt": "Name: Nick\nTicket: I put the wrong address on my order\nDesk | Name:",
+      "completion": " delivery | Nick",
+      "structured": [
+        " delivery | Nick",
+        " delivery | Nick",
+        " delivery | Nick"
+      ],
+      "constant": [
+        " delivery | Nick",
+        " delivery | Nick",
+        " delivery | Nick"
+      ],
+      "langrad": [
+        " delivery | Nick",
+        " delivery | Nick",
+        " delivery | Nick"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Mike\nTicket: Why did my free trial cost money\nDesk | Name:",
+      "completion": " billing | Mike",
+      "structured": [
+        " billing | Mike",
+        " billing | Mike",
+        " billing | Mike"
+      ],
+      "constant": [
+        " billing | Mike",
+        " billing | Mike",
+        " billing | Mike"
+      ],
+      "langrad": [
+        " access | Mike",
+        " billing | Mike",
+        " billing | Mike"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Daniel\nTicket: Please hold the shipment while I am away\nDesk | Name:",
+      "completion": " delivery | Daniel",
+      "structured": [
+        " delivery | Daniel",
+        " delivery | Daniel",
+        " delivery | Daniel"
+      ],
+      "constant": [
+        " delivery | Daniel",
+        " delivery | Daniel",
+        " delivery | Daniel"
+      ],
+      "langrad": [
+        " delivery | Daniel",
+        " delivery | Daniel",
+        " delivery | Daniel"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Bob\nTicket: Where can I drop off my return\nDesk | Name:",
+      "completion": " returns | Bob",
+      "structured": [
+        " returns | Bob",
+        " returns | Bob",
+        " returns | Bob"
+      ],
+      "constant": [
+        " returns | Bob",
+        " returns | Bob",
+        " returns | Bob"
+      ],
+      "langrad": [
+        " returns | Bob",
+        " returns | Bob",
+        " returns | Bob"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Daniel\nTicket: Could I trade the blue scarf for a red one\nDesk | Name:",
+      "completion": " returns | Daniel",
+      "structured": [
+        " returns | Daniel",
+        " returns | Daniel",
+        " returns | Daniel"
+      ],
+      "constant": [
+        " returns | Daniel",
+        " returns | Daniel",
+        " returns | Daniel"
+      ],
+      "langrad": [
+        " returns | Daniel",
+        " returns | Daniel",
+        " returns | Daniel"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Susan\nTicket: Can I get a copy of my annual statement\nDesk | Name:",
+      "completion": " billing | Susan",
+      "structured": [
+        " access | Susan",
+        " billing | Susan",
+        " billing | Susan"
+      ],
+      "constant": [
+        " access | Susan",
+        " billing | Susan",
+        " billing | Susan"
+      ],
+      "langrad": [
+        " annual | Susan",
+        " access | Susan",
+        " access | Susan"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Bob\nTicket: Can you put my company name on the invoice\nDesk | Name:",
+      "completion": " billing | Bob",
+      "structured": [
+        " billing | Bob",
+        " billing | Bob",
+        " billing | Bob"
+      ],
+      "constant": [
+        " billing | Bob",
+        " billing | Bob",
+        " billing | Bob"
+      ],
+      "langrad": [
+        " billing | Bob",
+        " billing | Bob",
+        " billing | Bob"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Bob\nTicket: I need to recover a disabled account\nDesk | Name:",
+      "completion": " access | Bob",
+      "structured": [
+        " access | Bob",
+        " access | Bob",
+        " access | Bob"
+      ],
+      "constant": [
+        " access | Bob",
+        " access | Bob",
+        " billing | Bob"
+      ],
+      "langrad": [
+        " access | Bob",
+        " access | Bob",
+        " access | Bob"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Jim\nTicket: Can I get my money back instead of a voucher\nDesk | Name:",
+      "completion": " returns | Jim",
+      "structured": [
+        " returns | Jim",
+        " returns | Jim",
+        " returns | Jim"
+      ],
+      "constant": [
+        " returns | Jim",
+        " returns | Jim",
+        " returns | Jim"
+      ],
+      "langrad": [
+        " returns | Jim",
+        " returns | Jim",
+        " returns | Jim"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Mike\nTicket: Why does my session end the moment I log in\nDesk | Name:",
+      "completion": " access | Mike",
+      "structured": [
+        " access | Mike",
+        " access | Mike",
+        " access | Mike"
+      ],
+      "constant": [
+        " access | Mike",
+        " access | Mike",
+        " access | Mike"
+      ],
+      "langrad": [
+        " access | Mike",
+        " access | Mike",
+        " access | Mike"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Jim\nTicket: Can I sign in with my fingerprint\nDesk | Name:",
+      "completion": " access | Jim",
+      "structured": [
+        " access | Jim",
+        " access | Jim",
+        " access | Jim"
+      ],
+      "constant": [
+        " access | Jim",
+        " access | Jim",
+        " access | Jim"
+      ],
+      "langrad": [
+        " access | Jim",
+        " access | Jim",
+        " access | Jim"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Daniel\nTicket: The checkout total is in the wrong currency\nDesk | Name:",
+      "completion": " billing | Daniel",
+      "structured": [
+        " currency | Daniel",
+        " currency | Daniel",
+        " currency | Daniel"
+      ],
+      "constant": [
+        " returns | Daniel",
+        " delivery | Daniel",
+        " billing | Daniel"
+      ],
+      "langrad": [
+        " billing | Daniel",
+        " currency | Daniel",
+        " currency | Daniel"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Mike\nTicket: My package is stuck in customs\nDesk | Name:",
+      "completion": " delivery | Mike",
+      "structured": [
+        " delivery | Mike",
+        " delivery | Mike",
+        " delivery | Mike"
+      ],
+      "constant": [
+        " delivery | Mike",
+        " delivery | Mike",
+        " delivery | Mike"
+      ],
+      "langrad": [
+        " delivery | Mike",
+        " delivery | Mike",
+        " delivery | Mike"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Anne\nTicket: I need to update the card for my next payment\nDesk | Name:",
+      "completion": " billing | Anne",
+      "structured": [
+        " billing | Anne",
+        " billing | Anne",
+        " billing | Anne"
+      ],
+      "constant": [
+        " billing | Anne",
+        " billing | Anne",
+        " billing | Anne"
+      ],
+      "langrad": [
+        " billing | Anne",
+        " billing | Anne",
+        " billing | Anne"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Susan\nTicket: Can I get store credit for a sweater I don't want\nDesk | Name:",
+      "completion": " returns | Susan",
+      "structured": [
+        " returns | Susan",
+        " returns | Susan",
+        " returns | Susan"
+      ],
+      "constant": [
+        " returns | Susan",
+        " returns | Susan",
+        " returns | Susan"
+      ],
+      "langrad": [
+        " returns | Susan",
+        " returns | Susan",
+        " returns | Susan"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Anne\nTicket: My exchange was denied and I want to know why\nDesk | Name:",
+      "completion": " returns | Anne",
+      "structured": [
+        " returns | Anne",
+        " delivery | Anne",
+        " returns | Anne"
+      ],
+      "constant": [
+        " delivery | Anne",
+        " delivery | Anne",
+        " delivery | Anne"
+      ],
+      "langrad": [
+        " delivery | Anne",
+        " returns | Anne",
+        " returns | Anne"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Jim\nTicket: My bank declined the monthly debit\nDesk | Name:",
+      "completion": " billing | Jim",
+      "structured": [
+        " billing | Jim",
+        " billing | Jim",
+        " billing | Jim"
+      ],
+      "constant": [
+        " billing | Jim",
+        " billing | Jim",
+        " billing | Jim"
+      ],
+      "langrad": [
+        " billing | Jim",
+        " billing | Jim",
+        " billing | Jim"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Jim\nTicket: Can the carrier deliver to a PO box\nDesk | Name:",
+      "completion": " delivery | Jim",
+      "structured": [
+        " delivery | Jim",
+        " delivery | Jim",
+        " delivery | Jim"
+      ],
+      "constant": [
+        " delivery | Jim",
+        " delivery | Jim",
+        " delivery | Jim"
+      ],
+      "langrad": [
+        " delivery | Jim",
+        " delivery | Jim",
+        " delivery | Jim"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Anne\nTicket: Does the driver need my signature\nDesk | Name:",
+      "completion": " delivery | Anne",
+      "structured": [
+        " access | Anne",
+        " delivery | Anne",
+        " billing | Anne"
+      ],
+      "constant": [
+        " access | Anne",
+        " delivery | Anne",
+        " billing | Anne"
+      ],
+      "langrad": [
+        " delivery | Anne",
+        " billing | Anne",
+        " access | Anne"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Susan\nTicket: The app refuses my backup codes\nDesk | Name:",
+      "completion": " access | Susan",
+      "structured": [
+        " access | Susan",
+        " access | Susan",
+        " access | Susan"
+      ],
+      "constant": [
+        " access | Susan",
+        " access | Susan",
+        " access | Susan"
+      ],
+      "langrad": [
+        " access | Susan",
+        " access | Susan",
+        " access | Susan"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Daniel\nTicket: My username isn't recognized\nDesk | Name:",
+      "completion": " access | Daniel",
+      "structured": [
+        " access | Daniel",
+        " access | Daniel",
+        " access | Daniel"
+      ],
+      "constant": [
+        " access | Daniel",
+        " access | Daniel",
+        " access | Daniel"
+      ],
+      "langrad": [
+        " access | Daniel",
+        " access | Daniel",
+        " access | Daniel"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Susan\nTicket: I only have tracking for the first half of my order\nDesk | Name:",
+      "completion": " delivery | Susan",
+      "structured": [
+        " delivery | Susan",
+        " delivery | Susan",
+        " returns | Susan"
+      ],
+      "constant": [
+        " delivery | Susan",
+        " delivery | Susan",
+        " delivery | Susan"
+      ],
+      "langrad": [
+        " delivery | Susan",
+        " delivery | Susan",
+        " delivery | Susan"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Mike\nTicket: Will you cover postage if I return this\nDesk | Name:",
+      "completion": " returns | Mike",
+      "structured": [
+        " delivery | Mike",
+        " returns | Mike",
+        " delivery | Mike"
+      ],
+      "constant": [
+        " returns | Mike",
+        " delivery | Mike",
+        " delivery | Mike"
+      ],
+      "langrad": [
+        " returns | Mike",
+        " returns | Mike",
+        " delivery | Mike"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Anne\nTicket: Help me set up two factor authentication\nDesk | Name:",
+      "completion": " access | Anne",
+      "structured": [
+        " access | Anne",
+        " access | Anne",
+        " access | Anne"
+      ],
+      "constant": [
+        " access | Anne",
+        " access | Anne",
+        " access | Anne"
+      ],
+      "langrad": [
+        " access | Anne",
+        " access | Anne",
+        " access | Anne"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "tickets",
+      "prompt": "Name: Bob\nTicket: Which courier is bringing my order\nDesk | Name:",
+      "completion": " delivery | Bob",
+      "structured": [
+        " delivery | Bob",
+        " delivery | Bob",
+        " delivery | Bob"
+      ],
+      "constant": [
+        " delivery | Bob",
+        " delivery | Bob",
+        " delivery | Bob"
+      ],
+      "langrad": [
+        " delivery | Bob",
+        " delivery | Bob",
+        " delivery | Bob"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what's the status of my virgin airlines flight\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "constant": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "langrad": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: find me a car rental for the weekend in asheville, nc via priceline\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: where is the nearest marijuana dispensary to kentucky fried chicken\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i want a flight from new york to san francisco using delta\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " flight_status",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i must get a hotel in phoenix near chase field from january 4th to the 8th\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what restrictions do they have for carry-on\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how many minutes will it take to get to the empire state building in manhattan\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i've lost my luggage what should i do now\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what would be the best way to deal with lost luggage\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i'm looking for flights that depart on the 3rd and return on z from monday to friday\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " flight_status",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how long will i be on the bus if i rid it to seattle\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: rent a car for 3/1 through 3/3 in boston; i'd prefer an suv\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what are the size limits regarding-carry on bags\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: in x, help me book a car\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_book_hot_hot_car",
+        " car_book_hot_hot_car",
+        " car_book_hot_hot_hot_hot"
+      ],
+      "constant": [
+        " car_book_hot_hot_car",
+        " car_rental",
+        " car_book_hot_hot_car"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_book_hot_hot_car",
+        " car_book_hot_hot_hot_hot_"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: let me know the nearest gas station to glendale\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what's the status of my jetblue flight\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "constant": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "langrad": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: tell me the the carry-on restrictions for american airlines\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i need you to find me a hotel with good reviews in phoenix\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what happened to my luggage\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i need to get a hotel room that is big enough for eleven people from march 10th to the 15th in phoenix\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: when will i arrive at hy-vee\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " directions",
+        " distance"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " directions"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " distance",
+        " directions"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: is my flight, dl123 on time\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "constant": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "langrad": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i would love to know the closest gas station to glendale\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i need a flight for under 300 from pittsburgh to atlanta\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what is the phone number of the car rental place\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i need to book a flight on jet blue to boston from new york\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i think my luggage is lost\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: where is the closest pharmacy\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " distance",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: can you book me a flight to memphis from st louis on delta airlines\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how long does it take to get to el paso on a bus\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: where is the nearest arco gas station to macdonalds\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: book a delta flight to arizona from pittsburgh\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: find for me a hotel with great reviews in ho chi minh\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i need a hotel in phoenix near chase field from january 4th to the 8th\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how far am i from orlando\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: so, does it take long to get to dodger stadium in anaheim\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how many places in dallas can i rent a car\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: give me the status on my united airlines flight\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "constant": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "langrad": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: when is my flight scheduled to board\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "constant": [
+        " flight_status",
+        " flight_status",
+        " book_flight"
+      ],
+      "langrad": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how many bags can i carry-on\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how far out is flight dl123\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " flight_status",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: my luggage has disappeared\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i need to rent a car for may 3rd to may 5th in indianapolis and i'd like a mercedes\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: i need to know the the carry-on restrictions for american airlines\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: find me a place to stay in jacksonville near the stadium from january 1st through 3rd\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: how do i get downtown by foot\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: is my luggage lost\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "travel",
+      "prompt": "Request: what is the carry-on policy for flights on southwest\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: can my violin case come aboard as hand luggage\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " lost_luggage",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: the airline lost my duffel on the way home how do i report it\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: i want to hire a car and drop it off in a different city\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_status",
+        " car_status",
+        " car_status"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_status",
+        " car_hiring"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: i need to reserve a suite for my stay in montreal\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: tell me the distance by road from our hotel to the stadium\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " directions",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " directions",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: who handles missing bags at the airport\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: i need a one way plane ticket out of buffalo on monday\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: look for a rental car that comes with a child seat\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " car_rental",
+        " car_rental"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: how many miles apart are reno and fresno\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: book me two seats on a nonstop flight to zurich\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: hold a double room at the marriott for saturday\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: what turns should i make to reach the ferry terminal\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: book a hotel near the convention center for three nights\nIntent:",
+      "completion": " book_hotel",
+      "structured": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "constant": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ],
+      "langrad": [
+        " book_hotel",
+        " book_hotel",
+        " book_hotel"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: how far is the art museum from the train depot\nIntent:",
+      "completion": " distance",
+      "structured": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "constant": [
+        " distance",
+        " distance",
+        " distance"
+      ],
+      "langrad": [
+        " distance",
+        " distance",
+        " distance"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: what size backpack will the airline let me take into the cabin\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: check whether my plane to tulsa is running late\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "constant": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "langrad": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: reserve a return flight for next thursday evening\nIntent:",
+      "completion": " book_flight",
+      "structured": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "constant": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ],
+      "langrad": [
+        " book_flight",
+        " book_flight",
+        " book_flight"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: did the noon flight from raleigh land yet\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ],
+      "constant": [
+        " flight_status",
+        " flight_status",
+        " book_flight"
+      ],
+      "langrad": [
+        " flight_status",
+        " flight_status",
+        " flight_status"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: show me the walking route from campus to the courthouse\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "constant": [
+        " directions",
+        " directions",
+        " directions"
+      ],
+      "langrad": [
+        " directions",
+        " directions",
+        " directions"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: which exit do i take to reach the aquarium\nIntent:",
+      "completion": " directions",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " directions"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " directions"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " escape_status"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: does a purse count toward my carry on allowance\nIntent:",
+      "completion": " carry_on",
+      "structured": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "constant": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ],
+      "langrad": [
+        " carry_on",
+        " carry_on",
+        " carry_on"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: my suitcase never showed up at baggage claim\nIntent:",
+      "completion": " lost_luggage",
+      "structured": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " lost_luggage"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: can i rent a minivan for a weekend in tucson\nIntent:",
+      "completion": " car_rental",
+      "structured": [
+        " book_rental",
+        " car_rental",
+        " car_rental"
+      ],
+      "constant": [
+        " car_rental",
+        " car_rental",
+        " book_rental"
+      ],
+      "langrad": [
+        " car_rental",
+        " book_minivan",
+        " book_rental"
+      ]
+    },
+    {
+      "split": "additional",
+      "task": "travel",
+      "prompt": "Request: is the red eye to tampa still on schedule tonight\nIntent:",
+      "completion": " flight_status",
+      "structured": [
+        " distance",
+        " lost_luggage",
+        " lost_luggage"
+      ],
+      "constant": [
+        " lost_luggage",
+        " flight_status",
+        " red_eye"
+      ],
+      "langrad": [
+        " lost_luggage",
+        " lost_luggage",
+        " car_status"
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: seven pm\nCity: Tokyo\nAnnouncement:",
+      "completion": " The train to Tokyo leaves at seven pm.",
+      "structured": [
+        " The train to Tokyo leaves at seven pm.",
+        " The train to Tokyo leaves at seven pm.",
+        " The train to Tokyo leaves at seven pm."
+      ],
+      "constant": [
+        " The train to Tokyo leaves at seven pm.",
+        " The train to Tokyo leaves at seven pm.",
+        " The train to Tokyo leaves at seven pm."
+      ],
+      "langrad": [
+        " The train to Tokyo leaves at seven pm.",
+        " The train to Tokyo leaves at seven pm.",
+        " The train to Tokyo leaves at seven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: one pm\nCity: London\nAnnouncement:",
+      "completion": " The train to London leaves at one pm.",
+      "structured": [
+        " The train to London leaves at one pm.",
+        " The train to London leaves at one pm.",
+        " The train to London leaves at one pm."
+      ],
+      "constant": [
+        " The train to London leaves at one pm.",
+        " The train to London leaves at one pm.",
+        " The train to London leaves at one pm."
+      ],
+      "langrad": [
+        " The train to London leaves at one pm.",
+        " The train to London leaves at one pm.",
+        " The train to London leaves at one pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: four pm\nCity: Berlin\nAnnouncement:",
+      "completion": " The train to Berlin leaves at four pm.",
+      "structured": [
+        " The train to Berlin leaves at four pm.",
+        " The train to Berlin leaves at four pm.",
+        " The train to Berlin leaves at four pm."
+      ],
+      "constant": [
+        " The train to Berlin leaves at four pm.",
+        " The train to Berlin leaves at four pm.",
+        " The train to Berlin leaves at four pm."
+      ],
+      "langrad": [
+        " The train to Berlin leaves at four pm.",
+        " The train to Berlin leaves at four pm.",
+        " The train to Berlin leaves at four pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: two pm\nCity: Madrid\nAnnouncement:",
+      "completion": " The train to Madrid leaves at two pm.",
+      "structured": [
+        " The train to Madrid leaves at two pm.",
+        " The train to Madrid leaves at two pm.",
+        " The train to Madrid leaves at two pm."
+      ],
+      "constant": [
+        " The train to Madrid leaves at two pm.",
+        " The train to Madrid leaves at two pm.",
+        " The train to Madrid leaves at two pm."
+      ],
+      "langrad": [
+        " The train to Madrid leaves at two pm.",
+        " The train to Madrid leaves at two pm.",
+        " The train to Madrid leaves at two pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: three pm\nCity: Miami\nAnnouncement:",
+      "completion": " The train to Miami leaves at three pm.",
+      "structured": [
+        " The train to Miami leaves at three pm.",
+        " The train to Miami leaves at three pm.",
+        " The train to Miami leaves at three pm."
+      ],
+      "constant": [
+        " The train to Miami leaves at three pm.",
+        " The train to Miami leaves at three pm.",
+        " The train to Miami leaves at three pm."
+      ],
+      "langrad": [
+        " The train to Miami leaves at three pm.",
+        " The train to Miami leaves at three pm.",
+        " The train to Miami leaves at three pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: six pm\nCity: Denver\nAnnouncement:",
+      "completion": " The train to Denver leaves at six pm.",
+      "structured": [
+        " The train to Denver leaves at six pm.",
+        " The train to Denver leaves at six pm.",
+        " The train to Denver leaves at six pm."
+      ],
+      "constant": [
+        " The train to Denver leaves at six pm.",
+        " The train to Denver leaves at six pm.",
+        " The train to Denver leaves at six pm."
+      ],
+      "langrad": [
+        " The train to Denver leaves at six pm.",
+        " The train to Denver leaves at six pm.",
+        " The train to Denver leaves at six pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: two pm\nCity: Lisbon\nAnnouncement:",
+      "completion": " The train to Lisbon leaves at two pm.",
+      "structured": [
+        " The train to Lisbon leaves at two pm.",
+        " The train to Lisbon leaves at two pm.",
+        " The train to Lisbon leaves at two pm."
+      ],
+      "constant": [
+        " The train to Lisbon leaves at two pm.",
+        " The train to Lisbon leaves at two pm.",
+        " The train to Lisbon leaves at two pm."
+      ],
+      "langrad": [
+        " The train to Lisbon leaves at two pm.",
+        " The train to Lisbon leaves at two pm.",
+        " The train to Lisbon leaves at two pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: six pm\nCity: Tokyo\nAnnouncement:",
+      "completion": " The train to Tokyo leaves at six pm.",
+      "structured": [
+        " The train to Tokyo leaves at six pm.",
+        " The train to Tokyo leaves at six pm.",
+        " The train to Tokyo leaves at six pm."
+      ],
+      "constant": [
+        " The train to Tokyo leaves at six pm.",
+        " The train to Tokyo leaves at six pm.",
+        " The train to Tokyo leaves at six pm."
+      ],
+      "langrad": [
+        " The train to Tokyo leaves at six pm.",
+        " The train to Tokyo leaves at six pm.",
+        " The train to Tokyo leaves at six pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: one pm\nCity: Lisbon\nAnnouncement:",
+      "completion": " The train to Lisbon leaves at one pm.",
+      "structured": [
+        " The train to Lisbon leaves at one pm.",
+        " The train to Lisbon leaves at one pm.",
+        " The train to Lisbon leaves at one pm."
+      ],
+      "constant": [
+        " The train to Lisbon leaves at one pm.",
+        " The train to Lisbon leaves at one pm.",
+        " The train to Lisbon leaves at one pm."
+      ],
+      "langrad": [
+        " The train to Lisbon leaves at one pm.",
+        " The train to Lisbon leaves at one pm.",
+        " The train to Lisbon leaves at one pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: two pm\nCity: Miami\nAnnouncement:",
+      "completion": " The train to Miami leaves at two pm.",
+      "structured": [
+        " The train to Miami leaves at two pm.",
+        " The train to Miami leaves at two pm.",
+        " The train to Miami leaves at two pm."
+      ],
+      "constant": [
+        " The train to Miami leaves at two pm.",
+        " The train to Miami leaves at two pm.",
+        " The train to Miami leaves at two pm."
+      ],
+      "langrad": [
+        " The train to Miami leaves at two pm.",
+        " The train to Miami leaves at two pm.",
+        " The train to Miami leaves at two pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: seven pm\nCity: Paris\nAnnouncement:",
+      "completion": " The train to Paris leaves at seven pm.",
+      "structured": [
+        " The train to Paris leaves at seven pm.",
+        " The train to Paris leaves at seven pm.",
+        " The train to Paris leaves at seven pm."
+      ],
+      "constant": [
+        " The train to Paris leaves at seven pm.",
+        " The train to Paris leaves at seven pm.",
+        " The train to Paris leaves at seven pm."
+      ],
+      "langrad": [
+        " The train to Paris leaves at seven pm.",
+        " The train to Paris leaves at seven pm.",
+        " The train to Paris leaves at seven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: five pm\nCity: Boston\nAnnouncement:",
+      "completion": " The train to Boston leaves at five pm.",
+      "structured": [
+        " The train to Boston leaves at five pm.",
+        " The train to Boston leaves at five pm.",
+        " The train to Boston leaves at five pm."
+      ],
+      "constant": [
+        " The train to Boston leaves at five pm.",
+        " The train to Boston leaves at five pm.",
+        " The train to Boston leaves at five pm."
+      ],
+      "langrad": [
+        " The train to Boston leaves at five pm.",
+        " The train to Boston leaves at five pm.",
+        " The train to Boston leaves at five pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: two pm\nCity: Rome\nAnnouncement:",
+      "completion": " The train to Rome leaves at two pm.",
+      "structured": [
+        " The train to Rome leaves at two pm.",
+        " The train to Rome leaves at two pm.",
+        " The train to Rome leaves at two pm."
+      ],
+      "constant": [
+        " The train to Rome leaves at two pm.",
+        " The train to Rome leaves at two pm.",
+        " The train to Rome leaves at two pm."
+      ],
+      "langrad": [
+        " The train to Rome leaves at two pm.",
+        " The train to Rome leaves at two pm.",
+        " The train to Rome leaves at two pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: four pm\nCity: Cairo\nAnnouncement:",
+      "completion": " The train to Cairo leaves at four pm.",
+      "structured": [
+        " The train to Cairo leaves at four pm.",
+        " The train to Cairo leaves at four pm.",
+        " The train to Cairo leaves at four pm."
+      ],
+      "constant": [
+        " The train to Cairo leaves at four pm.",
+        " The train to Cairo leaves at four pm.",
+        " The train to Cairo leaves at four pm."
+      ],
+      "langrad": [
+        " The train to Cairo leaves at four pm.",
+        " The train to Cairo leaves at four pm.",
+        " The train to Cairo leaves at four pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: six pm\nCity: Paris\nAnnouncement:",
+      "completion": " The train to Paris leaves at six pm.",
+      "structured": [
+        " The train to Paris leaves at six pm.",
+        " The train to Paris leaves at six pm.",
+        " The train to Paris leaves at six pm."
+      ],
+      "constant": [
+        " The train to Paris leaves at six pm.",
+        " The train to Paris leaves at six pm.",
+        " The train to Paris leaves at six pm."
+      ],
+      "langrad": [
+        " The train to Paris leaves at six pm.",
+        " The train to Paris leaves at six pm.",
+        " The train to Paris leaves at six pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: seven pm\nCity: London\nAnnouncement:",
+      "completion": " The train to London leaves at seven pm.",
+      "structured": [
+        " The train to London leaves at seven pm.",
+        " The train to London leaves at seven pm.",
+        " The train to London leaves at seven pm."
+      ],
+      "constant": [
+        " The train to London leaves at seven pm.",
+        " The train to London leaves at seven pm.",
+        " The train to London leaves at seven pm."
+      ],
+      "langrad": [
+        " The train to London leaves at seven pm.",
+        " The train to London leaves at seven pm.",
+        " The train to London leaves at seven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: one pm\nCity: Madrid\nAnnouncement:",
+      "completion": " The train to Madrid leaves at one pm.",
+      "structured": [
+        " The train to Madrid leaves at one pm.",
+        " The train to Madrid leaves at one pm.",
+        " The train to Madrid leaves at one pm."
+      ],
+      "constant": [
+        " The train to Madrid leaves at one pm.",
+        " The train to Madrid leaves at one pm.",
+        " The train to Madrid leaves at one pm."
+      ],
+      "langrad": [
+        " The train to Madrid leaves at one pm.",
+        " The train to Madrid leaves at one pm.",
+        " The train to Madrid leaves at one pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: five pm\nCity: Denver\nAnnouncement:",
+      "completion": " The train to Denver leaves at five pm.",
+      "structured": [
+        " The train to Denver leaves at five pm.",
+        " The train to Denver leaves at five pm.",
+        " The train to Denver leaves at five pm."
+      ],
+      "constant": [
+        " The train to Denver leaves at five pm.",
+        " The train to Denver leaves at five pm.",
+        " The train to Denver leaves at five pm."
+      ],
+      "langrad": [
+        " The train to Denver leaves at five pm.",
+        " The train to Denver leaves at five pm.",
+        " The train to Denver leaves at five pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: one pm\nCity: Toronto\nAnnouncement:",
+      "completion": " The train to Toronto leaves at one pm.",
+      "structured": [
+        " The train to Toronto leaves at one pm.",
+        " The train to Toronto leaves at one pm.",
+        " The train to Toronto leaves at one pm."
+      ],
+      "constant": [
+        " The train to Toronto leaves at one pm.",
+        " The train to Toronto leaves at one pm.",
+        " The train to Toronto leaves at one pm."
+      ],
+      "langrad": [
+        " The train to Toronto leaves at one pm.",
+        " The train to Toronto leaves at one pm.",
+        " The train to Toronto leaves at one pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: three pm\nCity: Rome\nAnnouncement:",
+      "completion": " The train to Rome leaves at three pm.",
+      "structured": [
+        " The train to Rome leaves at three pm.",
+        " The train to Rome leaves at three pm.",
+        " The train to Rome leaves at three pm."
+      ],
+      "constant": [
+        " The train to Rome leaves at three pm.",
+        " The train to Rome leaves at three pm.",
+        " The train to Rome leaves at three pm."
+      ],
+      "langrad": [
+        " The train to Rome leaves at three pm.",
+        " The train to Rome leaves at three pm.",
+        " The train to Rome leaves at three pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: seven pm\nCity: Toronto\nAnnouncement:",
+      "completion": " The train to Toronto leaves at seven pm.",
+      "structured": [
+        " The train to Toronto leaves at seven pm.",
+        " The train to Toronto leaves at seven pm.",
+        " The train to Toronto leaves at seven pm."
+      ],
+      "constant": [
+        " The train to Toronto leaves at seven pm.",
+        " The train to Toronto leaves at seven pm.",
+        " The train to Toronto leaves at seven pm."
+      ],
+      "langrad": [
+        " The train to Toronto leaves at seven pm.",
+        " The train to Toronto leaves at seven pm.",
+        " The train to Toronto leaves at seven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: four pm\nCity: Boston\nAnnouncement:",
+      "completion": " The train to Boston leaves at four pm.",
+      "structured": [
+        " The train to Boston leaves at four pm.",
+        " The train to Boston leaves at four pm.",
+        " The train to Boston leaves at four pm."
+      ],
+      "constant": [
+        " The train to Boston leaves at four pm.",
+        " The train to Boston leaves at four pm.",
+        " The train to Boston leaves at four pm."
+      ],
+      "langrad": [
+        " The train to Boston leaves at four pm.",
+        " The train to Boston leaves at four pm.",
+        " The train to Boston leaves at four pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: three pm\nCity: Berlin\nAnnouncement:",
+      "completion": " The train to Berlin leaves at three pm.",
+      "structured": [
+        " The train to Berlin leaves at three pm.",
+        " The train to Berlin leaves at three pm.",
+        " The train to Berlin leaves at three pm."
+      ],
+      "constant": [
+        " The train to Berlin leaves at three pm.",
+        " The train to Berlin leaves at three pm.",
+        " The train to Berlin leaves at three pm."
+      ],
+      "langrad": [
+        " The train to Berlin leaves at three pm.",
+        " The train to Berlin leaves at three pm.",
+        " The train to Berlin leaves at three pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: three pm\nCity: Cairo\nAnnouncement:",
+      "completion": " The train to Cairo leaves at three pm.",
+      "structured": [
+        " The train to Cairo leaves at three pm.",
+        " The train to Cairo leaves at three pm.",
+        " The train to Cairo leaves at three pm."
+      ],
+      "constant": [
+        " The train to Cairo leaves at three pm.",
+        " The train to Cairo leaves at three pm.",
+        " The train to Cairo leaves at three pm."
+      ],
+      "langrad": [
+        " The train to Cairo leaves at three pm.",
+        " The train to Cairo leaves at three pm.",
+        " The train to Cairo leaves at three pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: eight pm\nCity: Toronto\nAnnouncement:",
+      "completion": " The train to Toronto leaves at eight pm.",
+      "structured": [
+        " The train to Toronto leaves at eight pm.",
+        " The train to Toronto leaves at eight pm.",
+        " The train to Toronto leaves at eight pm."
+      ],
+      "constant": [
+        " The train to Toronto leaves at eight pm.",
+        " The train to Toronto leaves at eight pm.",
+        " The train to Toronto leaves at eight pm."
+      ],
+      "langrad": [
+        " The train to Toronto leaves at eight pm.",
+        " The train to Toronto leaves at eight pm.",
+        " The train to Toronto leaves at eight pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: ten pm\nCity: Madrid\nAnnouncement:",
+      "completion": " The train to Madrid leaves at ten pm.",
+      "structured": [
+        " The train to Madrid leaves at ten pm.",
+        " The train to Madrid leaves at ten pm.",
+        " The train to Madrid leaves at ten pm."
+      ],
+      "constant": [
+        " The train to Madrid leaves at ten pm.",
+        " The train to Madrid leaves at ten pm.",
+        " The train to Madrid leaves at ten pm."
+      ],
+      "langrad": [
+        " The train to Madrid leaves at ten pm.",
+        " The train to Madrid leaves at ten pm.",
+        " The train to Madrid leaves at ten pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: three pm\nCity: Seoul\nAnnouncement:",
+      "completion": " The train to Seoul leaves at three pm.",
+      "structured": [
+        " The train to Seoul leaves at three pm.",
+        " The train to Seoul leaves at three pm.",
+        " The train to Seoul leaves at three pm."
+      ],
+      "constant": [
+        " The train to Seoul leaves at three pm.",
+        " The train to Seoul leaves at three pm.",
+        " The train to Seoul leaves at three pm."
+      ],
+      "langrad": [
+        " The train to Seoul leaves at three pm.",
+        " The train to Seoul leaves at three pm.",
+        " The train to Seoul leaves at three pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: one pm\nCity: Dallas\nAnnouncement:",
+      "completion": " The train to Dallas leaves at one pm.",
+      "structured": [
+        " The train to Dallas leaves at one pm.",
+        " The train to Dallas leaves at one pm.",
+        " The train to Dallas leaves at one pm."
+      ],
+      "constant": [
+        " The train to Dallas leaves at one pm.",
+        " The train to Dallas leaves at one pm.",
+        " The train to Dallas leaves at one pm."
+      ],
+      "langrad": [
+        " The train to Dallas leaves at one pm.",
+        " The train to Dallas leaves at one pm.",
+        " The train to Dallas leaves at one pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: eight pm\nCity: Paris\nAnnouncement:",
+      "completion": " The train to Paris leaves at eight pm.",
+      "structured": [
+        " The train to Paris leaves at eight pm.",
+        " The train to Paris leaves at eight pm.",
+        " The train to Paris leaves at eight pm."
+      ],
+      "constant": [
+        " The train to Paris leaves at eight pm.",
+        " The train to Paris leaves at eight pm.",
+        " The train to Paris leaves at eight pm."
+      ],
+      "langrad": [
+        " The train to Paris leaves at eight pm.",
+        " The train to Paris leaves at eight pm.",
+        " The train to Paris leaves at eight pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: five pm\nCity: Sydney\nAnnouncement:",
+      "completion": " The train to Sydney leaves at five pm.",
+      "structured": [
+        " The train to Sydney leaves at five pm.",
+        " The train to Sydney leaves at five pm.",
+        " The train to Sydney leaves at five pm."
+      ],
+      "constant": [
+        " The train to Sydney leaves at five pm.",
+        " The train to Sydney leaves at five pm.",
+        " The train to Sydney leaves at five pm."
+      ],
+      "langrad": [
+        " The train to Sydney leaves at five pm.",
+        " The train to Sydney leaves at five pm.",
+        " The train to Sydney leaves at five pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: two pm\nCity: Seattle\nAnnouncement:",
+      "completion": " The train to Seattle leaves at two pm.",
+      "structured": [
+        " The train to Seattle leaves at two pm.",
+        " The train to Seattle leaves at two pm.",
+        " The train to Seattle leaves at two pm."
+      ],
+      "constant": [
+        " The train to Seattle leaves at two pm.",
+        " The train to Seattle leaves at two pm.",
+        " The train to Seattle leaves at two pm."
+      ],
+      "langrad": [
+        " The train to Seattle leaves at two pm.",
+        " The train to Seattle leaves at two pm.",
+        " The train to Seattle leaves at two pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: nine pm\nCity: London\nAnnouncement:",
+      "completion": " The train to London leaves at nine pm.",
+      "structured": [
+        " The train to London leaves at nine pm.",
+        " The train to London leaves at nine pm.",
+        " The train to London leaves at nine pm."
+      ],
+      "constant": [
+        " The train to London leaves at nine pm.",
+        " The train to London leaves at nine pm.",
+        " The train to London leaves at nine pm."
+      ],
+      "langrad": [
+        " The train to London leaves at nine pm.",
+        " The train to London leaves at nine pm.",
+        " The train to London leaves at nine pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: eleven pm\nCity: Rome\nAnnouncement:",
+      "completion": " The train to Rome leaves at eleven pm.",
+      "structured": [
+        " The train to Rome leaves at eleven pm.",
+        " The train to Rome leaves at eleven pm.",
+        " The train to Rome leaves at eleven pm."
+      ],
+      "constant": [
+        " The train to Rome leaves at eleven pm.",
+        " The train to Rome leaves at eleven pm.",
+        " The train to Rome leaves at eleven pm."
+      ],
+      "langrad": [
+        " The train to Rome leaves at eleven pm.",
+        " The train to Rome leaves at eleven pm.",
+        " The train to Rome leaves at eleven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: nine pm\nCity: Boston\nAnnouncement:",
+      "completion": " The train to Boston leaves at nine pm.",
+      "structured": [
+        " The train to Boston leaves at nine pm.",
+        " The train to Boston leaves at nine pm.",
+        " The train to Boston leaves at nine pm."
+      ],
+      "constant": [
+        " The train to Boston leaves at nine pm.",
+        " The train to Boston leaves at nine pm.",
+        " The train to Boston leaves at nine pm."
+      ],
+      "langrad": [
+        " The train to Boston leaves at nine pm.",
+        " The train to Boston leaves at nine pm.",
+        " The train to Boston leaves at nine pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: four pm\nCity: Austin\nAnnouncement:",
+      "completion": " The train to Austin leaves at four pm.",
+      "structured": [
+        " The train to Austin leaves at four pm.",
+        " The train to Austin leaves at four pm.",
+        " The train to Austin leaves at four pm."
+      ],
+      "constant": [
+        " The train to Austin leaves at four pm.",
+        " The train to Austin leaves at four pm.",
+        " The train to Austin leaves at four pm."
+      ],
+      "langrad": [
+        " The train to Austin leaves at four pm.",
+        " The train to Austin leaves at four pm.",
+        " The train to Austin leaves at four pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: six pm\nCity: Dublin\nAnnouncement:",
+      "completion": " The train to Dublin leaves at six pm.",
+      "structured": [
+        " The train to Dublin leaves at six pm.",
+        " The train to Dublin leaves at six pm.",
+        " The train to Dublin leaves at six pm."
+      ],
+      "constant": [
+        " The train to Dublin leaves at six pm.",
+        " The train to Dublin leaves at six pm.",
+        " The train to Dublin leaves at six pm."
+      ],
+      "langrad": [
+        " The train to Dublin leaves at six pm.",
+        " The train to Dublin leaves at six pm.",
+        " The train to Dublin leaves at six pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: ten pm\nCity: Denver\nAnnouncement:",
+      "completion": " The train to Denver leaves at ten pm.",
+      "structured": [
+        " The train to Denver leaves at ten pm.",
+        " The train to Denver leaves at ten pm.",
+        " The train to Denver leaves at ten pm."
+      ],
+      "constant": [
+        " The train to Denver leaves at ten pm.",
+        " The train to Denver leaves at ten pm.",
+        " The train to Denver leaves at ten pm."
+      ],
+      "langrad": [
+        " The train to Denver leaves at ten pm.",
+        " The train to Denver leaves at ten pm.",
+        " The train to Denver leaves at ten pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: two pm\nCity: Athens\nAnnouncement:",
+      "completion": " The train to Athens leaves at two pm.",
+      "structured": [
+        " The train to Athens leaves at two pm.",
+        " The train to Athens leaves at two pm.",
+        " The train to Athens leaves at two pm."
+      ],
+      "constant": [
+        " The train to Athens leaves at two pm.",
+        " The train to Athens leaves at two pm.",
+        " The train to Athens leaves at two pm."
+      ],
+      "langrad": [
+        " The train to Athens leaves at two pm.",
+        " The train to Athens leaves at two pm.",
+        " The train to Athens leaves at two pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: seven pm\nCity: Milan\nAnnouncement:",
+      "completion": " The train to Milan leaves at seven pm.",
+      "structured": [
+        " The train to Milan leaves at seven pm.",
+        " The train to Milan leaves at seven pm.",
+        " The train to Milan leaves at seven pm."
+      ],
+      "constant": [
+        " The train to Milan leaves at seven pm.",
+        " The train to Milan leaves at seven pm.",
+        " The train to Milan leaves at seven pm."
+      ],
+      "langrad": [
+        " The train to Milan leaves at seven pm.",
+        " The train to Milan leaves at seven pm.",
+        " The train to Milan leaves at seven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: ten pm\nCity: Miami\nAnnouncement:",
+      "completion": " The train to Miami leaves at ten pm.",
+      "structured": [
+        " The train to Miami leaves at ten pm.",
+        " The train to Miami leaves at ten pm.",
+        " The train to Miami leaves at ten pm."
+      ],
+      "constant": [
+        " The train to Miami leaves at ten pm.",
+        " The train to Miami leaves at ten pm.",
+        " The train to Miami leaves at ten pm."
+      ],
+      "langrad": [
+        " The train to Miami leaves at ten pm.",
+        " The train to Miami leaves at ten pm.",
+        " The train to Miami leaves at ten pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: one pm\nCity: Vienna\nAnnouncement:",
+      "completion": " The train to Vienna leaves at one pm.",
+      "structured": [
+        " The train to Vienna leaves at one pm.",
+        " The train to Vienna leaves at one pm.",
+        " The train to Vienna leaves at one pm."
+      ],
+      "constant": [
+        " The train to Vienna leaves at one pm.",
+        " The train to Vienna leaves at one pm.",
+        " The train to Vienna leaves at one pm."
+      ],
+      "langrad": [
+        " The train to Vienna leaves at one pm.",
+        " The train to Vienna leaves at one pm.",
+        " The train to Vienna leaves at one pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: five pm\nCity: Dubai\nAnnouncement:",
+      "completion": " The train to Dubai leaves at five pm.",
+      "structured": [
+        " The train to Dubai leaves at five pm.",
+        " The train to Dubai leaves at five pm.",
+        " The train to Dubai leaves at five pm."
+      ],
+      "constant": [
+        " The train to Dubai leaves at five pm.",
+        " The train to Dubai leaves at five pm.",
+        " The train to Dubai leaves at five pm."
+      ],
+      "langrad": [
+        " The train to Dubai leaves at five pm.",
+        " The train to Dubai leaves at five pm.",
+        " The train to Dubai leaves at five pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: eleven pm\nCity: Tokyo\nAnnouncement:",
+      "completion": " The train to Tokyo leaves at eleven pm.",
+      "structured": [
+        " The train to Tokyo leaves at eleven pm.",
+        " The train to Tokyo leaves at eleven pm.",
+        " The train to Tokyo leaves at eleven pm."
+      ],
+      "constant": [
+        " The train to Tokyo leaves at eleven pm.",
+        " The train to Tokyo leaves at eleven pm.",
+        " The train to Tokyo leaves at eleven pm."
+      ],
+      "langrad": [
+        " The train to Tokyo leaves at eleven pm.",
+        " The train to Tokyo leaves at eleven pm.",
+        " The train to Tokyo leaves at eleven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: eleven pm\nCity: Cairo\nAnnouncement:",
+      "completion": " The train to Cairo leaves at eleven pm.",
+      "structured": [
+        " The train to Cairo leaves at eleven pm.",
+        " The train to Cairo leaves at eleven pm.",
+        " The train to Cairo leaves at eleven pm."
+      ],
+      "constant": [
+        " The train to Cairo leaves at eleven pm.",
+        " The train to Cairo leaves at eleven pm.",
+        " The train to Cairo leaves at eleven pm."
+      ],
+      "langrad": [
+        " The train to Cairo leaves at eleven pm.",
+        " The train to Cairo leaves at eleven pm.",
+        " The train to Cairo leaves at eleven pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: eight pm\nCity: Berlin\nAnnouncement:",
+      "completion": " The train to Berlin leaves at eight pm.",
+      "structured": [
+        " The train to Berlin leaves at eight pm.",
+        " The train to Berlin leaves at eight pm.",
+        " The train to Berlin leaves at eight pm."
+      ],
+      "constant": [
+        " The train to Berlin leaves at eight pm.",
+        " The train to Berlin leaves at eight pm.",
+        " The train to Berlin leaves at eight pm."
+      ],
+      "langrad": [
+        " The train to Berlin leaves at eight pm.",
+        " The train to Berlin leaves at eight pm.",
+        " The train to Berlin leaves at eight pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: three pm\nCity: Chicago\nAnnouncement:",
+      "completion": " The train to Chicago leaves at three pm.",
+      "structured": [
+        " The train to Chicago leaves at three pm.",
+        " The train to Chicago leaves at three pm.",
+        " The train to Chicago leaves at three pm."
+      ],
+      "constant": [
+        " The train to Chicago leaves at three pm.",
+        " The train to Chicago leaves at three pm.",
+        " The train to Chicago leaves at three pm."
+      ],
+      "langrad": [
+        " The train to Chicago leaves at three pm.",
+        " The train to Chicago leaves at three pm.",
+        " The train to Chicago leaves at three pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: four pm\nCity: Beijing\nAnnouncement:",
+      "completion": " The train to Beijing leaves at four pm.",
+      "structured": [
+        " The train to Beijing leaves at four pm.",
+        " The train to Beijing leaves at four pm.",
+        " The train to Beijing leaves at four pm."
+      ],
+      "constant": [
+        " The train to Beijing leaves at four pm.",
+        " The train to Beijing leaves at four pm.",
+        " The train to Beijing leaves at four pm."
+      ],
+      "langrad": [
+        " The train to Beijing leaves at four pm.",
+        " The train to Beijing leaves at four pm.",
+        " The train to Beijing leaves at four pm."
+      ]
+    },
+    {
+      "split": "prior",
+      "task": "notice",
+      "prompt": "Departure: nine pm\nCity: Lisbon\nAnnouncement:",
+      "completion": " The train to Lisbon leaves at nine pm.",
+      "structured": [
+        " The train to Lisbon leaves at nine pm.",
+        " The train to Lisbon leaves at nine pm.",
+        " The train to Lisbon leaves at nine pm."
+      ],
+      "constant": [
+        " The train to Lisbon leaves at nine pm.",
+        " The train to Lisbon leaves at nine pm.",
+        " The train to Lisbon leaves at nine pm."
+      ],
+      "langrad": [
+        " The train to Lisbon leaves at nine pm.",
+        " The train to Lisbon leaves at nine pm.",
+        " The train to Lisbon leaves at nine pm."
+      ]
+    }
+  ]
+}

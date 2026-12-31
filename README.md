@@ -62,6 +62,8 @@ Studio runs on GitHub Pages and in this source checkout. [Structured training](d
 | CPU · SmolLM2 135M | 400/432 | 409/432 | 378/432 |
 | Metal · Qwen2.5 0.5B | 416/432 | 413/432 | Not run |
 
+A [later CPU check](docs/cpu-followup.md) on 48 additional synthetic messages gave Spyrm 125/144 and Langrad 122/144. This smaller set covers tickets and travel only. Both comparisons leave uncertainty about future messages.
+
 Spyrm and Langrad tied at 207/216 on the new Qwen prompts. The overall three-answer margin is within sampling uncertainty. On CPU, Spyrm's balanced order gained two on the original set and lost two on the second. [See the method, limitations and the separate label test](docs/transfer-results.md).
 
 <details>

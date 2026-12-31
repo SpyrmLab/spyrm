@@ -42,6 +42,8 @@ export function checkSource(){
   }
   requireCheck(links.length===0,'Missing local links\n'+links.join('\n'))
   const version=JSON.parse(read('package.json')).version
+  requireCheck(read('public/index.html').includes('MIT · v'+version+'</button>'),'Stale lab footer version')
+  requireCheck(read('public/main.mjs').includes('Version '+version+' · MIT.'),'Stale source dialog version')
   for(const path of ['pass/package.json','pass/package-lock.json']){
     requireCheck(JSON.parse(read(path)).version===version,'Stale package '+path)
   }

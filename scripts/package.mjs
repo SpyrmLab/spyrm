@@ -19,6 +19,7 @@ export const manifest=[
   'engine/guided.mjs','scripts/guided-study.mjs','tests/guided.test.mjs','docs/guided.md','docs/guided.json',
   'datasets/transfer-030.json','scripts/transfer.py','docs/transfer-030.md','tests/test_fresh_030.py',
   'scripts/label_check.py','docs/label-results.json',
+  'tests/test_cpu_followup.py','docs/cpu-followup.json','docs/cpu-followup.md',
   'tests/test_structured.py','tests/test_transfer.py','docs/transfer-results.md','docs/transfer-results.json',
   'public/training-results.json','public/results.html','public/results.css','public/results.mjs',
   'scripts/three_way.py','tests/test_three_way.py','docs/three-way.json','docs/three-way.md',
