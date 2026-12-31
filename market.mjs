@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import {compareBatch} from './market-compare.mjs'
 import { predict } from './predictor.mjs'
 import { checkCatalog, checkListing, draft, listingLimit, catalogLimit, fingerprint, matches, parseJSON, portableModel } from './market-core.mjs'
 
@@ -28,7 +29,7 @@ function save(item, listing) {
   setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 async function get(path, body, max=listingLimit) {
-  const res = await fetch('./' + path, {mode:'same-origin',redirect:'error',credentials:'omit',cache:'no-store',
+  const res = await fetch('./' + path, {mode:'same-origin',redirect:'error',credentials:body?'omit':'same-origin',cache:'no-store',
     signal:AbortSignal.timeout(26000),
     ...(body && {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})
   if (!res.ok) throw Error(res.status === 409 ? 'This model was already submitted or listed.' : 'Could not complete this request.')
@@ -133,7 +134,12 @@ $('edit-preview').onclick = () => {
 function show(item) {
   $('detail').hidden = !item
   selected = item
+  resetComparison()
   if (!item) return
+  const compatible=row=>row.model.labels.length===item.model.labels.length&&row.model.labels.every(k=>item.model.labels.includes(k))
+  const choices = catalog.filter(row=>row.id!==item.id).sort((a,b)=>Number(compatible(b))-Number(compatible(a)))
+  $('compare-models').hidden=!choices.length
+  $('rival').replaceChildren(...choices.map(row=>new Option(row.title,row.id)))
   const {model,benchmark} = item
   $('preview-bar').hidden = $('edit-preview').hidden = !item.private
   $('link').hidden = Boolean(item.private)
@@ -166,7 +172,11 @@ function show(item) {
 }
 function search(id=selected?.id) {
   const query = $('search').value
-  const visible = catalog.filter(item => matches(item,query))
+  const license = $('license-filter').value
+  const visible = catalog.filter(item => (!license||item.license===license)&&matches(item,query))
+  const order = $('sort-models').value
+  if(order==='small')visible.sort((a,b)=>a.model.weights.length-b.model.weights.length)
+  if(order==='name')visible.sort((a,b)=>a.title.localeCompare(b.title))
   $('list').replaceChildren()
   for (const item of visible) {
     const button = node('button')
@@ -188,13 +198,14 @@ function search(id=selected?.id) {
   $('count').textContent = visible.length + ' of ' + catalog.length
   $('empty').hidden = visible.length > 0
   $('empty').textContent = catalog.length ? 'No match. Try another label or a creator name.' : 'There are no reviewed models yet.'
-  $('clear').hidden = !query
+  $('clear').hidden = !query&&!license
   const next = visible.find(row=>row.id === id) || visible[0]
   if (next === selected && next) $('list').querySelector('[data-id="'+next.id+'"]').setAttribute('aria-current','true')
   else show(next)
 }
 $('search').oninput = () => search()
-$('clear').onclick = () => { $('search').value = ''; search(); $('search').focus() }
+$('license-filter').onchange=$('sort-models').onchange=()=>search()
+$('clear').onclick = () => { $('license-filter').value=''; $('search').value = ''; search(); $('search').focus() }
 
 let candidate, fileVersion = 0
 const form = $('submission')
@@ -298,6 +309,7 @@ function navigate() {
   }
   if (catalog.length) {
     $('search').value = ''
+    $('license-filter').value = ''
     search(id)
     if (id && id !== 'publish' && !catalog.some(row => row.id === id)) announce('This listing is unavailable.')
   }
@@ -307,6 +319,7 @@ async function load() {
   $('search').disabled = true
   try {
     catalog = await checkCatalog(await get('market.json',null,catalogLimit))
+    $('license-filter').replaceChildren(new Option('All licenses',''),...[...new Set(catalog.map(item=>item.license))].map(x=>new Option(x,x)))
     $('search').disabled = false
     navigate()
     if (!catalog.length) search('')
@@ -315,6 +328,44 @@ async function load() {
     $('empty').hidden = $('retry').hidden = false
     $('empty').textContent = 'Could not load a verified catalog. '+e.message
   }
+}
+let lastCheck
+function resetComparison(){
+  lastCheck=null
+  $('pairs').replaceChildren()
+  $('comparison').textContent=''
+  $('export-check').hidden=true
+}
+$('checks').oninput=$('rival').onchange=resetComparison
+$('compare-batch').onclick=()=>{
+  resetComparison()
+  const right=catalog.find(row=>row.id===$('rival').value)
+  if(!selected||!right)return
+  try{
+    const {summary,results}=compareBatch([selected,right],$('checks').value,predict)
+    lastCheck=summary
+    const notes=summary.models.map((m,i)=>[selected,right][i].title+' · '+m.reviews+'/'+summary.total+' reviewed'+
+      (summary.scored?' · '+m.correct+'/'+summary.scored+' correct':''))
+    $('comparison').textContent=notes.join(' / ')+'. '+summary.differences+' decisions differ. This sample only. The saved summary omits messages and labels.'
+    const table=node('table')
+    const row=(tag,...values)=>{
+      const tr=node('tr')
+      tr.append(...values.map(value=>node(tag,value)))
+      table.append(tr)
+    }
+    row('th','Message',selected.title,right.title)
+    for(const entry of results)row('td',entry.text+(entry.expected?' · Expected '+entry.expected:''),...entry.routes.map(r=>r==='oos'?'Review':r))
+    $('pairs').append(table)
+    $('export-check').hidden=false
+  }catch(e){$('comparison').textContent=e.message}
+}
+$('export-check').onclick=()=>{
+  if(!lastCheck)return
+  const link=node('a')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(lastCheck,null,2)],{type:'application/json'}))
+  link.download='spyrm-comparison.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 $('retry').onclick = load
 window.addEventListener('hashchange',navigate)

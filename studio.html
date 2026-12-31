@@ -16,7 +16,7 @@
 <a class="jump-main" href="#main-content">Skip to main content</a>
 <header><div class="wrap bar">
 <a href="./" aria-label="Spyrm home" class="brand"><img src="./art/spyrm.svg" alt="Spyrm"><img src="./art/spyrm-ink.svg" alt="Spyrm"></a>
-<nav aria-label="Studio"><a href="#arena">Arena</a><a href="#chat">Echo Pro</a><a href="./market.html">Market ↗</a><a href="#compute">Compute</a></nav>
+<nav aria-label="Studio"><a href="#arena">Arena</a><a href="#chat">Echo Pro</a><a href="./market.html">Market ↗</a><a href="#compute">Compute</a><a href="#tools">Tools</a></nav>
 <button id="theme" aria-label="Switch theme" title="Switch theme">◐</button>
 </div></header>
 <main class="wrap" id="main-content" tabindex="-1">
@@ -95,7 +95,7 @@
 <form id="composer">
 <label id="ask-label" for="question">Message Echo</label>
 <textarea id="question" rows="3" required maxlength="1800" placeholder="What should I test next?"></textarea>
-<div class="actions"><button class="primary" id="send" disabled>Send</button><button id="halt" type="button" hidden>Stop</button><button type="button" id="forget">Clear chat</button></div>
+<div class="actions"><button class="primary" id="send" disabled>Send</button><button id="halt" type="button" hidden>Stop</button><button type="button" id="speak" hidden>Read aloud</button><button type="button" id="forget">Clear chat</button></div>
 </form><p id="chat-status" role="status"></p>
 </section>
 <section class="panel">
@@ -104,6 +104,7 @@
 <label for="model">Model and download size</label><select id="model"></select>
 <div class="actions"><button id="get">Download</button><label class="file">Open GGUF<input id="weights" type="file" accept=".gguf"></label></div>
 <p id="model-status" role="status"></p>
+<label for="limit">Reply length · token limit</label><select id="limit"><option>128</option><option selected>256</option><option>512</option><option>768</option></select>
 <label for="device">Inference</label><select id="device"><option value="auto">Auto · WebGPU or CPU</option><option value="cpu">CPU</option><option value="hybrid">Hybrid · 8 GPU layers</option></select>
 <p class="note">Only numeric run summaries enter the system prompt. The chat model can be wrong. Check the Arena for measured scores. Reloading clears conversations.</p>
 <a id="model-link" rel="noreferrer" target="_blank">Model source ↗</a>
@@ -127,6 +128,23 @@
 </section>
 <section class="panel">
 <h3>Run on a trusted host</h3>
+<details><summary>Use a pool of your own workers</summary>
+<p>Plan up to 32 independent training jobs. Each worker handles one at a time. Nothing runs until you start the queue on your own computer.</p>
+<form id="worker-form" autocomplete="off">
+<label for="worker-host">Local worker or trusted SSH alias</label>
+<p id="worker-help" class="note">Enter <code>local</code> for this computer or a configured alias such as <code>train-a</code>. Use letters, numbers and hyphens. Start with a letter. Never enter a password or key.</p>
+<div class="pair"><input id="worker-host" placeholder="local" aria-describedby="worker-help" maxlength="63" spellcheck="false" autocapitalize="off" required>
+<button id="add-worker" type="submit">Add worker</button></div>
+<p id="worker-count" role="status"></p>
+<ul id="worker-list" aria-label="Your workers"></ul>
+<button type="button" id="save-workers" disabled>Save workers.json</button>
+<p id="worker-status" role="status"></p>
+</form>
+<p>The list stays in this tab until you save a copy. Studio does not contact workers or submit jobs. Preview the queue locally with</p>
+<pre>node compute/pool.mjs workers.json - job.json</pre>
+<p>For a single classifier split across local processes, try</p>
+<pre>node compute/shards.mjs datasets/inbox.json inbox-model.json local local</pre>
+<a href="https://github.com/SpyrmLab/spyrm/blob/main/docs/compute.md" rel="noreferrer">Set up CPU or GPU workers ↗</a></details>
 <p>Install the trainer and model on your worker. From the latest source checkout run one command with your saved job.</p>
 <label for="local">On this computer</label><pre id="local">node compute/cli.mjs local job.json RESULTS</pre>
 <label for="remote">With a configured SSH alias</label><pre id="remote">node compute/cli.mjs submit job.json RESULTS --host spyrm-gpu</pre>
@@ -136,6 +154,59 @@
 <p>Keep <code>receipt.json</code> with <code>adapter.zip</code>. Test actual replies on fresh messages before trusting a lower validation loss.</p>
 <p class="note">In one starter inbox test, Qwen improved from 21 to 29 correct routes out of 32. It also gave a team label to 8 of 16 unrelated messages. Keep a human review step.</p>
 </section></div>
+</section>
+<section class="view" id="tools" hidden>
+<div class="hero"><div class="overline">Studio &nbsp;/&nbsp; 04 &nbsp;·&nbsp; Your device</div><h1>Local tools<span>.</span></h1>
+<p>Listen to a draft, read a screenshot or check a code change. Choose what to send to Echo.</p>
+<div class="pool" aria-hidden="true"><img src="./art/echo-start.webp" alt=""><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="board">
+<div>
+<section class="panel">
+<div class="line"><h2>Read &amp; listen</h2><small id="tool-status" role="status"></small></div>
+<p id="media-note">Paste a passage or load an image or recording in the local lab. Speech uses installed voices only.</p>
+<div id="input-media" hidden>
+<label for="media-file">PNG, JPEG or WAV · up to 2.2 MB</label>
+<input type="file" id="media-file" accept="image/png,image/jpeg,audio/wav">
+<p class="note">Only Analyze sends this file to the local lab. For audio, use mono 16 kHz PCM16 WAV.</p>
+<button type="button" id="inspect-media">Analyze</button> <button id="stop-media" hidden>Stop</button>
+<p id="image-labels"></p></div>
+<label for="read-text">Review the text before using it</label>
+<textarea id="read-text" maxlength="12000" rows="6" placeholder="Paste a passage here…" spellcheck="false"></textarea>
+<div class="actions"><button class="primary" id="read-selection">Read aloud</button><button id="to-echo">Use in Echo Pro</button><button id="empty-text">Clear</button></div>
+<p class="note" role="status" id="voice-status"></p>
+</section>
+<section class="panel">
+<div class="line"><h2>Code review</h2><small>JavaScript · ES modules</small></div>
+<p id="code-note">Connect the local lab to Qwen to request a syntax-checked edit, or use an installed model in Echo Pro for a second opinion.</p>
+<label for="js-source">Module</label><textarea spellcheck="false" rows="4" id="js-source" maxlength="2400">export function sum(a, b) {
+  return a - b
+}</textarea>
+<label for="issue">What should change?</label><input id="issue" maxlength="600" value="Add the two numbers. Keep the function name.">
+<div class="actions"><button id="draft-fix" hidden class="primary">Propose edit</button><button id="to-chat">Ask in Echo Pro</button><button id="cancel-local" hidden>Stop</button></div>
+<p id="repair-status" role="status"></p><pre id="proposal" hidden></pre>
+<p class="note">No files change. Review the proposal and run your own tests before applying it.</p>
+</section>
+</div>
+<div>
+<section class="panel" id="install">
+<div class="line"><h2>Get Desktop</h2><small id="installer-version"></small></div>
+<p>Choose the processor listed in your system settings. Keep the extracted folder together.</p>
+<label for="system">Computer</label><select id="system"></select>
+<p id="launch-instructions"></p>
+<a class="get-build" id="build-link" rel="noreferrer">Download</a>
+<details><summary>Check your download</summary>
+<p>Compare this file against the published SHA-256 on this device.</p>
+<input type="file" aria-label="Check a downloaded archive" id="archive-file">
+<p role="status" id="integrity"></p><code id="expected"></code>
+</details>
+<p class="note">The preview predates Studio. It is unsigned or ad hoc signed. Keep system protections on. Use the latest source for these tools.</p>
+</section>
+<section class="panel"><h2>Connect an editor</h2>
+<p>Use Spyrm as a local MCP server for message routing, finding quotes and reviewing small JavaScript edits.</p>
+<pre>node integrations/mcp.mjs</pre>
+<a href="https://github.com/SpyrmLab/spyrm/blob/main/docs/tools.md" rel="noreferrer">Editor and local media setup ↗</a></section>
+</div>
+</div>
 </section>
 </main>
 <footer class="wrap line"><a href="https://github.com/SpyrmLab/spyrm">Source · MIT ↗</a><a href="https://github.com/SpyrmLab/spyrm/blob/main/docs/studio.md">Studio guide ↗</a></footer>
