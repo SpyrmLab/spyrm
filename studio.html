@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-host="pages">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060d18">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Train six text classifiers on one task. Compare their decisions, teach a correction and keep the model on your device.">
+<title>Spyrm Studio · Model Arena</title>
+<link rel="icon" href="./art/icon.svg">
+<script src="./appearance.js"></script>
+<link rel="stylesheet" href="./arena.css">
+<script type="module" src="./arena.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header><div class="wrap bar">
+<a href="./" aria-label="Spyrm home" class="brand"><img src="./art/spyrm.svg" alt="Spyrm"><img src="./art/spyrm-ink.svg" alt="Spyrm"></a>
+<nav aria-label="Studio"><a href="#arena">Arena</a><a href="#chat">Echo Pro</a><a href="./market.html">Market ↗</a><a href="#compute">Compute</a></nav>
+<button id="theme" aria-label="Switch theme" title="Switch theme">◐</button>
+</div></header>
+<main class="wrap" id="main-content" tabindex="-1">
+<noscript>Enable JavaScript to train in this tab.</noscript>
+<p id="boot" role="status">Preparing the training workers…</p>
+<section id="arena" class="view">
+<div class="hero">
+<div class="overline">Studio &nbsp;/&nbsp; 01 &nbsp;·&nbsp; Browser CPU</div>
+<h1>Model Arena<span>.</span></h1>
+<p>Give six agents the same inbox. See who handles it best,<br class="wide"> then teach the winner what it missed.</p>
+<div class="actions"><button class="primary" id="rerun" disabled>Train again</button><button id="teach">Use my examples</button><button hidden id="stop">Stop training</button></div>
+<div class="pool" aria-hidden="true"><div class="orbit"></div><img src="./art/echo-start.webp" alt=""><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<dialog id="lesson">
+<form id="lesson-form">
+<div class="line"><h2>Teach Echo</h2><button class="small" type="button" id="close">Close</button></div>
+<p>Use 2–6 labels with 5–30 different messages each. Put the label first, then a comma or tab and the message. Add 2–30 examples labeled <code>oos</code> for messages to review.</p>
+<label for="rows">Training examples</label>
+<textarea id="rows" rows="10" maxlength="128000" spellcheck="false" placeholder="billing, Can I have a receipt?"></textarea>
+<div class="actions"><label class="file">Open text file<input type="file" accept=".txt,.tsv,.csv" id="upload"></label><button type="button" id="clear">Clear</button><button type="button" id="restore">Restore inbox</button></div>
+<p id="lesson-error" role="alert"></p>
+<button class="primary">Train six classifiers</button>
+<p class="note">Training stays in this tab. A new contest replaces the last one and its edits on completion.</p>
+</form>
+</dialog>
+<div class="topline line"><h2 id="dataset">Support inbox</h2><small id="counts"></small></div>
+<div class="board">
+<section class="panel race">
+<div class="line"><h3>Training traces</h3><span class="signal" id="status" role="status"></span></div>
+<div class="lane labels" aria-hidden="true"><span>Agent</span><span>Recipe</span><span>Val. loss</span><span>Valid</span><span>Test</span></div>
+<div id="lanes"></div>
+<p class="note">Select an agent to inspect its results. The winner is locked on validation before anyone sees the test set.</p>
+<details id="trace-detail"><summary>Inspect an epoch</summary>
+<div id="timeline" hidden><div class="line"><label for="epoch" id="trace-label">Epoch</label><small id="checkpoint"></small></div>
+<input type="range" id="epoch" min="1" max="12" value="1">
+<output id="point" for="epoch"></output></div></details>
+<details><summary>Scoring &amp; activity</summary>
+<p>Utility rewards correct routes, deducts twice as much for wrong routes and penalizes accepting unrelated messages. Ties use accuracy, coverage, loss, then list order. The chart tracks validation loss per epoch. Counts show correct decisions, including review for unrelated messages.</p>
+<ol id="events"></ol></details>
+</section>
+<section class="panel inspector">
+<div class="line"><h3 id="picked">Checkpoint</h3><small id="badge"></small></div>
+<div id="metrics">Waiting for the first result.</div>
+<form id="trial">
+<label for="query">Try a new message</label>
+<div class="pair"><input required maxlength="512" id="query" value="Where is my delivery?" autocomplete="off"><button class="primary" disabled id="try">Test</button></div>
+</form>
+<div id="verdict" role="status"></div>
+<details id="edits" hidden><summary>Teach a correction</summary>
+<p>Update the selected model only. Earlier correct validation cases must stay correct. The original contest stays locked.</p>
+<button id="suggest" class="small" hidden>Try a correction example</button>
+<label for="target">Expected label</label><select id="target"></select>
+<div class="actions"><button id="edit">Learn this</button><button id="undo">Undo</button></div>
+<p id="edit-status" role="status"></p></details>
+<div class="actions"><button id="download" disabled>Save model</button><button id="publish" disabled>Market draft ↗</button></div>
+<p class="note">Models contain learned words. Keep private training vocabulary off public listings.</p>
+</section>
+</div>
+<section class="panel" id="audit" hidden>
+<div class="line"><h3>Decision log</h3><button class="small" id="report">Save run report ↓</button></div>
+<p id="caption"></p><div id="cases"></div>
+</section>
+<section class="panel" id="research">
+<div class="line"><h3>Live research lab</h3><small id="feed" role="status"></small></div>
+<p id="feed-description">This arena trains six independent recipes on your device. The research lab runs continuous dataset discovery, training and stress tests on a lab host.</p>
+<div id="crew"></div><a id="watch" href="./live.html">Open the research feed ↗</a>
+</section>
+</section>
+<section class="view" id="chat" hidden>
+<div class="hero"><div class="overline">Studio &nbsp;/&nbsp; 02 &nbsp;·&nbsp; Local GGUF</div><h1>Echo Pro<span>.</span></h1>
+<p>Ask the team about your run. Each agent has its own role, training results and conversation. All six share one language model on this device.</p></div>
+<div class="board reverse">
+<section class="panel">
+<h2>Conversation</h2><div id="agents" class="actions"></div>
+<p id="role"></p><div id="thread" role="log"></div>
+<form id="composer">
+<label id="ask-label" for="question">Message Echo</label>
+<textarea id="question" rows="3" required maxlength="1800" placeholder="What should I test next?"></textarea>
+<div class="actions"><button class="primary" id="send" disabled>Send</button><button id="halt" type="button" hidden>Stop</button><button type="button" id="forget">Clear chat</button></div>
+</form><p id="chat-status" role="status"></p>
+</section>
+<section class="panel">
+<h3>Model on this device</h3>
+<p>Choose a download from Hugging Face or open a trusted GGUF with a chat template.</p>
+<label for="model">Model and download size</label><select id="model"></select>
+<div class="actions"><button id="get">Download</button><label class="file">Open GGUF<input id="weights" type="file" accept=".gguf"></label></div>
+<p id="model-status" role="status"></p>
+<label for="device">Inference</label><select id="device"><option value="auto">Auto · WebGPU or CPU</option><option value="cpu">CPU</option><option value="hybrid">Hybrid · 8 GPU layers</option></select>
+<p class="note">Only numeric run summaries enter the system prompt. The chat model can be wrong. Check the Arena for measured scores. Reloading clears conversations.</p>
+<a id="model-link" rel="noreferrer" target="_blank">Model source ↗</a>
+</section></div>
+</section>
+<section class="view" id="compute" hidden>
+<div class="hero"><div class="overline">Studio &nbsp;/&nbsp; 03 &nbsp;·&nbsp; Bring your own worker</div><h1>Spyrm Compute<span>.</span></h1>
+<p>Turn prompt and completion pairs into a LoRA job. Run it locally or send it over SSH to hardware you control.</p></div>
+<div class="board">
+<section class="panel">
+<h2>Prepare a job</h2>
+<p>The sample checks setup with ten messages. Choose <strong>Use Arena split</strong> for a four-epoch Qwen job with the allowed labels in each prompt. Test messages stay out of the job.</p>
+<div class="actions"><button id="example">Sample job</button><button id="reuse">Use Arena split</button></div>
+<label for="base">Base model</label><select id="base"><option value="smollm">SmolLM2 135M Instruct</option><option value="qwen">Qwen2.5 0.5B Instruct</option></select>
+<label for="accelerator">Worker device</label><select id="accelerator"></select>
+<label for="epochs">Epochs</label><input id="epochs" type="number" min="1" max="8" value="1">
+<label for="pairs">Training and validation pairs · JSON</label>
+<textarea id="pairs" rows="10" spellcheck="false" maxlength="1048576"></textarea>
+<button class="primary" id="job">Save job.json</button>
+<p role="status" id="job-status"></p>
+</section>
+<section class="panel">
+<h3>Run on a trusted host</h3>
+<p>Install the trainer and model on your worker. From the latest source checkout run one command with your saved job.</p>
+<label for="local">On this computer</label><pre id="local">node compute/cli.mjs local job.json RESULTS</pre>
+<label for="remote">With a configured SSH alias</label><pre id="remote">node compute/cli.mjs submit job.json RESULTS --host spyrm-gpu</pre>
+<p>The SSH command transfers your examples to that host. Saving a job here never starts a rental or sends data.</p>
+<a href="https://github.com/SpyrmLab/spyrm/blob/main/docs/compute.md">Worker setup and receipts ↗</a>
+<hr><h3>Check the decisions</h3>
+<p>Keep <code>receipt.json</code> with <code>adapter.zip</code>. Test actual replies on fresh messages before trusting a lower validation loss.</p>
+<p class="note">In one starter inbox test, Qwen improved from 21 to 29 correct routes out of 32. It also gave a team label to 8 of 16 unrelated messages. Keep a human review step.</p>
+</section></div>
+</section>
+</main>
+<footer class="wrap line"><a href="https://github.com/SpyrmLab/spyrm">Source · MIT ↗</a><a href="https://github.com/SpyrmLab/spyrm/blob/main/docs/studio.md">Studio guide ↗</a></footer>
+</body></html>

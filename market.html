@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d18">
+<script src="./appearance.js"></script>
+<title>Model market · Spyrm</title>
+<meta name="description" content="Run a small classifier in this tab, inspect its behavior and share your own model for review.">
+<link rel="icon" href="./art/icon.svg">
+<link rel="preload" href="./fonts/tasa-orbiter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./market.css">
+<script type="module" src="./market.mjs"></script>
+</head>
+<body>
+<a class="jump-main" href="#main-content">Skip to main content</a>
+<header>
+  <a href="./studio.html" aria-label="Spyrm Studio" class="brand"><img width="112" height="27" src="./art/spyrm.svg" alt="Spyrm"></a>
+  <nav aria-label="Market navigation">
+    <a href="./studio.html">Studio</a>
+    <button id="theme" aria-label="Toggle light and dark theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg>
+    </button>
+    <button id="publish" class="primary">Share model <span aria-hidden="true">↗</span></button>
+  </nav>
+</header>
+<main id="main-content" tabindex="-1">
+  <div class="intro">
+    <div><h1>Model market</h1><p>Pick a classifier and test it on your own text. Messages stay in this tab.</p></div>
+    <svg id="tide" viewBox="0 0 430 135" aria-hidden="true"></svg>
+  </div>
+  <div class="workspace">
+    <section class="shelf" aria-label="Browse classifiers">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="search" placeholder="Search models or labels" autocomplete="off" maxlength="100" aria-label="Search by title, creator, license or label">
+      </label>
+      <div class="shelf-title"><h2>Catalog</h2><span id="count" role="status">Loading…</span></div>
+      <div id="list"></div>
+      <button id="try-file">Try a local file <span aria-hidden="true">↑</span></button>
+      <input type="file" accept=".json,application/json" id="test-file" hidden>
+      <p id="import-error" role="alert" hidden></p>
+      <p id="empty" hidden></p>
+      <button id="retry" hidden>Reload catalog</button>
+      <button id="clear" hidden>Clear search</button>
+    </section>
+    <article id="detail" tabindex="-1" aria-labelledby="name" hidden>
+      <div id="preview-bar" class="bar" hidden><p>Local preview · Only in this tab</p><button id="discard">Close preview</button></div>
+      <div class="identity">
+        <div id="mark" aria-hidden="true"></div>
+        <div><h2 id="name"></h2><span id="by"></span></div>
+        <button id="link" title="Copy link" aria-label="Copy link to model">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 14 6-5m-4-2 2-2a4.5 4.5 0 1 1 6 6l-2 2m-4 4-2 2a4.5 4.5 0 0 1-6-6l2-2"/></svg>
+        </button>
+      </div>
+      <p id="description"></p>
+      <dl id="facts"></dl>
+      <section class="try" aria-labelledby="trial">
+        <div class="bar"><h3 id="trial">Try a message</h3><button id="sample">Next example <span aria-hidden="true">→</span></button></div>
+        <textarea id="message" dir="auto" rows="2" maxlength="512" spellcheck="false" autocomplete="off" autocorrect="off" aria-labelledby="trial" placeholder="Enter a question or a request"></textarea>
+        <div id="verdict" role="status"></div>
+        <div id="scores"></div>
+        <p id="threshold"></p>
+      </section>
+      <div class="bar actions">
+        <button class="primary" id="download">Download model <span aria-hidden="true">↓</span></button>
+        <button id="bundle">Save with credits</button>
+        <button id="edit-preview" hidden>Prepare listing</button>
+      </div>
+      <details id="notes">
+        <summary>Source, license and integrity</summary>
+        <p id="source"></p>
+        <p id="evaluation"></p>
+        <p>SHA-256 of the classifier JSON</p>
+        <code id="checksum"></code>
+      </details>
+    </article>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <noscript>Turn on JavaScript to test and share classifiers.</noscript>
+</main>
+
+<dialog id="editor" aria-labelledby="dialog-title">
+ <div class="bar"><h2 id="dialog-title">Share a model</h2><button id="close" aria-label="Close">×</button></div>
+ <p>Send a listing to a reviewer or share the file directly. Importing a file keeps it in this tab.</p>
+ <form id="submission">
+   <label>Classifier or listing JSON <small>Up to 1.5 MB</small>
+     <input id="file" type="file" accept=".json,application/json">
+   </label>
+   <p id="imported" role="status"></p>
+   <fieldset disabled id="metadata">
+     <div class="split">
+       <label>Model name<input name="title" maxlength="48" required autocomplete="off" placeholder="Event inbox"></label>
+       <label>Creator<input name="author" maxlength="40" required autocomplete="off" placeholder="Display name"></label>
+     </div>
+     <label>Description<textarea name="summary" rows="2" maxlength="220" required placeholder="Which messages can this model handle?"></textarea></label>
+     <label>Training source and attribution<textarea name="credit" rows="2" maxlength="320" required placeholder="Credit the original authors and describe any changes."></textarea></label>
+     <label>Model license<select name="license" required><option value="">Choose an applicable license</option><option>MIT</option><option>CC0-1.0</option><option>CC-BY-4.0</option><option>CC-BY-3.0</option></select></label>
+     <label>Public examples <small>One message per line, up to five</small><textarea name="examples" rows="2" maxlength="1004" required placeholder="Can I bring a guest?"></textarea></label>
+     <p id="preview"></p>
+     <details><summary>Inspect the vocabulary before sharing</summary>
+       <p>Words and fragments can reveal private information. We omit run logs, correction history and extra fields.</p>
+       <code id="words"></code>
+     </details>
+     <label class="consent"><input type="checkbox" required name="permission">I checked the vocabulary and examples, and I have permission to share these weights and credits.</label>
+     <div class="actions"><button class="primary" type="submit">Save listing JSON</button><button id="submit-local" hidden type="submit">Send for review</button></div>
+   </fieldset>
+ </form>
+ <p id="problem" role="alert" hidden></p>
+ <p id="saved" role="status" hidden></p>
+ <details><summary>How does my listing go public?</summary>
+   <p>Share your saved listing privately with a catalog operator. They inspect the model, attribution and license, then approve the exact file and deploy the updated catalog. Saving alone never publishes your model.</p>
+   <p>Running your own catalog? See <code>docs/market.md</code> in the source package.</p>
+ </details>
+</dialog>
+</body>
+</html>

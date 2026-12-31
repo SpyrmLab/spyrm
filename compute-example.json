@@ -1,0 +1,20 @@
+{
+  "schema": "spyrm-compute-v1",
+  "model": "smollm",
+  "device": "torch-cuda",
+  "epochs": 1,
+  "train": [
+    {"prompt":"Route: My card was charged twice.\nTeam:", "completion":" Billing"},
+    {"prompt":"Route: My parcel never arrived.\nTeam:", "completion":" Shipping"},
+    {"prompt":"Route: Send me a receipt.\nTeam:", "completion":" Billing"},
+    {"prompt":"Route: Please change my address.\nTeam:", "completion":" Shipping"},
+    {"prompt":"Route: I need a refund.\nTeam:", "completion":" Billing"},
+    {"prompt":"Route: When will this arrive?\nTeam:", "completion":" Shipping"},
+    {"prompt":"Route: My payment was declined.\nTeam:", "completion":" Billing"},
+    {"prompt":"Route: The tracking link expired.\nTeam:", "completion":" Shipping"}
+  ],
+  "validation": [
+    {"prompt":"Route: Can I get a copy of the invoice?\nTeam:", "completion":" Billing"},
+    {"prompt":"Route: The box is on the wrong porch.\nTeam:", "completion":" Shipping"}
+  ]
+}
